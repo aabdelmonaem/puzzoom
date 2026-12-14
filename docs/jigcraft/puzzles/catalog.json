@@ -11,8 +11,8 @@
       "title": "Puzzle 001",
       "image": "images/puzzle_001.jpg",
       "thumbnail": "thumbnails/puzzle_001.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 1960,
+      "height": 1960,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -20,9 +20,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": null,
-      "imageBytes": 796929,
-      "thumbnailBytes": 72558,
-      "sha256": "83ce98899347bd6c5f2223621d22c3977679a4c81e6bc496e888e5fffefa73db"
+      "imageBytes": 967582,
+      "thumbnailBytes": 40887,
+      "sha256": "e36757d126e7f23892808d662bbba9756b68800b6cf3bfd226353bf2e411df37"
     },
     {
       "id": "puzzle_002",
@@ -39,9 +39,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_001",
-      "imageBytes": 367952,
-      "thumbnailBytes": 50584,
-      "sha256": "9e3693d2d4d8843447a380f044eded07bed859bf3ee97ab7cb46fa5ef4bceb6f"
+      "imageBytes": 163481,
+      "thumbnailBytes": 31379,
+      "sha256": "43bb94e9f1afeaad5211cae867daee841079a14c94e6a7fca1c7e91742cc2468"
     },
     {
       "id": "puzzle_003",
@@ -49,8 +49,8 @@
       "title": "Puzzle 003",
       "image": "images/puzzle_003.jpg",
       "thumbnail": "thumbnails/puzzle_003.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -58,9 +58,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_002",
-      "imageBytes": 770463,
-      "thumbnailBytes": 73993,
-      "sha256": "87b6eed1c79b03b59b052ef7203303389a7805e52b5ffef47c5da4e660c34b50"
+      "imageBytes": 291181,
+      "thumbnailBytes": 58943,
+      "sha256": "1562eba7fc694980e0c62dbe456dd7b8be07482bda938fb1ee8f5dafc81809d0"
     },
     {
       "id": "puzzle_004",
@@ -68,8 +68,8 @@
       "title": "Puzzle 004",
       "image": "images/puzzle_004.jpg",
       "thumbnail": "thumbnails/puzzle_004.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -77,9 +77,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_003",
-      "imageBytes": 305421,
-      "thumbnailBytes": 46267,
-      "sha256": "fb97c04d6b75ca7c1d9e895167a5b25af202b1f8786fa4928372be1697795abc"
+      "imageBytes": 282443,
+      "thumbnailBytes": 51117,
+      "sha256": "8e679ed012b589dff76c060aee0c423607765a6d95d4da20f596c4bcad33d882"
     },
     {
       "id": "puzzle_005",
@@ -87,8 +87,8 @@
       "title": "Puzzle 005",
       "image": "images/puzzle_005.jpg",
       "thumbnail": "thumbnails/puzzle_005.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -96,9 +96,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_004",
-      "imageBytes": 816690,
-      "thumbnailBytes": 74949,
-      "sha256": "bd984b3ae4c12f2d7ffe1e26a82ae99066cdf78b2cfaabe39fd78463c6ece78b"
+      "imageBytes": 202086,
+      "thumbnailBytes": 41978,
+      "sha256": "515af0ff113edb0f03f2eabe1610b92238bf50a1186a114e93ee17da304dd3e6"
     },
     {
       "id": "puzzle_006",
@@ -106,8 +106,8 @@
       "title": "Puzzle 006",
       "image": "images/puzzle_006.jpg",
       "thumbnail": "thumbnails/puzzle_006.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 10,
@@ -115,9 +115,9 @@
       "pieces": 100,
       "stars": 25,
       "prerequisiteId": "puzzle_005",
-      "imageBytes": 380689,
-      "thumbnailBytes": 50591,
-      "sha256": "8fb6e7492f95605c9b426f4d639be5512436a3215c1413e60617981592fac9a7"
+      "imageBytes": 321509,
+      "thumbnailBytes": 58003,
+      "sha256": "58d7176ccf527d518b1ea6f182f4eae56e3529a4b030eee20eebd8808d22e652"
     },
     {
       "id": "puzzle_007",
@@ -134,9 +134,9 @@
       "pieces": 144,
       "stars": 40,
       "prerequisiteId": "puzzle_006",
-      "imageBytes": 299959,
-      "thumbnailBytes": 41027,
-      "sha256": "9e18469a61821ab0ec02efec8cef785032f4f0813134808e5636ed83ad468972"
+      "imageBytes": 409614,
+      "thumbnailBytes": 54806,
+      "sha256": "8ba7170ab9a0a05e819f73bf8cfe50dafa9f07e3e8f99e4b399f0344aeea79e8"
     },
     {
       "id": "puzzle_008",
@@ -153,9 +153,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_007",
-      "imageBytes": 303014,
-      "thumbnailBytes": 42158,
-      "sha256": "a96a587671ada665505589ba1fe0bfcdc0af792b61c2799ecb5a1ec74f6b481c"
+      "imageBytes": 346423,
+      "thumbnailBytes": 46040,
+      "sha256": "239cf3da50c5d25996346459bc9f717ed1ede589a1ea58a589c9b583f096fd21"
     },
     {
       "id": "puzzle_009",
@@ -172,9 +172,9 @@
       "pieces": 255,
       "stars": 70,
       "prerequisiteId": "puzzle_008",
-      "imageBytes": 280991,
-      "thumbnailBytes": 52283,
-      "sha256": "ea292d2cf4aa14f360bcac6821c6d6fcaad7b97ad82bd5c6aa1a88a4ff1f98cb"
+      "imageBytes": 305421,
+      "thumbnailBytes": 46267,
+      "sha256": "fb97c04d6b75ca7c1d9e895167a5b25af202b1f8786fa4928372be1697795abc"
     },
     {
       "id": "puzzle_010",
@@ -182,8 +182,8 @@
       "title": "Puzzle 010",
       "image": "images/puzzle_010.jpg",
       "thumbnail": "thumbnails/puzzle_010.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -191,9 +191,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_009",
-      "imageBytes": 291285,
-      "thumbnailBytes": 57768,
-      "sha256": "577b60ff6c74bce5b54edad3a148ba28a1dff59319fcd81e6f6aecf6878b06a1"
+      "imageBytes": 384062,
+      "thumbnailBytes": 55821,
+      "sha256": "0e3ba38ac5cb8ea55907d2215aa99a3a9525ab591e81c2a4fe8489170e0d0413"
     },
     {
       "id": "puzzle_011",
@@ -201,8 +201,8 @@
       "title": "Puzzle 011",
       "image": "images/puzzle_011.jpg",
       "thumbnail": "thumbnails/puzzle_011.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -210,9 +210,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_010",
-      "imageBytes": 263692,
-      "thumbnailBytes": 51686,
-      "sha256": "16e01d9cd3c37bbcc206e40af4190b0c4cf62cd636147817338c4862edcd2c76"
+      "imageBytes": 252082,
+      "thumbnailBytes": 34360,
+      "sha256": "7d8f9070484ae9e76023051f147b6660d8f27e22fd01120195281075bad9980e"
     },
     {
       "id": "puzzle_012",
@@ -220,8 +220,8 @@
       "title": "Puzzle 012",
       "image": "images/puzzle_012.jpg",
       "thumbnail": "thumbnails/puzzle_012.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -229,9 +229,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_011",
-      "imageBytes": 136672,
-      "thumbnailBytes": 31076,
-      "sha256": "2de174737b2306fae1d6d489dd6b9ecc13bd25be6b1849856e07081904987669"
+      "imageBytes": 316798,
+      "thumbnailBytes": 42533,
+      "sha256": "123ca654e5c970dda8f1074f429debd533b93a569621093d78c7bff55e04d719"
     },
     {
       "id": "puzzle_013",
@@ -239,8 +239,8 @@
       "title": "Puzzle 013",
       "image": "images/puzzle_013.jpg",
       "thumbnail": "thumbnails/puzzle_013.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -248,9 +248,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_012",
-      "imageBytes": 306177,
-      "thumbnailBytes": 58975,
-      "sha256": "bef93c548e81f35e4808cbf0dc1be6d1f7eeb4e37a249f05023f9754791e75b9"
+      "imageBytes": 326511,
+      "thumbnailBytes": 44509,
+      "sha256": "65b1260ee58d10fb41cd6daf05c2ff64331cfe2d7a5fa9f6725a83b53f99ae00"
     },
     {
       "id": "puzzle_014",
@@ -267,9 +267,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_013",
-      "imageBytes": 391654,
-      "thumbnailBytes": 54770,
-      "sha256": "fe821d22ecaf0aa4462c4df172301c0ae716b412f3499c17f0fd839577df0fdc"
+      "imageBytes": 389555,
+      "thumbnailBytes": 54888,
+      "sha256": "83a60aaaf8f119286896ccf26475b116266521f324d600b414f55a60eead454f"
     },
     {
       "id": "puzzle_015",
@@ -286,9 +286,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_014",
-      "imageBytes": 146056,
-      "thumbnailBytes": 21520,
-      "sha256": "e8b7c7325b2d04818da90eef4ee2d4cf89ce3cf644dae086133a5b125166c1aa"
+      "imageBytes": 377640,
+      "thumbnailBytes": 51110,
+      "sha256": "902ac520ad5198c57f36966e81d387ac8e4b5caf4c97aaea3acf1448b1750a5f"
     },
     {
       "id": "puzzle_016",
@@ -296,8 +296,8 @@
       "title": "Puzzle 016",
       "image": "images/puzzle_016.jpg",
       "thumbnail": "thumbnails/puzzle_016.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -305,9 +305,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_015",
-      "imageBytes": 210873,
-      "thumbnailBytes": 45164,
-      "sha256": "420f7a0d949ded7d1412c09159b62526ce0942592d554b2ea96c4a8a3fac0b19"
+      "imageBytes": 313014,
+      "thumbnailBytes": 43264,
+      "sha256": "2885c12d4a075aa3e0fee001ede86c79e192ce3beb1c13b063ed29a081ff96e4"
     },
     {
       "id": "puzzle_017",
@@ -315,8 +315,8 @@
       "title": "Puzzle 017",
       "image": "images/puzzle_017.jpg",
       "thumbnail": "thumbnails/puzzle_017.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 15,
@@ -324,9 +324,9 @@
       "pieces": 255,
       "stars": 70,
       "prerequisiteId": "puzzle_016",
-      "imageBytes": 285488,
-      "thumbnailBytes": 56193,
-      "sha256": "1e808ee79c967fee831d5f0e0af50eb06d9ef2919d995368c796d8e052b65408"
+      "imageBytes": 327929,
+      "thumbnailBytes": 43233,
+      "sha256": "4d677a2779f98b6aa3f31b8d2bf93a774dd80bb857711ba0dae6c4cacaeabf55"
     },
     {
       "id": "puzzle_018",
@@ -334,8 +334,8 @@
       "title": "Puzzle 018",
       "image": "images/puzzle_018.jpg",
       "thumbnail": "thumbnails/puzzle_018.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 20,
@@ -343,9 +343,9 @@
       "pieces": 400,
       "stars": 100,
       "prerequisiteId": "puzzle_017",
-      "imageBytes": 235776,
-      "thumbnailBytes": 49789,
-      "sha256": "513acc73c00e7639913cff97e97f44b803ac9c0d936d7b66088c48bb10c18822"
+      "imageBytes": 234455,
+      "thumbnailBytes": 32557,
+      "sha256": "3ed214198809f42fbe6cc76751b094a3429b315162985cc5b59441b7930061e9"
     },
     {
       "id": "puzzle_019",
@@ -353,8 +353,8 @@
       "title": "Puzzle 019",
       "image": "images/puzzle_019.jpg",
       "thumbnail": "thumbnails/puzzle_019.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -362,9 +362,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_018",
-      "imageBytes": 249726,
-      "thumbnailBytes": 51585,
-      "sha256": "ba512fb348d47e43e9a9f16f403f8154b9e56eff54d333316015df07b01b7d7c"
+      "imageBytes": 363108,
+      "thumbnailBytes": 48233,
+      "sha256": "c2ab6f2b98fd9f835c541f340f0e18aed9134ce2b77f6a96ad60e746f935aba7"
     },
     {
       "id": "puzzle_020",
@@ -372,8 +372,8 @@
       "title": "Puzzle 020",
       "image": "images/puzzle_020.jpg",
       "thumbnail": "thumbnails/puzzle_020.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -381,9 +381,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_019",
-      "imageBytes": 221604,
-      "thumbnailBytes": 45998,
-      "sha256": "7f2749d32805b237eda1be307a322dfa4d6d0f2228d5ea31e39bd101af4c9609"
+      "imageBytes": 422632,
+      "thumbnailBytes": 56298,
+      "sha256": "ffe74353eadd73c9e27e740df24508d335d2c5df5083a8edff0f0ee9f1b3c031"
     },
     {
       "id": "puzzle_021",
@@ -391,8 +391,8 @@
       "title": "Puzzle 021",
       "image": "images/puzzle_021.jpg",
       "thumbnail": "thumbnails/puzzle_021.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
      "rows": 6,
@@ -400,9 +400,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_020",
-      "imageBytes": 204785,
-      "thumbnailBytes": 40877,
-      "sha256": "c0285106ca1293cb55e1762ae3b263c7daaf5c6f8d7e85adccbf77140ebb61d0"
+      "imageBytes": 321722,
+      "thumbnailBytes": 45025,
+      "sha256": "a73d3a5777da9a61eafc7ba10af2d4be6219a20360f81af696ac530c956dc92a"
     },
     {
       "id": "puzzle_022",
@@ -410,8 +410,8 @@
       "title": "Puzzle 022",
       "image": "images/puzzle_022.jpg",
       "thumbnail": "thumbnails/puzzle_022.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -419,9 +419,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_021",
-      "imageBytes": 271911,
-      "thumbnailBytes": 52938,
-      "sha256": "effbca84337d5b5df3d31983912a8d19eac44cc384b0fb08a1d50d0286b25a55"
+      "imageBytes": 237778,
+      "thumbnailBytes": 27229,
+      "sha256": "663b95cfef68e004687d4d796799f9f005a1bea09b00d7d255be1f88784d1c0d"
     },
     {
       "id": "puzzle_023",
@@ -429,8 +429,8 @@
       "title": "Puzzle 023",
       "image": "images/puzzle_023.jpg",
       "thumbnail": "thumbnails/puzzle_023.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 12,
@@ -438,9 +438,9 @@
       "pieces": 144,
       "stars": 40,
       "prerequisiteId": "puzzle_022",
-      "imageBytes": 411345,
-      "thumbnailBytes": 75430,
-      "sha256": "c148952dfe2bacaf77c1c483ea29cce3fab2f433c3c188d3e9201e55377cfac8"
+      "imageBytes": 350358,
+      "thumbnailBytes": 47156,
+      "sha256": "ccc0c6412b3bdf709855ea159e79127f63ae3ab3e7fc8baad7183e3544504d6c"
     },
     {
       "id": "puzzle_024",
@@ -448,8 +448,8 @@
       "title": "Puzzle 024",
       "image": "images/puzzle_024.jpg",
       "thumbnail": "thumbnails/puzzle_024.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -457,9 +457,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_023",
-      "imageBytes": 263267,
-      "thumbnailBytes": 50361,
-      "sha256": "3867a81c4e395ff9102bb8d9a7e133a9f740870551a9dd764d57965ef1871b94"
+      "imageBytes": 335424,
+      "thumbnailBytes": 46566,
+      "sha256": "6d7c6019f2525a04fcb12df9cd83d7b2126a3d92d7f185005fa5bb4b8fbb94c7"
     },
     {
       "id": "puzzle_025",
@@ -467,8 +467,8 @@
       "title": "Puzzle 025",
       "image": "images/puzzle_025.jpg",
       "thumbnail": "thumbnails/puzzle_025.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -476,9 +476,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_024",
-      "imageBytes": 244097,
-      "thumbnailBytes": 48101,
-      "sha256": "05e573f4ad96dd25db86855dba7abc4cc331faa4000132d1442ea3eb84d39c73"
+      "imageBytes": 347347,
+      "thumbnailBytes": 47078,
+      "sha256": "57774bc59cb648f692181d8496b0d07af6ef86a8f0119bb3d4d918bc41c0eb1e"
     },
     {
       "id": "puzzle_026",
@@ -486,8 +486,8 @@
       "title": "Puzzle 026",
       "image": "images/puzzle_026.jpg",
       "thumbnail": "thumbnails/puzzle_026.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 12,
@@ -495,9 +495,9 @@
       "pieces": 144,
       "stars": 40,
       "prerequisiteId": "puzzle_025",
-      "imageBytes": 283997,
-      "thumbnailBytes": 54692,
-      "sha256": "ea933a7feb54ff984dd7b90144eacfa1f7c0a78cd8a789b97f8649183a2cded6"
+      "imageBytes": 295921,
+      "thumbnailBytes": 40268,
+      "sha256": "c167ab4392d8951de712f84a8309e590b21911aca66778088bd8330d92dd0976"
     },
     {
       "id": "puzzle_027",
@@ -505,8 +505,8 @@
       "title": "Puzzle 027",
       "image": "images/puzzle_027.jpg",
       "thumbnail": "thumbnails/puzzle_027.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -514,9 +514,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_026",
-      "imageBytes": 266934,
-      "thumbnailBytes": 53578,
-      "sha256": "67fcdffd1c7718c20bfb6043d9147a16068f0d68506d5f56039c32221171487e"
+      "imageBytes": 308839,
+      "thumbnailBytes": 43450,
+      "sha256": "7bffd9657dd89ebbf701e668f88b6bd604eaa690f10f9d08233caf4bb7fdfd61"
     },
     {
       "id": "puzzle_028",
@@ -524,8 +524,8 @@
       "title": "Puzzle 028",
       "image": "images/puzzle_028.jpg",
       "thumbnail": "thumbnails/puzzle_028.jpg",
-      "width": 756,
-      "height": 756,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -533,9 +533,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_027",
-      "imageBytes": 201921,
-      "thumbnailBytes": 50073,
-      "sha256": "299cb20e44c133071cf81a4b6015bd641f9e117dbd9f385bc15904dc0a2547d8"
+      "imageBytes": 331721,
+      "thumbnailBytes": 44346,
+      "sha256": "76783cd8c415b694be8b47436bf0ab8e13cdb138a83648b7a20065ff7227ccc8"
     },
     {
       "id": "puzzle_029",
@@ -543,8 +543,8 @@
       "title": "Puzzle 029",
       "image": "images/puzzle_029.jpg",
       "thumbnail": "thumbnails/puzzle_029.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -552,9 +552,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_028",
-      "imageBytes": 216825,
-      "thumbnailBytes": 45260,
-      "sha256": "08c7e7cb71492f48cfaffee82f412c5f8fefc9483d769a887d7bfe08399a85aa"
+      "imageBytes": 309931,
+      "thumbnailBytes": 41452,
+      "sha256": "234b0d657ed381505d7b1380160a545c1ed9e63673ec7f8ac554dcc7f5ef5af9"
     },
     {
       "id": "puzzle_030",
@@ -562,8 +562,8 @@
       "title": "Puzzle 030",
       "image": "images/puzzle_030.jpg",
       "thumbnail": "thumbnails/puzzle_030.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
        "rows": 12,
@@ -571,9 +571,9 @@
       "pieces": 144,
       "stars": 40,
       "prerequisiteId": "puzzle_029",
-      "imageBytes": 307251,
-      "thumbnailBytes": 56010,
-      "sha256": "6297e8d83047f24ec9db15d1e2c6badc93e92541749974ed40eaed277e611427"
+      "imageBytes": 242197,
+      "thumbnailBytes": 32303,
+      "sha256": "ae7319ca2998178bd6cc1ce8d0a341e7d2b0dbc01211e7a59b69407d01ec8764"
     },
     {
       "id": "puzzle_031",
@@ -581,8 +581,8 @@
       "title": "Puzzle 031",
       "image": "images/puzzle_031.jpg",
       "thumbnail": "thumbnails/puzzle_031.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 6,
@@ -590,9 +590,9 @@
       "pieces": 36,
       "stars": 5,
       "prerequisiteId": "puzzle_030",
-      "imageBytes": 337830,
-      "thumbnailBytes": 70463,
-      "sha256": "cdafd89a019db03334c27295c39f9132b940dc88c434ef2667f800c96f2cf93c"
+      "imageBytes": 440709,
+      "thumbnailBytes": 60709,
+      "sha256": "22a70dd89045bc7fe164c66d383c58b0d3c47ba27749ca1fd7ecb57da7bbc8e4"
     },
     {
       "id": "puzzle_032",
@@ -600,8 +600,8 @@
       "title": "Puzzle 032",
       "image": "images/puzzle_032.jpg",
       "thumbnail": "thumbnails/puzzle_032.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -609,9 +609,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_031",
-      "imageBytes": 281627,
-      "thumbnailBytes": 55008,
-      "sha256": "1c1a367b6e34105b39450ab9f1895f52081fcb8fff4493745aac2bade61f32f8"
+      "imageBytes": 284819,
+      "thumbnailBytes": 38623,
+      "sha256": "1085ea1c4c408ba57622fa5a4fefbc45487d286d144174761e7fa5fd2e8ee091"
     },
     {
       "id": "puzzle_033",
@@ -628,9 +628,9 @@
       "pieces": 100,
       "stars": 25,
       "prerequisiteId": "puzzle_032",
-      "imageBytes": 227027,
-      "thumbnailBytes": 27794,
-      "sha256": "ef50c931b693796f1c01c62a9e5b9817c7538d317792548677ba514c4e55cf46"
+      "imageBytes": 389255,
+      "thumbnailBytes": 56353,
+      "sha256": "a015a0c32395e46f961c31a847cacacb1c582d76bbca4014e89e30bf0bb67b48"
     },
     {
       "id": "puzzle_034",
@@ -638,6 +638,25 @@
       "title": "Puzzle 034",
       "image": "images/puzzle_034.jpg",
       "thumbnail": "thumbnails/puzzle_034.jpg",
+      "width": 864,
+      "height": 864,
+      "thumbnailWidth": 400,
+      "thumbnailHeight": 400,
+      "rows": 6,
+      "columns": 6,
+      "pieces": 36,
+      "stars": 5,
+      "prerequisiteId": "puzzle_033",
+      "imageBytes": 271911,
+      "thumbnailBytes": 52938,
+      "sha256": "effbca84337d5b5df3d31983912a8d19eac44cc384b0fb08a1d50d0286b25a55"
+    },
+    {
+      "id": "puzzle_035",
+      "order": 35,
+      "title": "Puzzle 035",
+      "image": "images/puzzle_035.jpg",
+      "thumbnail": "thumbnails/puzzle_035.jpg",
       "width": 1024,
       "height": 1024,
       "thumbnailWidth": 400,
@@ -646,29 +665,10 @@
       "columns": 6,
       "pieces": 36,
       "stars": 5,
-      "prerequisiteId": "puzzle_033",
-      "imageBytes": 101899,
-      "thumbnailBytes": 21174,
-      "sha256": "3d5bea1356e51bbb81a165215dd824dd917288382a994f89a4b6a5882c1e6a06"
-    },
-    {
-      "id": "puzzle_035",
-      "order": 35,
-      "title": "Puzzle 035",
-      "image": "images/puzzle_035.jpg",
-      "thumbnail": "thumbnails/puzzle_035.jpg",
-      "width": 1960,
-      "height": 1960,
-      "thumbnailWidth": 400,
-      "thumbnailHeight": 400,
-      "rows": 6,
-      "columns": 6,
-      "pieces": 36,
-      "stars": 5,
       "prerequisiteId": "puzzle_034",
-      "imageBytes": 967582,
-      "thumbnailBytes": 40887,
-      "sha256": "e36757d126e7f23892808d662bbba9756b68800b6cf3bfd226353bf2e411df37"
+      "imageBytes": 378280,
+      "thumbnailBytes": 58518,
+      "sha256": "6aa44114f49593112d0f9ee99e6fe53a2201a912c1402646d2245a3a0291ac42"
     },
     {
       "id": "puzzle_036",
@@ -685,9 +685,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_035",
-      "imageBytes": 163481,
-      "thumbnailBytes": 31379,
-      "sha256": "43bb94e9f1afeaad5211cae867daee841079a14c94e6a7fca1c7e91742cc2468"
+      "imageBytes": 277359,
+      "thumbnailBytes": 40250,
+      "sha256": "0e66333a5b3c1bd3ada0ed8bc423a4b1d6012e9fb5c924a409b5f2809aa1ab2b"
     },
     {
       "id": "puzzle_037",
@@ -695,8 +695,8 @@
       "title": "Puzzle 037",
       "image": "images/puzzle_037.jpg",
       "thumbnail": "thumbnails/puzzle_037.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -704,9 +704,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_036",
-      "imageBytes": 291181,
-      "thumbnailBytes": 58943,
-      "sha256": "1562eba7fc694980e0c62dbe456dd7b8be07482bda938fb1ee8f5dafc81809d0"
+      "imageBytes": 265695,
+      "thumbnailBytes": 35949,
+      "sha256": "54dadd48bf422e8d5ea3ef26134fdfd8961db3864a95ba2f984056989966cec5"
     },
     {
       "id": "puzzle_038",
@@ -714,8 +714,8 @@
       "title": "Puzzle 038",
       "image": "images/puzzle_038.jpg",
       "thumbnail": "thumbnails/puzzle_038.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -723,9 +723,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_037",
-      "imageBytes": 282443,
-      "thumbnailBytes": 51117,
-      "sha256": "8e679ed012b589dff76c060aee0c423607765a6d95d4da20f596c4bcad33d882"
+      "imageBytes": 144906,
+      "thumbnailBytes": 24588,
+      "sha256": "dc323319ab1f9943168617fcd6d16b36fadf0a886e70ef5fbc1f13a30d4be361"
     },
     {
       "id": "puzzle_039",
@@ -733,8 +733,8 @@
       "title": "Puzzle 039",
       "image": "images/puzzle_039.jpg",
       "thumbnail": "thumbnails/puzzle_039.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -742,9 +742,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_038",
-      "imageBytes": 202086,
-      "thumbnailBytes": 41978,
-      "sha256": "515af0ff113edb0f03f2eabe1610b92238bf50a1186a114e93ee17da304dd3e6"
+      "imageBytes": 408800,
+      "thumbnailBytes": 54214,
+      "sha256": "b1770659efc24d5b4ab9070fd5f370bf3281459d9c77c26b167335139e202b7d"
     },
     {
       "id": "puzzle_040",
@@ -752,8 +752,8 @@
       "title": "Puzzle 040",
       "image": "images/puzzle_040.jpg",
       "thumbnail": "thumbnails/puzzle_040.jpg",
-      "width": 864,
-      "height": 864,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -761,9 +761,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_039",
-      "imageBytes": 321509,
-      "thumbnailBytes": 58003,
-      "sha256": "58d7176ccf527d518b1ea6f182f4eae56e3529a4b030eee20eebd8808d22e652"
+      "imageBytes": 381283,
+      "thumbnailBytes": 52110,
+      "sha256": "3386bfbb624743932b5501ba4b6c7696d4cd32808c88cc47d1255642c7c38b66"
     },
     {
       "id": "puzzle_041",
@@ -780,9 +780,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_040",
-      "imageBytes": 409614,
-      "thumbnailBytes": 54806,
-      "sha256": "8ba7170ab9a0a05e819f73bf8cfe50dafa9f07e3e8f99e4b399f0344aeea79e8"
+      "imageBytes": 314616,
+      "thumbnailBytes": 46513,
+      "sha256": "814c1d492a35cef9e29089da660a19150bfd0b8c757ca407211d14ec20803717"
     },
     {
       "id": "puzzle_042",
@@ -799,9 +799,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_041",
-      "imageBytes": 346423,
-      "thumbnailBytes": 46040,
-      "sha256": "239cf3da50c5d25996346459bc9f717ed1ede589a1ea58a589c9b583f096fd21"
+      "imageBytes": 335806,
+      "thumbnailBytes": 46087,
+      "sha256": "12538e971194489dde3940211c6b77aa12f5c210469cc0b1d16836cf793d6de2"
     },
     {
       "id": "puzzle_043",
@@ -818,9 +818,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_042",
-      "imageBytes": 305421,
-      "thumbnailBytes": 46267,
-      "sha256": "fb97c04d6b75ca7c1d9e895167a5b25af202b1f8786fa4928372be1697795abc"
+      "imageBytes": 368403,
+      "thumbnailBytes": 49078,
+      "sha256": "0bd108e89f41393cdcf4031aacbc9507dd818be6fd63bc8fffabcfa44e51d069"
     },
     {
       "id": "puzzle_044",
@@ -837,9 +837,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_043",
-      "imageBytes": 384062,
-      "thumbnailBytes": 55821,
-      "sha256": "0e3ba38ac5cb8ea55907d2215aa99a3a9525ab591e81c2a4fe8489170e0d0413"
+      "imageBytes": 365877,
+      "thumbnailBytes": 54834,
+      "sha256": "b121de4a73fb92eb577d2635d7b58af994b0d584b3c5ab015d0c9fccd9106d27"
     },
     {
       "id": "puzzle_045",
@@ -856,9 +856,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_044",
-      "imageBytes": 252082,
-      "thumbnailBytes": 34360,
-      "sha256": "7d8f9070484ae9e76023051f147b6660d8f27e22fd01120195281075bad9980e"
+      "imageBytes": 286791,
+      "thumbnailBytes": 41148,
+      "sha256": "fa16157b2506b1dabc1d7cb47a2487741933ed29a82ef6fe6af022d9ee0c111f"
     },
     {
       "id": "puzzle_046",
@@ -875,9 +875,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_045",
-      "imageBytes": 316798,
-      "thumbnailBytes": 42533,
-      "sha256": "123ca654e5c970dda8f1074f429debd533b93a569621093d78c7bff55e04d719"
+      "imageBytes": 255547,
+      "thumbnailBytes": 40489,
+      "sha256": "2ce7d72b959c769e8ff5c0b8e6f605c3f4b710177c44b2269870ae857e550bf0"
     },
     {
       "id": "puzzle_047",
@@ -894,9 +894,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_046",
-      "imageBytes": 326511,
-      "thumbnailBytes": 44509,
-      "sha256": "65b1260ee58d10fb41cd6daf05c2ff64331cfe2d7a5fa9f6725a83b53f99ae00"
+      "imageBytes": 304244,
+      "thumbnailBytes": 43752,
+      "sha256": "63e7cccf37fea9b011259daaec57a4b9d4b914e38d2f1ea93b6c777a41ace615"
     },
     {
       "id": "puzzle_048",
@@ -913,9 +913,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_047",
-      "imageBytes": 389555,
-      "thumbnailBytes": 54888,
-      "sha256": "83a60aaaf8f119286896ccf26475b116266521f324d600b414f55a60eead454f"
+      "imageBytes": 322570,
+      "thumbnailBytes": 47293,
+      "sha256": "a0550d690a6dd62268a2c19096bbb00c9201eee6e680cbb37e65a2a00374fec8"
     },
     {
       "id": "puzzle_049",
@@ -932,9 +932,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_048",
-      "imageBytes": 377640,
-      "thumbnailBytes": 51110,
-      "sha256": "902ac520ad5198c57f36966e81d387ac8e4b5caf4c97aaea3acf1448b1750a5f"
+      "imageBytes": 406181,
+      "thumbnailBytes": 57513,
+      "sha256": "66cc5524331dcb15079ec8a5ac3c0fd24d7fd10e861d17eb5e8eefcbcbdfa737"
     },
     {
       "id": "puzzle_050",
@@ -951,9 +951,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_049",
-      "imageBytes": 313014,
-      "thumbnailBytes": 43264,
-      "sha256": "2885c12d4a075aa3e0fee001ede86c79e192ce3beb1c13b063ed29a081ff96e4"
+      "imageBytes": 360171,
+      "thumbnailBytes": 55351,
+      "sha256": "1efe3925ae1abf7b2c624c0e146e388423faf0af7f3b8def5fe89a08fd4a6a15"
     },
     {
       "id": "puzzle_051",
@@ -970,9 +970,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_050",
-      "imageBytes": 327929,
-      "thumbnailBytes": 43233,
-      "sha256": "4d677a2779f98b6aa3f31b8d2bf93a774dd80bb857711ba0dae6c4cacaeabf55"
+      "imageBytes": 350839,
+      "thumbnailBytes": 53722,
+      "sha256": "84323e004a5e90d6b263ebf1c14ec8024cfccb891a6dc3d5e72b2a64326a45cc"
     },
     {
       "id": "puzzle_052",
@@ -989,9 +989,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_051",
-      "imageBytes": 234455,
-      "thumbnailBytes": 32557,
-      "sha256": "3ed214198809f42fbe6cc76751b094a3429b315162985cc5b59441b7930061e9"
+      "imageBytes": 313878,
+      "thumbnailBytes": 46313,
+      "sha256": "52ef28ddf7d8841a00f215ca9208ff1ce45d8de83eb476d02c5330cfa71d1ffa"
     },
     {
       "id": "puzzle_053",
@@ -1008,9 +1008,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_052",
-      "imageBytes": 363108,
-      "thumbnailBytes": 48233,
-      "sha256": "c2ab6f2b98fd9f835c541f340f0e18aed9134ce2b77f6a96ad60e746f935aba7"
+      "imageBytes": 267898,
+      "thumbnailBytes": 38516,
+      "sha256": "1199e0be91b1ce5b171fc2a6f07c14132a8af164fc93611c037da73f5c7b060d"
     },
     {
       "id": "puzzle_054",
@@ -1027,9 +1027,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_053",
-      "imageBytes": 422632,
-      "thumbnailBytes": 56298,
-      "sha256": "ffe74353eadd73c9e27e740df24508d335d2c5df5083a8edff0f0ee9f1b3c031"
+      "imageBytes": 269232,
+      "thumbnailBytes": 38605,
+      "sha256": "0a167347b9cc0b1ae942a6e4bbdadb263b764f8106f255e1062d2476d68ac60b"
     },
     {
       "id": "puzzle_055",
@@ -1046,9 +1046,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_054",
-      "imageBytes": 321722,
-      "thumbnailBytes": 45025,
-      "sha256": "a73d3a5777da9a61eafc7ba10af2d4be6219a20360f81af696ac530c956dc92a"
+      "imageBytes": 300457,
+      "thumbnailBytes": 45046,
+      "sha256": "7fd1a445fe7b51dcd1f15787bbf2e74fd3a3407bd8ad5017e4954130d87cea3f"
     },
     {
       "id": "puzzle_056",
@@ -1065,9 +1065,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_055",
-      "imageBytes": 237778,
-      "thumbnailBytes": 27229,
-      "sha256": "663b95cfef68e004687d4d796799f9f005a1bea09b00d7d255be1f88784d1c0d"
+      "imageBytes": 400262,
+      "thumbnailBytes": 56317,
+      "sha256": "1ad6eff6f8bd20b8faecaba3ac12ac9e32c8f2e4b0f80b75a1c439cadf7c3084"
     },
     {
       "id": "puzzle_057",
@@ -1084,9 +1084,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_056",
-      "imageBytes": 350358,
-      "thumbnailBytes": 47156,
-      "sha256": "ccc0c6412b3bdf709855ea159e79127f63ae3ab3e7fc8baad7183e3544504d6c"
+      "imageBytes": 317784,
+      "thumbnailBytes": 48696,
+      "sha256": "9c3f8e678b6d5d17d3daf773b99676bf465a2bf0deb2242ba7688e5e3dab293f"
     },
     {
       "id": "puzzle_058",
@@ -1103,9 +1103,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_057",
-      "imageBytes": 335424,
-      "thumbnailBytes": 46566,
-      "sha256": "6d7c6019f2525a04fcb12df9cd83d7b2126a3d92d7f185005fa5bb4b8fbb94c7"
+      "imageBytes": 349790,
+      "thumbnailBytes": 50290,
+      "sha256": "3ca4291787eaad014f3ff7114c00a123d2c0bcb2f5d20f3f2ba377483d2e1304"
     },
     {
       "id": "puzzle_059",
@@ -1122,9 +1122,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_058",
-      "imageBytes": 347347,
-      "thumbnailBytes": 47078,
-      "sha256": "57774bc59cb648f692181d8496b0d07af6ef86a8f0119bb3d4d918bc41c0eb1e"
+      "imageBytes": 264285,
+      "thumbnailBytes": 40435,
+      "sha256": "01aeb939bc719b48c80ef41111247380ed6a517431cc80c22ba7ad5509a90941"
     },
     {
       "id": "puzzle_060",
@@ -1141,9 +1141,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_059",
-      "imageBytes": 295921,
-      "thumbnailBytes": 40268,
-      "sha256": "c167ab4392d8951de712f84a8309e590b21911aca66778088bd8330d92dd0976"
+      "imageBytes": 386146,
+      "thumbnailBytes": 56435,
+      "sha256": "74d2f31d25b638b76f791289af4ad83f9c9ea6b4b5c50a4fa7899423d0d7fe61"
     },
     {
       "id": "puzzle_061",
@@ -1160,9 +1160,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_060",
-      "imageBytes": 308839,
-      "thumbnailBytes": 43450,
-      "sha256": "7bffd9657dd89ebbf701e668f88b6bd604eaa690f10f9d08233caf4bb7fdfd61"
+      "imageBytes": 371206,
+      "thumbnailBytes": 51727,
+      "sha256": "8b4a17a4ff64292b5c9efe4aafa28b080c8dcc227f44e657065063ee78eb6e28"
     },
     {
       "id": "puzzle_062",
@@ -1179,9 +1179,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_061",
-      "imageBytes": 331721,
-      "thumbnailBytes": 44346,
-      "sha256": "76783cd8c415b694be8b47436bf0ab8e13cdb138a83648b7a20065ff7227ccc8"
+      "imageBytes": 303472,
+      "thumbnailBytes": 50460,
+      "sha256": "e357388a2dc2f1c1feea0250aeacb77b1a6de664518f2054b77f4be1ef5c4831"
     },
     {
       "id": "puzzle_063",
@@ -1198,9 +1198,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_062",
-      "imageBytes": 309931,
-      "thumbnailBytes": 41452,
-      "sha256": "234b0d657ed381505d7b1380160a545c1ed9e63673ec7f8ac554dcc7f5ef5af9"
+      "imageBytes": 258161,
+      "thumbnailBytes": 38383,
+      "sha256": "1b93ce6b946c0104e9b95a6b9d841d64fd676bef81915ba59c081e16c264acb3"
     },
     {
       "id": "puzzle_064",
@@ -1217,9 +1217,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_063",
-      "imageBytes": 242197,
-      "thumbnailBytes": 32303,
-      "sha256": "ae7319ca2998178bd6cc1ce8d0a341e7d2b0dbc01211e7a59b69407d01ec8764"
+      "imageBytes": 265132,
+      "thumbnailBytes": 40328,
+      "sha256": "9674b2b5c083deccd36f2cfffa0b4b3738597a7169b84859d583b03f8ffe6a6b"
     },
     {
       "id": "puzzle_065",
@@ -1236,9 +1236,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_064",
-      "imageBytes": 440709,
-      "thumbnailBytes": 60709,
-      "sha256": "22a70dd89045bc7fe164c66d383c58b0d3c47ba27749ca1fd7ecb57da7bbc8e4"
+      "imageBytes": 290223,
+      "thumbnailBytes": 42428,
+      "sha256": "fe6985b21440875113f571bfc15838449294ee1fa56c882812de18e130e8201b"
     },
     {
       "id": "puzzle_066",
@@ -1255,9 +1255,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_065",
-      "imageBytes": 284819,
-      "thumbnailBytes": 38623,
-      "sha256": "1085ea1c4c408ba57622fa5a4fefbc45487d286d144174761e7fa5fd2e8ee091"
+      "imageBytes": 320584,
+      "thumbnailBytes": 44888,
+      "sha256": "25c96dc61ea21dd9c33f1ef95866ed96eb78cee5c2d33c0f509f545bc2c9c2b7"
     },
     {
       "id": "puzzle_067",
@@ -1274,9 +1274,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_066",
-      "imageBytes": 316775,
-      "thumbnailBytes": 42662,
-      "sha256": "dd735f13689427f5d3825cefaf6f98f8a57100189e8939d45e51da831f66519a"
+      "imageBytes": 311937,
+      "thumbnailBytes": 50968,
+      "sha256": "b342283ec53db70c9b8c5ff7901fdfcc14b40acd67d21501089f166c92d8a62b"
     },
     {
       "id": "puzzle_068",
@@ -1284,8 +1284,8 @@
       "title": "Puzzle 068",
       "image": "images/puzzle_068.jpg",
       "thumbnail": "thumbnails/puzzle_068.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 1254,
+      "height": 1254,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1293,9 +1293,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_067",
-      "imageBytes": 378602,
-      "thumbnailBytes": 50328,
-      "sha256": "bd0bef613ad5fbe4cad046504655fed285d773dedfc7d6211013ee2b1cb86eb4"
+      "imageBytes": 796929,
+      "thumbnailBytes": 72558,
+      "sha256": "83ce98899347bd6c5f2223621d22c3977679a4c81e6bc496e888e5fffefa73db"
     },
     {
       "id": "puzzle_069",
@@ -1312,9 +1312,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_068",
-      "imageBytes": 380580,
-      "thumbnailBytes": 47525,
-      "sha256": "901a33f9a223881da6badbf73eb86e4e1268ddb787fdec078f49c6439fd3034f"
+      "imageBytes": 367952,
+      "thumbnailBytes": 50584,
+      "sha256": "9e3693d2d4d8843447a380f044eded07bed859bf3ee97ab7cb46fa5ef4bceb6f"
     },
     {
       "id": "puzzle_070",
@@ -1331,9 +1331,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_069",
-      "imageBytes": 765425,
-      "thumbnailBytes": 73836,
-      "sha256": "d1c2f37ebec5435923566b6849c5528eecf98effeb278e1d4d2d07be67559193"
+      "imageBytes": 770463,
+      "thumbnailBytes": 73993,
+      "sha256": "87b6eed1c79b03b59b052ef7203303389a7805e52b5ffef47c5da4e660c34b50"
     },
     {
       "id": "puzzle_071",
@@ -1350,9 +1350,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_070",
-      "imageBytes": 202755,
-      "thumbnailBytes": 37411,
-      "sha256": "ac63004f1a4c890edfba10a103ade9300721e53ae6caa8d27b4a77796a2f991f"
+      "imageBytes": 305421,
+      "thumbnailBytes": 46267,
+      "sha256": "fb97c04d6b75ca7c1d9e895167a5b25af202b1f8786fa4928372be1697795abc"
     },
     {
       "id": "puzzle_072",
@@ -1360,6 +1360,25 @@
       "title": "Puzzle 072",
       "image": "images/puzzle_072.jpg",
       "thumbnail": "thumbnails/puzzle_072.jpg",
+      "width": 1254,
+      "height": 1254,
+      "thumbnailWidth": 400,
+      "thumbnailHeight": 400,
+      "rows": 8,
+      "columns": 8,
+      "pieces": 64,
+      "stars": 10,
+      "prerequisiteId": "puzzle_071",
+      "imageBytes": 816690,
+      "thumbnailBytes": 74949,
+      "sha256": "bd984b3ae4c12f2d7ffe1e26a82ae99066cdf78b2cfaabe39fd78463c6ece78b"
+    },
+    {
+      "id": "puzzle_073",
+      "order": 73,
+      "title": "Puzzle 073",
+      "image": "images/puzzle_073.jpg",
+      "thumbnail": "thumbnails/puzzle_073.jpg",
       "width": 1024,
       "height": 1024,
       "thumbnailWidth": 400,
@@ -1368,29 +1387,10 @@
       "columns": 8,
       "pieces": 64,
       "stars": 10,
-      "prerequisiteId": "puzzle_071",
-      "imageBytes": 442571,
-      "thumbnailBytes": 58133,
-      "sha256": "e35031ce91d6afbe6c2f524fb957c0fd4f509c9d39bc61f9a31a387a0236b765"
-    },
-    {
-      "id": "puzzle_073",
-      "order": 73,
-      "title": "Puzzle 073",
-      "image": "images/puzzle_073.jpg",
-      "thumbnail": "thumbnails/puzzle_073.jpg",
-      "width": 1254,
-      "height": 1254,
-      "thumbnailWidth": 400,
-      "thumbnailHeight": 400,
-      "rows": 20,
-      "columns": 20,
-      "pieces": 400,
-      "stars": 100,
       "prerequisiteId": "puzzle_072",
-      "imageBytes": 770787,
-      "thumbnailBytes": 71796,
-      "sha256": "ac36d91f3bba1ba29a86f9601fa7d03c266f0b78adfc92eb3da94a0cfccb6226"
+      "imageBytes": 380689,
+      "thumbnailBytes": 50591,
+      "sha256": "8fb6e7492f95605c9b426f4d639be5512436a3215c1413e60617981592fac9a7"
     },
     {
       "id": "puzzle_074",
@@ -1407,9 +1407,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_073",
-      "imageBytes": 342025,
-      "thumbnailBytes": 48412,
-      "sha256": "d7fccd1464d9c27cf1feead51d09007cf8db8b7e43e174ef91ede1cf467dbcb2"
+      "imageBytes": 299959,
+      "thumbnailBytes": 41027,
+      "sha256": "9e18469a61821ab0ec02efec8cef785032f4f0813134808e5636ed83ad468972"
     },
     {
       "id": "puzzle_075",
@@ -1417,8 +1417,8 @@
       "title": "Puzzle 075",
       "image": "images/puzzle_075.jpg",
       "thumbnail": "thumbnails/puzzle_075.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 1024,
+      "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1426,9 +1426,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_074",
-      "imageBytes": 811183,
-      "thumbnailBytes": 75326,
-      "sha256": "b740c362032d20a47be8161a969e0bcde8a995922e3b3b93b830cec40b5e72f2"
+      "imageBytes": 303014,
+      "thumbnailBytes": 42158,
+      "sha256": "a96a587671ada665505589ba1fe0bfcdc0af792b61c2799ecb5a1ec74f6b481c"
     },
     {
       "id": "puzzle_076",
@@ -1445,9 +1445,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_075",
-      "imageBytes": 408008,
-      "thumbnailBytes": 53552,
-      "sha256": "02fe77ddda64bc929c10062d4d292ceddae1ba0b992375a8bf6c996d89b1980a"
+      "imageBytes": 280991,
+      "thumbnailBytes": 52283,
+      "sha256": "ea292d2cf4aa14f360bcac6821c6d6fcaad7b97ad82bd5c6aa1a88a4ff1f98cb"
     },
     {
       "id": "puzzle_077",
@@ -1455,8 +1455,8 @@
       "title": "Puzzle 077",
       "image": "images/puzzle_077.jpg",
       "thumbnail": "thumbnails/puzzle_077.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1464,9 +1464,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_076",
-      "imageBytes": 790143,
-      "thumbnailBytes": 73466,
-      "sha256": "7abec0acba67a4278d47418d7913278f86fe63bbf87e5dcedadab1319a581627"
+      "imageBytes": 291285,
+      "thumbnailBytes": 57768,
+      "sha256": "577b60ff6c74bce5b54edad3a148ba28a1dff59319fcd81e6f6aecf6878b06a1"
     },
     {
       "id": "puzzle_078",
@@ -1474,8 +1474,8 @@
       "title": "Puzzle 078",
       "image": "images/puzzle_078.jpg",
       "thumbnail": "thumbnails/puzzle_078.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1483,9 +1483,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_077",
-      "imageBytes": 324394,
-      "thumbnailBytes": 46416,
-      "sha256": "650d918854658892f85db240c3b62d8ce2a826b46f5761dd827277c841334d10"
+      "imageBytes": 263692,
+      "thumbnailBytes": 51686,
+      "sha256": "16e01d9cd3c37bbcc206e40af4190b0c4cf62cd636147817338c4862edcd2c76"
     },
     {
       "id": "puzzle_079",
@@ -1493,8 +1493,8 @@
       "title": "Puzzle 079",
       "image": "images/puzzle_079.jpg",
       "thumbnail": "thumbnails/puzzle_079.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1502,9 +1502,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_078",
-      "imageBytes": 753487,
-      "thumbnailBytes": 70020,
-      "sha256": "643751482332db48000d6ddb8d90f67c530ecfde5b7b0189cb3392f42537c2b3"
+      "imageBytes": 136672,
+      "thumbnailBytes": 31076,
+      "sha256": "2de174737b2306fae1d6d489dd6b9ecc13bd25be6b1849856e07081904987669"
     },
     {
       "id": "puzzle_080",
@@ -1512,6 +1512,25 @@
       "title": "Puzzle 080",
       "image": "images/puzzle_080.jpg",
       "thumbnail": "thumbnails/puzzle_080.jpg",
+      "width": 864,
+      "height": 864,
+      "thumbnailWidth": 400,
+      "thumbnailHeight": 400,
+      "rows": 8,
+      "columns": 8,
+      "pieces": 64,
+      "stars": 10,
+      "prerequisiteId": "puzzle_079",
+      "imageBytes": 306177,
+      "thumbnailBytes": 58975,
+      "sha256": "bef93c548e81f35e4808cbf0dc1be6d1f7eeb4e37a249f05023f9754791e75b9"
+    },
+    {
+      "id": "puzzle_081",
+      "order": 81,
+      "title": "Puzzle 081",
+      "image": "images/puzzle_081.jpg",
+      "thumbnail": "thumbnails/puzzle_081.jpg",
       "width": 1024,
       "height": 1024,
       "thumbnailWidth": 400,
@@ -1520,29 +1539,10 @@
       "columns": 8,
       "pieces": 64,
       "stars": 10,
-      "prerequisiteId": "puzzle_079",
-      "imageBytes": 502105,
-      "thumbnailBytes": 68707,
-      "sha256": "7d6eb6d954d747182d2550927b75f9431c0bb55eb4c0e75a9c1411696fe09676"
-    },
-    {
-      "id": "puzzle_081",
-      "order": 81,
-      "title": "Puzzle 081",
-      "image": "images/puzzle_081.jpg",
-      "thumbnail": "thumbnails/puzzle_081.jpg",
-      "width": 1254,
-      "height": 1254,
-      "thumbnailWidth": 400,
-      "thumbnailHeight": 400,
-      "rows": 8,
-      "columns": 8,
-      "pieces": 64,
-      "stars": 10,
       "prerequisiteId": "puzzle_080",
-      "imageBytes": 804700,
-      "thumbnailBytes": 78617,
-      "sha256": "e6d72fe80c534df6e398102147482a12c08d4df2ba9516efdbd09126a4af68f0"
+      "imageBytes": 391654,
+      "thumbnailBytes": 54770,
+      "sha256": "fe821d22ecaf0aa4462c4df172301c0ae716b412f3499c17f0fd839577df0fdc"
     },
     {
       "id": "puzzle_082",
@@ -1554,14 +1554,14 @@
       "height": 1024,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
-      "rows": 20,
-      "columns": 20,
-      "pieces": 400,
-      "stars": 100,
+      "rows": 8,
+      "columns": 8,
+      "pieces": 64,
+      "stars": 10,
       "prerequisiteId": "puzzle_081",
-      "imageBytes": 370563,
-      "thumbnailBytes": 50693,
-      "sha256": "3f9a6bab36f2559b20a530badb1cac12d4e79c6fc1c03f9f0515667b87398dcc"
+      "imageBytes": 146056,
+      "thumbnailBytes": 21520,
+      "sha256": "e8b7c7325b2d04818da90eef4ee2d4cf89ce3cf644dae086133a5b125166c1aa"
     },
     {
       "id": "puzzle_083",
@@ -1569,8 +1569,8 @@
       "title": "Puzzle 083",
       "image": "images/puzzle_083.jpg",
       "thumbnail": "thumbnails/puzzle_083.jpg",
-      "width": 1254,
-      "height": 1254,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1578,9 +1578,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_082",
-      "imageBytes": 791955,
-      "thumbnailBytes": 73885,
-      "sha256": "0923d4d67e484b13a0116a4d738949f38e3223955849f30e51d5e820adb0f966"
+      "imageBytes": 210873,
+      "thumbnailBytes": 45164,
+      "sha256": "420f7a0d949ded7d1412c09159b62526ce0942592d554b2ea96c4a8a3fac0b19"
     },
     {
       "id": "puzzle_084",
@@ -1597,9 +1597,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_083",
-      "imageBytes": 398080,
-      "thumbnailBytes": 73958,
-      "sha256": "811fc021812864e2fbc66bb20117fe28c557dd5cc0674de8f5235657c7787e36"
+      "imageBytes": 285488,
+      "thumbnailBytes": 56193,
+      "sha256": "1e808ee79c967fee831d5f0e0af50eb06d9ef2919d995368c796d8e052b65408"
     },
     {
       "id": "puzzle_085",
@@ -1616,9 +1616,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_084",
-      "imageBytes": 324856,
-      "thumbnailBytes": 66496,
-      "sha256": "788eaa3fa22e0706bc0780e080d301d17d2da73fec94b05d82ccf3bcc6749d71"
+      "imageBytes": 235776,
+      "thumbnailBytes": 49789,
+      "sha256": "513acc73c00e7639913cff97e97f44b803ac9c0d936d7b66088c48bb10c18822"
     },
     {
       "id": "puzzle_086",
@@ -1626,8 +1626,8 @@
       "title": "Puzzle 086",
       "image": "images/puzzle_086.jpg",
       "thumbnail": "thumbnails/puzzle_086.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1635,9 +1635,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_085",
-      "imageBytes": 249503,
-      "thumbnailBytes": 37572,
-      "sha256": "c3a9c794a08151f21bbe3b1ef54457f88c333407f11487f1ad330964d6c89ae0"
+      "imageBytes": 249726,
+      "thumbnailBytes": 51585,
+      "sha256": "ba512fb348d47e43e9a9f16f403f8154b9e56eff54d333316015df07b01b7d7c"
     },
     {
       "id": "puzzle_087",
@@ -1645,8 +1645,8 @@
       "title": "Puzzle 087",
       "image": "images/puzzle_087.jpg",
       "thumbnail": "thumbnails/puzzle_087.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 20,
@@ -1654,9 +1654,9 @@
       "pieces": 400,
       "stars": 100,
       "prerequisiteId": "puzzle_086",
-      "imageBytes": 423169,
-      "thumbnailBytes": 54758,
-      "sha256": "4360d916b5dd1af2a441aea9ea0c5bbf70e6f6deb86dc17faa3b5055887c73fc"
+      "imageBytes": 221604,
+      "thumbnailBytes": 45998,
+      "sha256": "7f2749d32805b237eda1be307a322dfa4d6d0f2228d5ea31e39bd101af4c9609"
     },
     {
       "id": "puzzle_088",
@@ -1664,8 +1664,8 @@
       "title": "Puzzle 088",
       "image": "images/puzzle_088.jpg",
       "thumbnail": "thumbnails/puzzle_088.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1673,9 +1673,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_087",
-      "imageBytes": 384250,
-      "thumbnailBytes": 52810,
-      "sha256": "9571426fccf34d8ccdf81ef6ed7b3c28eec25294d8465ac82f78e9e84558c23e"
+      "imageBytes": 204785,
+      "thumbnailBytes": 40877,
+      "sha256": "c0285106ca1293cb55e1762ae3b263c7daaf5c6f8d7e85adccbf77140ebb61d0"
     },
     {
       "id": "puzzle_089",
@@ -1692,9 +1692,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_088",
-      "imageBytes": 364320,
-      "thumbnailBytes": 51899,
-      "sha256": "b04d4964c690296d4df082d83e337c4edfa73e801b0b2c0e05792bab43c1ddde"
+      "imageBytes": 389422,
+      "thumbnailBytes": 59505,
+      "sha256": "bdc876a9ca02631343f31c438bd4b657a6b4b7c571acdd575ff5c4301efb85b6"
     },
     {
       "id": "puzzle_090",
@@ -1702,8 +1702,8 @@
       "title": "Puzzle 090",
       "image": "images/puzzle_090.jpg",
       "thumbnail": "thumbnails/puzzle_090.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1711,9 +1711,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_089",
-      "imageBytes": 424667,
-      "thumbnailBytes": 55710,
-      "sha256": "d886e2cdc9586dcaf921e766123721fe8be0300b1899027ddfa2c6d454ccbf1b"
+      "imageBytes": 263267,
+      "thumbnailBytes": 50361,
+      "sha256": "3867a81c4e395ff9102bb8d9a7e133a9f740870551a9dd764d57965ef1871b94"
     },
     {
       "id": "puzzle_091",
@@ -1721,8 +1721,8 @@
       "title": "Puzzle 091",
       "image": "images/puzzle_091.jpg",
       "thumbnail": "thumbnails/puzzle_091.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1730,9 +1730,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_090",
-      "imageBytes": 396280,
-      "thumbnailBytes": 52735,
-      "sha256": "2e7972848d36f4418c27aa4123752e1f1728611f79a7243c59c02fd12e0a40a0"
+      "imageBytes": 244097,
+      "thumbnailBytes": 48101,
+      "sha256": "05e573f4ad96dd25db86855dba7abc4cc331faa4000132d1442ea3eb84d39c73"
     },
     {
       "id": "puzzle_092",
@@ -1740,8 +1740,8 @@
       "title": "Puzzle 092",
       "image": "images/puzzle_092.jpg",
       "thumbnail": "thumbnails/puzzle_092.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 20,
@@ -1749,9 +1749,9 @@
       "pieces": 400,
       "stars": 100,
       "prerequisiteId": "puzzle_091",
-      "imageBytes": 386391,
-      "thumbnailBytes": 51293,
-      "sha256": "55308fda2e3579c3f37e2454cac507be13ebc20e5c488d0f2de602a55c17a99b"
+      "imageBytes": 283997,
+      "thumbnailBytes": 54692,
+      "sha256": "ea933a7feb54ff984dd7b90144eacfa1f7c0a78cd8a789b97f8649183a2cded6"
     },
     {
       "id": "puzzle_093",
@@ -1759,8 +1759,8 @@
       "title": "Puzzle 093",
       "image": "images/puzzle_093.jpg",
       "thumbnail": "thumbnails/puzzle_093.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1768,9 +1768,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_092",
-      "imageBytes": 402718,
-      "thumbnailBytes": 52618,
-      "sha256": "9d9c7d9cc81cf5c5ea010e4d84d020641ade1214a3864adc960da59858d40428"
+      "imageBytes": 266934,
+      "thumbnailBytes": 53578,
+      "sha256": "67fcdffd1c7718c20bfb6043d9147a16068f0d68506d5f56039c32221171487e"
     },
     {
       "id": "puzzle_094",
@@ -1778,8 +1778,8 @@
       "title": "Puzzle 094",
       "image": "images/puzzle_094.jpg",
       "thumbnail": "thumbnails/puzzle_094.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 756,
+      "height": 756,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1787,9 +1787,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_093",
-      "imageBytes": 431650,
-      "thumbnailBytes": 56199,
-      "sha256": "4cb8e21e385b9ba837b98d2002113ce8a5e0ba071f323ca3f1a48d78a8841e2e"
+      "imageBytes": 201921,
+      "thumbnailBytes": 50073,
+      "sha256": "299cb20e44c133071cf81a4b6015bd641f9e117dbd9f385bc15904dc0a2547d8"
     },
     {
       "id": "puzzle_095",
@@ -1797,8 +1797,8 @@
       "title": "Puzzle 095",
       "image": "images/puzzle_095.jpg",
       "thumbnail": "thumbnails/puzzle_095.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1806,9 +1806,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_094",
-      "imageBytes": 364121,
-      "thumbnailBytes": 53111,
-      "sha256": "69ae7436106852661f1eba5002e333e8c8cae18936dc1882dec816dad3e1b036"
+      "imageBytes": 216825,
+      "thumbnailBytes": 45260,
+      "sha256": "08c7e7cb71492f48cfaffee82f412c5f8fefc9483d769a887d7bfe08399a85aa"
     },
     {
       "id": "puzzle_096",
@@ -1816,8 +1816,8 @@
       "title": "Puzzle 096",
       "image": "images/puzzle_096.jpg",
       "thumbnail": "thumbnails/puzzle_096.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1825,9 +1825,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_095",
-      "imageBytes": 353594,
-      "thumbnailBytes": 48460,
-      "sha256": "d05aed2211e37918de43e5646685be736a7492f556929b580a8fc26c270efcc2"
+      "imageBytes": 307251,
+      "thumbnailBytes": 56010,
+      "sha256": "6297e8d83047f24ec9db15d1e2c6badc93e92541749974ed40eaed277e611427"
     },
     {
       "id": "puzzle_097",
@@ -1835,8 +1835,8 @@
       "title": "Puzzle 097",
       "image": "images/puzzle_097.jpg",
       "thumbnail": "thumbnails/puzzle_097.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1844,9 +1844,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_096",
-      "imageBytes": 248512,
-      "thumbnailBytes": 36253,
-      "sha256": "5861a62cebb719f75717e4dad64d0f6b7c84bec0e4509d7eda3ee563ffcfb93e"
+      "imageBytes": 337830,
+      "thumbnailBytes": 70463,
+      "sha256": "cdafd89a019db03334c27295c39f9132b940dc88c434ef2667f800c96f2cf93c"
     },
     {
       "id": "puzzle_098",
@@ -1854,8 +1854,8 @@
       "title": "Puzzle 098",
       "image": "images/puzzle_098.jpg",
       "thumbnail": "thumbnails/puzzle_098.jpg",
-      "width": 1024,
-      "height": 1024,
+      "width": 864,
+      "height": 864,
       "thumbnailWidth": 400,
       "thumbnailHeight": 400,
       "rows": 8,
@@ -1863,9 +1863,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_097",
-      "imageBytes": 411610,
-      "thumbnailBytes": 55959,
-      "sha256": "edd16bfa1fc32e1ccc99edf6ebd40242d2420a4799a702d5f9c0bfe6da4eba6f"
+      "imageBytes": 281627,
+      "thumbnailBytes": 55008,
+      "sha256": "1c1a367b6e34105b39450ab9f1895f52081fcb8fff4493745aac2bade61f32f8"
     },
     {
       "id": "puzzle_099",
@@ -1882,9 +1882,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_098",
-      "imageBytes": 392987,
-      "thumbnailBytes": 53305,
-      "sha256": "c909d3388449cfd242ef42d7fde15d15680732b0709e49a2cc49c77f9d3cb7e0"
+      "imageBytes": 227027,
+      "thumbnailBytes": 27794,
+      "sha256": "ef50c931b693796f1c01c62a9e5b9817c7538d317792548677ba514c4e55cf46"
     },
     {
       "id": "puzzle_100",
@@ -1901,9 +1901,9 @@
       "pieces": 64,
       "stars": 10,
       "prerequisiteId": "puzzle_099",
-      "imageBytes": 296051,
-      "thumbnailBytes": 45320,
-      "sha256": "fa52f96759531ed265fb9a82118608617a09bf58f02c6fbeccb9c3a3448ab48a"
+      "imageBytes": 101899,
+      "thumbnailBytes": 21174,
+      "sha256": "3d5bea1356e51bbb81a165215dd824dd917288382a994f89a4b6a5882c1e6a06"
     }
   ]
 }
