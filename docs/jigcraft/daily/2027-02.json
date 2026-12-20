@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "month": "2027-02",
+  "puzzles": [
+    {
+      "date": "2027-02-01",
+      "title": "Puzzle 001",
+      "image": "2027-02/images/puzzle_001.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_001.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "f14fa8efee83778cba553af0de63bb6e147fb9a1ac0ade04d5af27d8168be046"
+    },
+    {
+      "date": "2027-02-02",
+      "title": "Puzzle 002",
+      "image": "2027-02/images/puzzle_002.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_002.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "57326ca55e0d2901db9ec6889fb457144e94aff50a2e2ce0582454d7cbca5d27"
+    },
+    {
+      "date": "2027-02-03",
+      "title": "Puzzle 003",
+      "image": "2027-02/images/puzzle_003.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_003.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "e6557ba96615ec5ae707b9c21b830fa38e5156467cf14cbc37947150781febde"
+    },
+    {
+      "date": "2027-02-04",
+      "title": "Puzzle 004",
+      "image": "2027-02/images/puzzle_004.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_004.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "196d6bc942c7d54119164983aced38a4ece002d99b2277e50efdf6103f5f7414"
+    },
+    {
+      "date": "2027-02-05",
+      "title": "Puzzle 005",
+      "image": "2027-02/images/puzzle_005.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_005.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "a74d36d75a43b43718f3e482c8245c85c9462e9c0423a37a138d192ec9e0c0a5"
+    },
+    {
+      "date": "2027-02-06",
+      "title": "Puzzle 006",
+      "image": "2027-02/images/puzzle_006.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_006.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "cc00ea0c5ee934e777a65c9da0611e9b5da295b949c57d69f6cebb654973f403"
+    },
+    {
+      "date": "2027-02-07",
+      "title": "Puzzle 007",
+      "image": "2027-02/images/puzzle_007.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_007.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "d596ef56829ef8eefde10822910dd2d9defab83b16c57327c7a59599758f2c2b"
+    },
+    {
+      "date": "2027-02-08",
+      "title": "Puzzle 008",
+      "image": "2027-02/images/puzzle_008.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_008.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "3e963e254b0ce3daa686089aba559a499d8c76e839c7ab1878381234180bf8b0"
+    },
+    {
+      "date": "2027-02-09",
+      "title": "Puzzle 009",
+      "image": "2027-02/images/puzzle_009.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_009.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "4bf03afbff15fa983747d225a17108bb6b1308be117bab537ad3c7985ac0b2cb"
+    },
+    {
+      "date": "2027-02-10",
+      "title": "Puzzle 010",
+      "image": "2027-02/images/puzzle_010.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_010.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "1d13c1aa93a11e978bbba9974d28814431bcf4c36fa57c736e4e5e3cc07a0c49"
+    },
+    {
+      "date": "2027-02-11",
+      "title": "Puzzle 011",
+      "image": "2027-02/images/puzzle_011.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_011.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "197f8a40607bcd74644e0bbdb4d32b8f1cdd8ae9704e9a4a8e89939403f97d79"
+    },
+    {
+      "date": "2027-02-12",
+      "title": "Puzzle 012",
+      "image": "2027-02/images/puzzle_012.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_012.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "7062c3c187246b06101e6008394f9e8a2ff95c865e65c9462e9b1cd58f476c48"
+    },
+    {
+      "date": "2027-02-13",
+      "title": "Puzzle 013",
+      "image": "2027-02/images/puzzle_013.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_013.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "909a486a10745e2c3d54515fe81993fc91e258ed50b11ed00dfa481de15cee38"
+    },
+    {
+      "date": "2027-02-14",
+      "title": "Puzzle 014",
+      "image": "2027-02/images/puzzle_014.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_014.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "b6d04fd7748a3eeb64978ec5b2a2577d23a51352dfb9c5136a73c66155ea924e"
+    },
+    {
+      "date": "2027-02-15",
+      "title": "Puzzle 015",
+      "image": "2027-02/images/puzzle_015.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_015.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "a991c1a7f4c68d877797a8a5c678b0c6881fd2235af3e01961d65ec40969d62e"
+    },
+    {
+      "date": "2027-02-16",
+      "title": "Puzzle 016",
+      "image": "2027-02/images/puzzle_016.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_016.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "df93b53e2a0f0c167591ce5ecdf2095117f84c5dd7dc8fc2241a9e503adabe01"
+    },
+    {
+      "date": "2027-02-17",
+      "title": "Puzzle 017",
+      "image": "2027-02/images/puzzle_017.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_017.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "dc2c52d14807c1d16072f119fb99df3945eb041f854ba4568f74e74cc50668d1"
+    },
+    {
+      "date": "2027-02-18",
+      "title": "Puzzle 018",
+      "image": "2027-02/images/puzzle_018.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_018.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "389ae23be0148f0d0da46330c90f11e9b73cf99859addf15534b8161bf37e923"
+    },
+    {
+      "date": "2027-02-19",
+      "title": "Puzzle 019",
+      "image": "2027-02/images/puzzle_019.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_019.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "2010dfff23216ba6ac0730962868cfc2585209ce3e9031faf683e5120cf5b226"
+    },
+    {
+      "date": "2027-02-20",
+      "title": "Puzzle 020",
+      "image": "2027-02/images/puzzle_020.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_020.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "edf574c55f50c0e3e12029a953129185458c743c6f67b62468dd52a10f2dc01f"
+    },
+    {
+      "date": "2027-02-21",
+      "title": "Puzzle 021",
+      "image": "2027-02/images/puzzle_021.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_021.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "b108f41384459b92bfdc1285abb7d9a1de979f2dcc89b6872191071f7abc7594"
+    },
+    {
+      "date": "2027-02-22",
+      "title": "Puzzle 022",
+      "image": "2027-02/images/puzzle_022.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_022.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "283be26388827e7c3b6a3651c38f30701015ac80389646ea3f81c260f71a60ec"
+    },
+    {
+      "date": "2027-02-23",
+      "title": "Puzzle 023",
+      "image": "2027-02/images/puzzle_023.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_023.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "751c48e933b197372dde6e78e47de6d3baa67d17a0f1f53d0ea92e6b3060d3df"
+    },
+    {
+      "date": "2027-02-24",
+      "title": "Puzzle 024",
+      "image": "2027-02/images/puzzle_024.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_024.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "f94835f09fc1e0dfffd8f100400920b3a166dbeb1fa76750d842ebd4f61c3d08"
+    },
+    {
+      "date": "2027-02-25",
+      "title": "Puzzle 025",
+      "image": "2027-02/images/puzzle_025.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_025.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "73f751776842d173df996e602425e5525367353ccb9752e0324d4b13181db3d7"
+    },
+    {
+      "date": "2027-02-26",
+      "title": "Puzzle 026",
+      "image": "2027-02/images/puzzle_026.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_026.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "8cb7835d3fae12fd557ccfe81451ec8ba2ba3d21dd1069d4d3380c04393e6171"
+    },
+    {
+      "date": "2027-02-27",
+      "title": "Puzzle 027",
+      "image": "2027-02/images/puzzle_027.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_027.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "4dada56d4a6cdf993fa819f9f81ba2eb78f84c048322cff9a6fa2b2f21c05be2"
+    },
+    {
+      "date": "2027-02-28",
+      "title": "Puzzle 028",
+      "image": "2027-02/images/puzzle_028.jpg",
+      "thumbnail": "2027-02/thumbnails/puzzle_028.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "6c6e683fadf283dab665e1a7cc5319f1da9527ed31189ab8175335ae715dd770"
+    }
+  ]
+}
