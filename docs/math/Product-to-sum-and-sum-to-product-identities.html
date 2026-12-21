@@ -1,0 +1,750 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Product-to-sum and sum-to-product identities</title>
+<meta name="claude:search" content="Interactive geometric proof of the sum-to-product and product-to-sum trigonometric identities, such as sinA + sinB = 2sin((A+B)/2)cos((A−B)/2) and sinX cosY = ½[sin(X+Y) + sin(X−Y)]. Two points on a unit circle form a chord; its midpoint and half-chord give all eight identities. Drag the angle sliders and compare each formula with its computed value. Dark canvas diagram with colored segments and live numeric checks.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: two cards, canvas diagram and controls on the left, step text and live formulas on the right. Same dark slate look as the other trig proof pages. */
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --soft: #cbd5e1;
+    --formula: #e2e8f0;
+    --ink: #0f172a;
+    --canvas: #0b1120;
+    --blue: #38bdf8;
+    --blue-hover: #7dd3fc;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, p { margin: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-block: 1.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-self: start;
+  }
+
+  h1 { font-size: 1.35rem; font-weight: 700; color: var(--text); text-wrap: balance; }
+  .subtitle { font-size: 0.9rem; color: var(--muted); }
+
+  canvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: var(--canvas);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: var(--ink);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  label { font-size: 0.9rem; font-weight: 600; }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .value-pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    min-width: 72px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .derived {
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+  button.primary { background: var(--blue); color: var(--ink); border-color: var(--blue); }
+  button.primary:hover { background: var(--blue-hover); color: var(--ink); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  button:focus-visible, input[type="range"]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .step-box {
+    background: var(--ink);
+    border-left: 4px solid var(--blue);
+    padding: 0.9rem 1rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .step-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .step-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; }
+  .step-desc { font-size: 0.9rem; color: var(--soft); }
+
+  .formula-card {
+    background: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .formula-card.emerald { border-left: 3px solid var(--emerald); }
+  .formula-card.amber { border-left: 3px solid var(--amber); }
+  .formula-card.rose { border-left: 3px solid var(--rose); }
+
+  .formula-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .emerald .formula-title span:last-child { color: var(--emerald); }
+  .amber .formula-title span:last-child { color: var(--amber); }
+  .rose .formula-title span:last-child { color: var(--rose); }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.05rem;
+    color: var(--formula);
+    overflow-wrap: anywhere;
+  }
+
+  .math div + div { margin-top: 0.15rem; }
+
+  .live-eval {
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .sw-blue { background: var(--blue); }
+  .sw-purple { background: var(--purple); }
+  .sw-emerald { background: var(--emerald); }
+  .sw-amber { background: var(--amber); }
+  .sw-rose { background: var(--rose); }
+</style>
+
+<div class="container">
+  <!-- Left column: interactive canvas and controls -->
+  <div class="card">
+    <div>
+      <h1>Sum-to-Product and Product-to-Sum: Geometric Proof</h1>
+      <p class="subtitle">Put P and Q on the unit circle at angles A and B. The midpoint of chord PQ and half of the chord each have two descriptions. Comparing them gives every sum-to-product identity, and reading them backwards gives product-to-sum. Throughout, X = (A + B)/2 and Y = (A − B)/2.</p>
+    </div>
+
+    <canvas id="canvas" role="img" aria-label="Chord PQ on the unit circle with midpoint M and the median OM"></canvas>
+
+    <div class="legend">
+      <div class="legend-item"><span class="swatch sw-blue"></span>P at angle A</div>
+      <div class="legend-item"><span class="swatch sw-purple"></span>Q at angle B</div>
+      <div class="legend-item"><span class="swatch sw-emerald"></span>Chord PQ</div>
+      <div class="legend-item"><span class="swatch sw-amber"></span>Midpoint M, OM = cosY</div>
+      <div class="legend-item"><span class="swatch sw-rose"></span>Half chord MP = sinY</div>
+    </div>
+
+    <div class="controls">
+      <div class="control-row">
+        <label for="sliderA">Angle A:</label>
+        <input type="range" id="sliderA" min="30" max="150" step="0.5" value="100">
+        <span class="value-pill" id="valA">100.0°</span>
+      </div>
+
+      <div class="control-row">
+        <label for="sliderB">Angle B:</label>
+        <input type="range" id="sliderB" min="0" max="70" step="0.5" value="30">
+        <span class="value-pill" id="valB">30.0°</span>
+      </div>
+
+      <div class="derived" id="derived"></div>
+
+      <div class="control-row">
+        <label>Construction:</label>
+        <div class="btn-group">
+          <button id="prevBtn">← Prev</button>
+          <button id="playBtn" class="primary">▶ Auto-Play</button>
+          <button id="nextBtn">Next →</button>
+          <button id="showAllBtn">Show All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: step explanation and live equations -->
+  <div class="card">
+    <div class="step-box">
+      <div class="step-header" id="stepCounter">Step 6 of 6</div>
+      <div class="step-title" id="stepTitle"></div>
+      <div class="step-desc" id="stepDesc"></div>
+    </div>
+
+    <div class="formula-card emerald">
+      <div class="formula-title">
+        <span>1. Sum to Product: Sine</span>
+        <span>y-coordinates</span>
+      </div>
+      <div class="math">
+        <div>sin A + sin B = <strong>2 sin X cos Y</strong></div>
+        <div>sin A − sin B = <strong>2 cos X sin Y</strong></div>
+      </div>
+      <div class="live-eval" id="sinEval"></div>
+    </div>
+
+    <div class="formula-card amber">
+      <div class="formula-title">
+        <span>2. Sum to Product: Cosine</span>
+        <span>x-coordinates</span>
+      </div>
+      <div class="math">
+        <div>cos A + cos B = <strong>2 cos X cos Y</strong></div>
+        <div>cos A − cos B = <strong>−2 sin X sin Y</strong></div>
+      </div>
+      <div class="live-eval" id="cosEval"></div>
+    </div>
+
+    <div class="formula-card rose">
+      <div class="formula-title">
+        <span>3. Product to Sum</span>
+        <span>A = X + Y, B = X − Y</span>
+      </div>
+      <div class="math">
+        <div>sin X cos Y = <strong>½ [sin(X + Y) + sin(X − Y)]</strong></div>
+        <div>cos X sin Y = <strong>½ [sin(X + Y) − sin(X − Y)]</strong></div>
+        <div>cos X cos Y = <strong>½ [cos(X − Y) + cos(X + Y)]</strong></div>
+        <div>sin X sin Y = <strong>½ [cos(X − Y) − cos(X + Y)]</strong></div>
+      </div>
+      <div class="live-eval" id="prodEval"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 640, CH = 480, DPR = 2;
+  canvas.width = W * DPR;
+  canvas.height = CH * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const valA = document.getElementById('valA');
+  const valB = document.getElementById('valB');
+  const derived = document.getElementById('derived');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+  const showAllBtn = document.getElementById('showAllBtn');
+  const stepCounter = document.getElementById('stepCounter');
+  const stepTitle = document.getElementById('stepTitle');
+  const stepDesc = document.getElementById('stepDesc');
+  const sinEval = document.getElementById('sinEval');
+  const cosEval = document.getElementById('cosEval');
+  const prodEval = document.getElementById('prodEval');
+
+  const MIN_SEP = 12; // keep A − B at least this many degrees so the chord stays visible
+
+  const css = getComputedStyle(document.documentElement);
+  const tok = n => css.getPropertyValue(n).trim();
+  const COL = {
+    blue: tok('--blue'), purple: tok('--purple'), emerald: tok('--emerald'),
+    amber: tok('--amber'), rose: tok('--rose'), text: tok('--text'),
+    muted: tok('--muted'), soft: tok('--soft'), halo: tok('--canvas')
+  };
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const steps = [
+    {
+      title: "Two Points on the Unit Circle",
+      desc: "Place P and Q on the unit circle at angles A and B, so P = (cosA, sinA) and Q = (cosB, sinB). Define X = (A + B)/2 and Y = (A − B)/2, which means A = X + Y and B = X − Y."
+    },
+    {
+      title: "Chord PQ and Its Midpoint M",
+      desc: "Draw the chord PQ with midpoint M. △OPQ is isosceles (OP = OQ = 1), so the median OM bisects ∠POQ = A − B = 2Y and is perpendicular to PQ. OM points at angle B + Y = X."
+    },
+    {
+      title: "Right Triangle OMP",
+      desc: "In right triangle OMP the hypotenuse is OP = 1 and ∠MOP = Y. So OM = cosY and MP = sinY. Because OM points at angle X, M = cosY · (cosX, sinX)."
+    },
+    {
+      title: "M as a Midpoint: Sum to Product",
+      desc: "M is also the midpoint of P and Q, so M = ((cosA + cosB)/2, (sinA + sinB)/2). Comparing with M = (cosX cosY, sinX cosY) gives cosA + cosB = 2cosX cosY and sinA + sinB = 2sinX cosY."
+    },
+    {
+      title: "Half the Chord: Differences",
+      desc: "The vector from M to P is half of the vector from Q to P: ((cosA − cosB)/2, (sinA − sinB)/2). It has length sinY and is perpendicular to OM, so it points at angle X + 90°: MP = sinY · (−sinX, cosX). Comparing coordinates: cosA − cosB = −2sinX sinY and sinA − sinB = 2cosX sinY."
+    },
+    {
+      title: "Read Backwards: Product to Sum",
+      desc: "Since A = X + Y and B = X − Y, divide the four results by 2. The products cosX cosY and sinX cosY are the coordinates of M, and −sinX sinY and cosX sinY are the coordinates of MP. Each equals a half-sum or half-difference of sines or cosines of X ± Y."
+    }
+  ];
+
+  let currentStep = steps.length;
+  let animProgress = 1;
+  let isPlaying = false;
+  let lastTimestamp = 0;
+
+  const rad = d => d * Math.PI / 180;
+  const f4 = v => v.toFixed(4);
+
+  function updateUI() {
+    const A = parseFloat(sliderA.value), B = parseFloat(sliderB.value);
+    const a = rad(A), b = rad(B);
+    const X = (A + B) / 2, Y = (A - B) / 2;
+    const x = rad(X), y = rad(Y);
+    valA.textContent = `${A.toFixed(1)}°`;
+    valB.textContent = `${B.toFixed(1)}°`;
+    derived.textContent = `X = (A + B)/2 = ${X.toFixed(1)}°    Y = (A − B)/2 = ${Y.toFixed(1)}°`;
+
+    sinEval.textContent =
+      `sinA + sinB = ${f4(Math.sin(a) + Math.sin(b))} | 2sinX cosY = ${f4(2 * Math.sin(x) * Math.cos(y))}\n` +
+      `sinA − sinB = ${f4(Math.sin(a) - Math.sin(b))} | 2cosX sinY = ${f4(2 * Math.cos(x) * Math.sin(y))}`;
+
+    cosEval.textContent =
+      `cosA + cosB = ${f4(Math.cos(a) + Math.cos(b))} | 2cosX cosY = ${f4(2 * Math.cos(x) * Math.cos(y))}\n` +
+      `cosA − cosB = ${f4(Math.cos(a) - Math.cos(b))} | −2sinX sinY = ${f4(-2 * Math.sin(x) * Math.sin(y))}`;
+
+    prodEval.textContent =
+      `sinX cosY = ${f4(Math.sin(x) * Math.cos(y))} | ½[sin(X+Y) + sin(X−Y)] = ${f4((Math.sin(x + y) + Math.sin(x - y)) / 2)}\n` +
+      `cosX sinY = ${f4(Math.cos(x) * Math.sin(y))} | ½[sin(X+Y) − sin(X−Y)] = ${f4((Math.sin(x + y) - Math.sin(x - y)) / 2)}\n` +
+      `cosX cosY = ${f4(Math.cos(x) * Math.cos(y))} | ½[cos(X−Y) + cos(X+Y)] = ${f4((Math.cos(x - y) + Math.cos(x + y)) / 2)}\n` +
+      `sinX sinY = ${f4(Math.sin(x) * Math.sin(y))} | ½[cos(X−Y) − cos(X+Y)] = ${f4((Math.cos(x - y) - Math.cos(x + y)) / 2)}`;
+
+    stepCounter.textContent = `Step ${currentStep} of ${steps.length}`;
+    stepTitle.textContent = steps[currentStep - 1].title;
+    stepDesc.textContent = steps[currentStep - 1].desc;
+
+    prevBtn.disabled = currentStep === 1 && !isPlaying;
+    nextBtn.disabled = currentStep === steps.length && !isPlaying;
+    playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Auto-Play";
+  }
+
+  function alpha(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+
+  function drawLine(p1, p2, color, width = 2, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fillTri(p, q, r, color, a) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(q.x, q.y);
+    ctx.lineTo(r.x, r.y);
+    ctx.closePath();
+    ctx.fillStyle = alpha(color, a);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function dot(p, color, r = 4) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(p.x, p.y, r, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRightAngle(vertex, p1, p2, size = 12, color = COL.muted) {
+    const a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+    const a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+    const c1 = { x: vertex.x + Math.cos(a1) * size, y: vertex.y + Math.sin(a1) * size };
+    const c2 = { x: vertex.x + Math.cos(a2) * size, y: vertex.y + Math.sin(a2) * size };
+    const corner = { x: c1.x + Math.cos(a2) * size, y: c1.y + Math.sin(a2) * size };
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(c1.x, c1.y);
+    ctx.lineTo(corner.x, corner.y);
+    ctx.lineTo(c2.x, c2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLabel(text, x, y, color = COL.text, align = "center", size = 13) {
+    ctx.save();
+    ctx.font = `600 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = COL.halo;
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  // Arc around `c` between the directions to p1 and p2, always the shorter way.
+  function arcBetween(c, p1, p2, r, color, label, labelR) {
+    const a1 = Math.atan2(p1.y - c.y, p1.x - c.x);
+    const a2 = Math.atan2(p2.y - c.y, p2.x - c.x);
+    let d = a2 - a1;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d <= -Math.PI) d += 2 * Math.PI;
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(c.x, c.y, r, a1, a1 + d, d < 0);
+    ctx.stroke();
+    ctx.restore();
+    if (label) {
+      const m = a1 + d / 2;
+      const lr = labelR || r + 14;
+      drawLabel(label, c.x + Math.cos(m) * lr, c.y + Math.sin(m) * lr, color);
+    }
+  }
+
+  function caption(lines) {
+    lines.forEach(([t, c], i) => drawLabel(t, 20, 24 + i * 22, c, "left", 14));
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, CH);
+
+    const a = rad(parseFloat(sliderA.value));
+    const b = rad(parseFloat(sliderB.value));
+    const x = (a + b) / 2, y = (a - b) / 2;
+
+    const R = 190;
+    const OX = 330, OY = 335;
+    const pt = (px, py) => ({ x: OX + px * R, y: OY - py * R });
+
+    const O = pt(0, 0);
+    const Ax = pt(1, 0);
+    const Pp = pt(Math.cos(a), Math.sin(a));
+    const Qq = pt(Math.cos(b), Math.sin(b));
+    const mxc = (Math.cos(a) + Math.cos(b)) / 2;
+    const myc = (Math.sin(a) + Math.sin(b)) / 2;
+    const M = pt(mxc, myc);
+    const T = pt(Math.cos(x), Math.sin(x));
+
+    const fade = n => currentStep === n ? Math.min(1, animProgress) : 1;
+
+    // Axes and upper semicircle
+    drawLine(pt(-1.1, 0), pt(1.1, 0), alpha(COL.muted, 0.5), 1);
+    drawLine(pt(0, 0), pt(0, 1.1), alpha(COL.muted, 0.5), 1);
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = alpha(COL.blue, 0.45);
+    ctx.lineWidth = 2;
+    ctx.arc(O.x, O.y, R, Math.PI, 2 * Math.PI, false);
+    ctx.stroke();
+    ctx.restore();
+
+    // Step 1: P, Q and the angles A and B
+    drawLine(O, Pp, COL.blue, 2.5);
+    drawLine(O, Qq, COL.purple, 2.5);
+    arcBetween(O, Ax, Pp, 58, COL.blue, currentStep >= 6 ? "A = X + Y" : "A", currentStep >= 6 ? 90 : 74);
+    arcBetween(O, Ax, Qq, 40, COL.purple, currentStep >= 6 ? "B = X − Y" : "B", currentStep >= 6 ? 76 : 54);
+    dot(Pp, COL.blue);
+    dot(Qq, COL.purple);
+    drawLabel("P", Pp.x + Math.cos(a) * 16, Pp.y - Math.sin(a) * 16, COL.blue);
+    drawLabel("Q", Qq.x + Math.cos(b) * 16, Qq.y - Math.sin(b) * 16, COL.purple);
+    drawLabel("O", O.x - 12, O.y + 14);
+    drawLabel("unit circle: OP = OQ = 1", W - 16, CH - 22, COL.muted, "right", 12);
+
+    // Step 2: chord, midpoint, median OM
+    if (currentStep >= 2) {
+      ctx.save();
+      ctx.globalAlpha = fade(2);
+      drawLine(Pp, Qq, COL.emerald, 2.5);
+      drawLine(M, T, alpha(COL.amber, 0.6), 1.5, [5, 5]);
+      drawLine(O, M, COL.amber, 2.5);
+      drawRightAngle(M, O, Pp, 10, COL.amber);
+      arcBetween(O, Qq, M, 100, COL.amber, "Y", 114);
+      arcBetween(O, M, Pp, 100, COL.amber, "Y", 114);
+      arcBetween(O, Ax, M, 124, COL.amber, "X", 138);
+      dot(M, COL.amber);
+      drawLabel("M", M.x + Math.sin(x) * 14, M.y + Math.cos(x) * 14, COL.amber);
+      ctx.restore();
+    }
+
+    // Step 3: right triangle OMP
+    if (currentStep >= 3) {
+      ctx.save();
+      ctx.globalAlpha = fade(3);
+      fillTri(O, M, Pp, COL.amber, 0.12);
+      drawLine(M, Pp, COL.rose, 3.5);
+      drawLabel("OM = cosY", (O.x + M.x) / 2 + Math.sin(x) * 18, (O.y + M.y) / 2 + Math.cos(x) * 18, COL.amber);
+      drawLabel("MP = sinY", (M.x + Pp.x) / 2 + Math.cos(x) * 20, (M.y + Pp.y) / 2 - Math.sin(x) * 20, COL.rose);
+      ctx.restore();
+    }
+
+    // Step 4: coordinates of M (products) equal the averages of P and Q
+    if (currentStep >= 4) {
+      ctx.save();
+      ctx.globalAlpha = fade(4);
+      const Px0 = pt(Math.cos(a), 0), Qx0 = pt(Math.cos(b), 0);
+      const Mx0 = pt(mxc, 0), My0 = pt(0, myc);
+      drawLine(Pp, Px0, alpha(COL.soft, 0.5), 1, [2, 4]);
+      drawLine(Qq, Qx0, alpha(COL.soft, 0.5), 1, [2, 4]);
+      drawLine(M, Mx0, COL.amber, 1.5, [5, 4]);
+      drawLine(M, My0, COL.amber, 1.5, [5, 4]);
+      dot(Px0, COL.soft, 3);
+      dot(Qx0, COL.soft, 3);
+      dot(Mx0, COL.amber, 4);
+      dot(My0, COL.amber, 4);
+      drawLabel("cosX cosY", Mx0.x, Mx0.y + 20, COL.amber);
+      drawLabel("sinX cosY", My0.x - 10, My0.y, COL.amber, "right");
+      ctx.restore();
+    }
+
+    // Step 5: components of the half chord MP
+    if (currentStep >= 5) {
+      ctx.save();
+      ctx.globalAlpha = fade(5);
+      const Hc = pt(Math.cos(a), myc);
+      drawLine(M, Hc, COL.rose, 2);
+      drawLine(Hc, Pp, COL.rose, 2);
+      drawLabel("−sinX sinY", (M.x + Hc.x) / 2, M.y + 16, COL.rose);
+      drawLabel("cosX sinY", Hc.x - 8, (Hc.y + Pp.y) / 2, COL.rose, "right");
+      ctx.restore();
+    }
+
+    // Captions: the result of the current step
+    if (currentStep === 1) {
+      caption([
+        ["P = (cosA, sinA)", COL.blue],
+        ["Q = (cosB, sinB)", COL.purple],
+        ["X = (A + B) / 2,  Y = (A − B) / 2", COL.muted]
+      ]);
+    } else if (currentStep === 2) {
+      caption([
+        ["OM ⟂ PQ, and OM bisects ∠POQ", COL.amber],
+        ["∠POQ = A − B = 2Y,  OM points at X", COL.muted]
+      ]);
+    } else if (currentStep === 3) {
+      caption([
+        ["OM = cosY,  MP = sinY", COL.amber],
+        ["M = cosY · (cosX, sinX)", COL.amber]
+      ]);
+    } else if (currentStep === 4) {
+      caption([
+        ["cosA + cosB = 2cosX cosY", COL.amber],
+        ["sinA + sinB = 2sinX cosY", COL.amber]
+      ]);
+    } else if (currentStep === 5) {
+      caption([
+        ["cosA − cosB = −2sinX sinY", COL.rose],
+        ["sinA − sinB = 2cosX sinY", COL.rose]
+      ]);
+    } else if (currentStep === 6) {
+      caption([
+        ["cosX cosY = [cos(X−Y) + cos(X+Y)] / 2", COL.amber],
+        ["sinX cosY = [sin(X+Y) + sin(X−Y)] / 2", COL.amber],
+        ["sinX sinY = [cos(X−Y) − cos(X+Y)] / 2", COL.rose],
+        ["cosX sinY = [sin(X+Y) − sin(X−Y)] / 2", COL.rose]
+      ]);
+    }
+  }
+
+  function loop(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const dt = (timestamp - lastTimestamp) / 1000;
+    lastTimestamp = timestamp;
+
+    if (animProgress < 1) {
+      animProgress = reduceMotion ? 1 : Math.min(1, animProgress + dt * 1.8);
+      render();
+    } else if (isPlaying) {
+      animProgress += dt * 0.45;
+      if (animProgress >= 2) {
+        if (currentStep < steps.length) {
+          currentStep++;
+          animProgress = 0;
+          updateUI();
+        } else {
+          isPlaying = false;
+          animProgress = 1;
+          updateUI();
+        }
+      }
+      render();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  // Keep A − B at least MIN_SEP degrees: the slider being moved pushes the other one.
+  function onSlide(which) {
+    let a = parseFloat(sliderA.value), b = parseFloat(sliderB.value);
+    if (a - b < MIN_SEP) {
+      if (which === 'A') b = a - MIN_SEP;
+      else a = b + MIN_SEP;
+    }
+    sliderA.value = a;
+    sliderB.value = b;
+    updateUI();
+    render();
+  }
+
+  sliderA.addEventListener('input', () => onSlide('A'));
+  sliderB.addEventListener('input', () => onSlide('B'));
+
+  prevBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep > 1) {
+      currentStep--;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep < steps.length) {
+      currentStep++;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      isPlaying = false;
+    } else {
+      if (currentStep === steps.length) currentStep = 1;
+      animProgress = 0;
+      isPlaying = true;
+    }
+    updateUI();
+  });
+
+  showAllBtn.addEventListener('click', () => {
+    isPlaying = false;
+    currentStep = steps.length;
+    animProgress = 1;
+    updateUI();
+    render();
+  });
+
+  updateUI();
+  render();
+  requestAnimationFrame(loop);
+</script>
+
+</body></html>

@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "month": "2027-02",
+  "puzzles": [
+    {
+      "date": "2027-02-01",
+      "title": "Puzzle 001",
+      "mode": "picture",
+      "seed": 20270201,
+      "image": "images/puzzle_001.jpg",
+      "sha256": "c61732980248ea53ccb7e3cb3a9a12e9ab84d815094b45307fa53475cfe85393"
+    },
+    {
+      "date": "2027-02-02",
+      "title": "Puzzle 002",
+      "mode": "picture",
+      "seed": 20270202,
+      "image": "images/puzzle_002.jpg",
+      "sha256": "441ea07d56f2776c5cebbbaa5e4159796322a5aa79e42cdcc86e2c1d1eecf4a0"
+    },
+    {
+      "date": "2027-02-03",
+      "title": "Puzzle 003",
+      "mode": "picture",
+      "seed": 20270203,
+      "image": "images/puzzle_003.jpg",
+      "sha256": "878466e6fdc86dbcc9956c0bd0b069f91b5e0479fb48261d10c66bc2902503cf"
+    },
+    {
+      "date": "2027-02-04",
+      "title": "Puzzle 004",
+      "mode": "picture",
+      "seed": 20270204,
+      "image": "images/puzzle_004.jpg",
+      "sha256": "38c1a07ab6e6a690f6092a6c0a6f5ff033579cc12eb8dc699fa78af76774dcfe"
+    },
+    {
+      "date": "2027-02-05",
+      "title": "Puzzle 005",
+      "mode": "picture",
+      "seed": 20270205,
+      "image": "images/puzzle_005.jpg",
+      "sha256": "110fae0bd0d388de64fa7f4f05ab74ef17042f1cbe5f5acf16b38bbf88a860d1"
+    },
+    {
+      "date": "2027-02-06",
+      "title": "Puzzle 006",
+      "mode": "picture",
+      "seed": 20270206,
+      "image": "images/puzzle_006.jpg",
+      "sha256": "eabc108a0f8de356a22599350410f49e6b9e2f3da99541c6c48bc2e2f8684947"
+    },
+    {
+      "date": "2027-02-07",
+      "title": "Puzzle 007",
+      "mode": "picture",
+      "seed": 20270207,
+      "image": "images/puzzle_007.jpg",
+      "sha256": "5e27b72553e893d07efe15b3f1c679e76f46be50a912b9e83035f8184065e185"
+    },
+    {
+      "date": "2027-02-08",
+      "title": "Puzzle 008",
+      "mode": "picture",
+      "seed": 20270208,
+      "image": "images/puzzle_008.jpg",
+      "sha256": "ebf93e468b4b744bf7cffdd5eb2667710ba362f8098e496716991e82ba7c7895"
+    },
+    {
+      "date": "2027-02-09",
+      "title": "Puzzle 009",
+      "mode": "picture",
+      "seed": 20270209,
+      "image": "images/puzzle_009.jpg",
+      "sha256": "5f46056a10bd3e9d6ac0642cba01b4297e62f1c1fae1bfcd596f123ac8515d65"
+    },
+    {
+      "date": "2027-02-10",
+      "title": "Puzzle 010",
+      "mode": "picture",
+      "seed": 20270210,
+      "image": "images/puzzle_010.jpg",
+      "sha256": "29a50245c6a2b05d3b8a1df156083b7e0f5833225442561b5d349357f1cdf224"
+    },
+    {
+      "date": "2027-02-11",
+      "title": "Puzzle 011",
+      "mode": "picture",
+      "seed": 20270211,
+      "image": "images/puzzle_011.jpg",
+      "sha256": "6bf989bf63a46d281bc77b2520dedc81465dd19458c3101b00866514e84af598"
+    },
+    {
+      "date": "2027-02-12",
+      "title": "Puzzle 012",
+      "mode": "picture",
+      "seed": 20270212,
+      "image": "images/puzzle_012.jpg",
+      "sha256": "ec81e7c630dec74cb1738fc4c08cfa09f26338244132c069fbfbb8e3205cab3e"
+    },
+    {
+      "date": "2027-02-13",
+      "title": "Puzzle 013",
+      "mode": "picture",
+      "seed": 20270213,
+      "image": "images/puzzle_013.jpg",
+      "sha256": "f9c529e135e655e7bb222789940128bce96c6323e27ca4f8aa3ff4156202ec04"
+    },
+    {
+      "date": "2027-02-14",
+      "title": "Puzzle 014",
+      "mode": "picture",
+      "seed": 20270214,
+      "image": "images/puzzle_014.jpg",
+      "sha256": "2ad499fe6f0e59d59931ee5230ebc1a169e9bd856bc910b46a750e8083ea1658"
+    },
+    {
+      "date": "2027-02-15",
+      "title": "Puzzle 015",
+      "mode": "picture",
+      "seed": 20270215,
+      "image": "images/puzzle_015.jpg",
+      "sha256": "0643a1207e1a49e0c804763c3608d9e212feb6bdb17db536a8fb8ad456ab7bac"
+    },
+    {
+      "date": "2027-02-16",
+      "title": "Puzzle 016",
+      "mode": "picture",
+      "seed": 20270216,
+      "image": "images/puzzle_016.jpg",
+      "sha256": "af9c26ee73e36979452f44a0930488f5485654c38efd71d026cc926825bd9d71"
+    },
+    {
+      "date": "2027-02-17",
+      "title": "Puzzle 017",
+      "mode": "picture",
+      "seed": 20270217,
+      "image": "images/puzzle_017.jpg",
+      "sha256": "1169c030282e0c3caf3c9871a5bbecab6f384cc0f3ab4fd8a5586c10b840e83b"
+    },
+    {
+      "date": "2027-02-18",
+      "title": "Puzzle 018",
+      "mode": "picture",
+      "seed": 20270218,
+      "image": "images/puzzle_018.jpg",
+      "sha256": "6de25b895b815a0783c0b4d31002139debbf5e0d24b3b07185707361cbe6d7ac"
+    },
+    {
+      "date": "2027-02-19",
+      "title": "Puzzle 019",
+      "mode": "picture",
+      "seed": 20270219,
+      "image": "images/puzzle_019.jpg",
+      "sha256": "02835a48bdacf3debc0de3fb420045623faebb957a84300cf6c44ea537e447d3"
+    },
+    {
+      "date": "2027-02-20",
+      "title": "Puzzle 020",
+      "mode": "picture",
+      "seed": 20270220,
+      "image": "images/puzzle_020.jpg",
+      "sha256": "4960a110a3b845abedba05b8c1c410f15e2a757c3ed7c4e7be8864a8400dbc3b"
+    },
+    {
+      "date": "2027-02-21",
+      "title": "Puzzle 021",
+      "mode": "picture",
+      "seed": 20270221,
+      "image": "images/puzzle_021.jpg",
+      "sha256": "570281a7ee87aa6c706243687977b053279b5deb5ab1acfeff6a68ce796e53e4"
+    },
+    {
+      "date": "2027-02-22",
+      "title": "Puzzle 022",
+      "mode": "picture",
+      "seed": 20270222,
+      "image": "images/puzzle_022.jpg",
+      "sha256": "f1162d9b9d5b8e2f61377d90db77de78a8954471d36d6a25199b92f755c06696"
+    },
+    {
+      "date": "2027-02-23",
+      "title": "Puzzle 023",
+      "mode": "picture",
+      "seed": 20270223,
+      "image": "images/puzzle_023.jpg",
+      "sha256": "97e6f807eb04e09ecd55af6bf48902d0c70a6a87796414df4b67a1384635ec67"
+    },
+    {
+      "date": "2027-02-24",
+      "title": "Puzzle 024",
+      "mode": "picture",
+      "seed": 20270224,
+      "image": "images/puzzle_024.jpg",
+      "sha256": "859944cdd475117d53a472156fe1f2fbe4e1632dc8a799239573e9ac1050b143"
+    },
+    {
+      "date": "2027-02-25",
+      "title": "Puzzle 025",
+      "mode": "picture",
+      "seed": 20270225,
+      "image": "images/puzzle_025.jpg",
+      "sha256": "489eedb39c9d8b2aa81dee42144d9fe2ce03171a5e91a9c9a3df7cd41ecb109f"
+    },
+    {
+      "date": "2027-02-26",
+      "title": "Puzzle 026",
+      "mode": "picture",
+      "seed": 20270226,
+      "image": "images/puzzle_026.jpg",
+      "sha256": "dd1e252f45daa54b74a5a0c00c66c517576f86b259dadd8c1af972b71e88185a"
+    },
+    {
+      "date": "2027-02-27",
+      "title": "Puzzle 027",
+      "mode": "picture",
+      "seed": 20270227,
+      "image": "images/puzzle_027.jpg",
+      "sha256": "a24af622283a93272f9196fc24db9bd2fa171031c9023c08d75600abdc9cfb74"
+    },
+    {
+      "date": "2027-02-28",
+      "title": "Puzzle 028",
+      "mode": "picture",
+      "seed": 20270228,
+      "image": "images/puzzle_028.jpg",
+      "sha256": "00b7334ea0b4fc3869db5cd41cf5561b493727b7ed53283223fc58c29fda9d9e"
+    }
+  ]
+}

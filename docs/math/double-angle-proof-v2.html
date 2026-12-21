@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Angle Identities — Interactive Geometric Proof</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: #0b1120;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: #0f172a;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .value-pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    min-width: 72px;
+    text-align: center;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  button.primary {
+    background: var(--blue);
+    color: #0f172a;
+    border-color: var(--blue);
+  }
+
+  button.primary:hover {
+    background: #7dd3fc;
+    color: #0f172a;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .step-box {
+    background: #0f172a;
+    border-left: 4px solid var(--blue);
+    padding: 0.9rem 1rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .step-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .formula-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .formula-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.05rem;
+    color: #e2e8f0;
+  }
+
+  .live-eval {
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Left Column: Interactive Canvas & Controls -->
+  <div class="card">
+    <div>
+      <h1>Double Angle Identities: Geometric Proof</h1>
+      <p class="subtitle">Fold two congruent right triangles along a shared hypotenuse to visualize sin(2θ) and cos(2θ).</p>
+    </div>
+
+    <canvas id="canvas" width="640" height="480"></canvas>
+
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Base △ABC (∠θ)</div>
+      <div class="legend-item"><span class="swatch" style="background:#a855f7"></span>Folded △ADC (∠θ)</div>
+      <div class="legend-item"><span class="swatch" style="background:#10b981"></span>sin(2θ) = DE</div>
+      <div class="legend-item"><span class="swatch" style="background:#f59e0b"></span>cos(2θ) = AE</div>
+    </div>
+
+    <div class="controls">
+      <div class="control-row">
+        <label for="thetaSlider">Angle θ:</label>
+        <input type="range" id="thetaSlider" min="10" max="42" step="0.5" value="25">
+        <span class="value-pill" id="thetaValue">25.0°</span>
+      </div>
+
+      <div class="control-row">
+        <label>Construction:</label>
+        <div class="btn-group">
+          <button id="prevBtn">← Prev</button>
+          <button id="playBtn" class="primary">▶ Auto-Play</button>
+          <button id="nextBtn">Next →</button>
+          <button id="showAllBtn">Show All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Step Explanation & Live Equations -->
+  <div class="card">
+    <div class="step-box">
+      <div class="step-header" id="stepCounter">Step 1 of 5</div>
+      <div class="step-title" id="stepTitle">Base Right Triangle △ABC</div>
+      <div class="step-desc" id="stepDesc">
+        Start with right triangle △ABC with hypotenuse AC = cos(θ) and angle ∠CAB = θ.
+        Then AB = cos²(θ) and BC = sin(θ)cos(θ).
+      </div>
+    </div>
+
+    <div class="formula-card" style="border-left: 3px solid var(--emerald);">
+      <div class="formula-title">
+        <span>1. Sine Double Angle</span>
+        <span style="color: var(--emerald);">DE = DF + FE</span>
+      </div>
+      <div class="math">sin(2θ) = sin(θ)cos(θ) + sin(θ)cos(θ) = <strong>2sin(θ)cos(θ)</strong></div>
+      <div class="live-eval" id="sinEval">sin(50.0°) = 0.7660 | 2sin(25.0°)cos(25.0°) = 0.7660</div>
+    </div>
+
+    <div class="formula-card" style="border-left: 3px solid var(--amber);">
+      <div class="formula-title">
+        <span>2. Cosine Double Angle</span>
+        <span style="color: var(--amber);">AE = AB − EB</span>
+      </div>
+      <div class="math">cos(2θ) = <strong>cos²(θ) − sin²(θ)</strong></div>
+      <div class="live-eval" id="cosEval">cos(50.0°) = 0.6428 | cos²(25.0°) − sin²(25.0°) = 0.6428</div>
+    </div>
+
+    <div class="formula-card" style="border-left: 3px solid var(--rose);">
+      <div class="formula-title">
+        <span>3. Tangent Double Angle</span>
+        <span style="color: var(--rose);">sin(2θ) / cos(2θ)</span>
+      </div>
+      <div class="math">tan(2θ) = <strong>2tan(θ) / (1 − tan²(θ))</strong></div>
+      <div class="live-eval" id="tanEval">tan(50.0°) = 1.1918 | formula = 1.1918</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const thetaSlider = document.getElementById('thetaSlider');
+  const thetaValue = document.getElementById('thetaValue');
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+  const showAllBtn = document.getElementById('showAllBtn');
+
+  const stepCounter = document.getElementById('stepCounter');
+  const stepTitle = document.getElementById('stepTitle');
+  const stepDesc = document.getElementById('stepDesc');
+
+  const sinEval = document.getElementById('sinEval');
+  const cosEval = document.getElementById('cosEval');
+  const tanEval = document.getElementById('tanEval');
+
+  const steps = [
+    {
+      title: "Step 1: Base Right Triangle △ABC",
+      desc: "Construct right triangle △ABC with angle ∠CAB = θ and hypotenuse AC = cos(θ). This scales the base to AB = cos²(θ) and height to BC = sin(θ)cos(θ)."
+    },
+    {
+      title: "Step 2: Attach Second Triangle △ADC",
+      desc: "Place a second right triangle △ADC on top of AC with ∠DAC = θ and hypotenuse AD = 1. Because ∠ADC = 90°, the opposite side is DC = sin(θ) and adjacent side AC = cos(θ)."
+    },
+    {
+      title: "Step 3: Outer Double-Angle Triangle △AED",
+      desc: "Notice ∠EAD = θ + θ = 2θ and hypotenuse AD = 1. Drop a perpendicular from D to base AB at E. Directly from △AED: height DE = sin(2θ) and base AE = cos(2θ)."
+    },
+    {
+      title: "Step 4: Split Height DE to Prove sin(2θ)",
+      desc: "Draw horizontal segment CF perpendicular to DE. Rectangle FBCE gives FE = BC = sin(θ)cos(θ). In top right triangle △DFC (where ∠FDC = θ and hypotenuse DC = sin(θ)), DF = sin(θ)cos(θ). Adding them: sin(2θ) = 2sin(θ)cos(θ)."
+    },
+    {
+      title: "Step 5: Subtract EB from AB to Prove cos(2θ)",
+      desc: "From top right triangle △DFC, the horizontal leg is FC = sin(θ)·sin(θ) = sin²(θ). Since FBCE is a rectangle, EB = FC = sin²(θ). Subtracting from AB = cos²(θ) gives cos(2θ) = cos²(θ) − sin²(θ)."
+    }
+  ];
+
+  let currentStep = 5;
+  let animProgress = 1;
+  let isPlaying = false;
+  let lastTimestamp = 0;
+
+  function updateUI() {
+    const deg = parseFloat(thetaSlider.value);
+    const rad = deg * Math.PI / 180;
+    thetaValue.textContent = `${deg.toFixed(1)}°`;
+
+    const s2 = Math.sin(2 * rad);
+    const sFormula = 2 * Math.sin(rad) * Math.cos(rad);
+    sinEval.textContent = `sin(${(2*deg).toFixed(1)}°) = ${s2.toFixed(4)}  |  2sin(θ)cos(θ) = ${sFormula.toFixed(4)}`;
+
+    const c2 = Math.cos(2 * rad);
+    const cFormula = Math.pow(Math.cos(rad), 2) - Math.pow(Math.sin(rad), 2);
+    cosEval.textContent = `cos(${(2*deg).toFixed(1)}°) = ${c2.toFixed(4)}  |  cos²(θ) − sin²(θ) = ${cFormula.toFixed(4)}`;
+
+    const t2 = Math.tan(2 * rad);
+    const t = Math.tan(rad);
+    const tFormula = (2 * t) / (1 - t * t);
+    tanEval.textContent = `tan(${(2*deg).toFixed(1)}°) = ${t2.toFixed(4)}  |  2tan(θ)/(1−tan²(θ)) = ${tFormula.toFixed(4)}`;
+
+    stepCounter.textContent = `Step ${currentStep} of ${steps.length}`;
+    stepTitle.textContent = steps[currentStep - 1].title;
+    stepDesc.textContent = steps[currentStep - 1].desc;
+
+    prevBtn.disabled = currentStep === 1 && !isPlaying;
+    nextBtn.disabled = currentStep === steps.length && !isPlaying;
+    playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Auto-Play";
+  }
+
+  function drawLine(p1, p2, color, width = 2, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRightAngle(vertex, p1, p2, size = 12, color = "#94a3b8") {
+    const a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+    const a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+    const c1 = { x: vertex.x + Math.cos(a1) * size, y: vertex.y + Math.sin(a1) * size };
+    const c2 = { x: vertex.x + Math.cos(a2) * size, y: vertex.y + Math.sin(a2) * size };
+    const corner = { x: c1.x + Math.cos(a2) * size, y: c1.y + Math.sin(a2) * size };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(c1.x, c1.y);
+    ctx.lineTo(corner.x, corner.y);
+    ctx.lineTo(c2.x, c2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLabel(text, x, y, color = "#f8fafc", align = "center") {
+    ctx.save();
+    ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function drawArc(center, radius, startAngle, endAngle, color, label) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(center.x, center.y, radius, startAngle, endAngle, true);
+    ctx.stroke();
+
+    if (label) {
+      const mid = (startAngle + endAngle) / 2;
+      drawLabel(label, center.x + Math.cos(mid) * (radius + 16), center.y + Math.sin(mid) * (radius + 16), color);
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const deg = parseFloat(thetaSlider.value);
+    const theta = deg * Math.PI / 180;
+    const scale = 380;
+    const origin = { x: 110, y: 400 };
+
+    const toCanvas = (x, y) => ({
+      x: origin.x + x * scale,
+      y: origin.y - y * scale
+    });
+
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+    const cos2T = Math.cos(2 * theta);
+    const sin2T = Math.sin(2 * theta);
+
+    const A = toCanvas(0, 0);
+    const B = toCanvas(cosT * cosT, 0);
+    const C = toCanvas(cosT * cosT, sinT * cosT);
+    const D = toCanvas(cos2T, sin2T);
+    const E = toCanvas(cos2T, 0);
+    const F = toCanvas(cos2T, sinT * cosT);
+
+    // Step 1: Triangle ABC
+    if (currentStep >= 1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+      ctx.fill();
+      ctx.restore();
+
+      drawLine(A, B, "#38bdf8", 2.5);
+      drawLine(B, C, "#38bdf8", 2.5);
+      drawLine(A, C, "#38bdf8", 2.5);
+      drawRightAngle(B, A, C, 12, "#38bdf8");
+      drawArc(A, 48, 0, -theta, "#38bdf8", "θ");
+
+      drawLabel("A", A.x - 14, A.y + 12);
+      drawLabel("B", B.x + 14, B.y + 12);
+      drawLabel("C", C.x + 14, C.y);
+      drawLabel("BC = sinθ cosθ", C.x + 12, (B.y + C.y) / 2, "#38bdf8", "left");
+    }
+
+    // Step 2: Triangle ADC
+    if (currentStep >= 2) {
+      const alpha = currentStep === 2 ? animProgress : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.lineTo(D.x, D.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(168, 85, 247, 0.16)";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawLine(C, D, "#a855f7", 2.5);
+      drawLine(A, D, "#a855f7", 2.5);
+      drawRightAngle(C, A, D, 12, "#a855f7");
+      drawArc(A, 68, -theta, -2 * theta, "#a855f7", "θ");
+      drawLabel("D", D.x - 10, D.y - 14);
+      drawLabel("AD = 1", (A.x + D.x) / 2 - 14, (A.y + D.y) / 2 - 10, "#a855f7", "right");
+      drawLabel("DC = sinθ", (C.x + D.x) / 2 + 10, (C.y + D.y) / 2 - 10, "#a855f7", "left");
+      ctx.restore();
+    }
+
+    // Step 3: Perpendicular DE (sin 2θ) and AE (cos 2θ)
+    if (currentStep >= 3) {
+      const alpha = currentStep === 3 ? animProgress : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawLine(D, E, "#10b981", 3);
+      drawLine(A, E, "#f59e0b", 4);
+      drawRightAngle(E, D, B, 12, "#10b981");
+      drawLabel("E", E.x, E.y + 16);
+      drawLabel("AE = cos(2θ)", (A.x + E.x) / 2, E.y + 24, "#f59e0b");
+      if (currentStep === 3) {
+        drawLabel("DE = sin(2θ)", D.x - 12, (D.y + E.y) / 2, "#10b981", "right");
+      }
+      ctx.restore();
+    }
+
+    // Step 4: Horizontal CF splitting DE into DF + FE
+    if (currentStep >= 4) {
+      const alpha = currentStep === 4 ? animProgress : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawLine(C, F, "#f43f5e", 2, [5, 4]);
+      drawRightAngle(F, D, C, 10, "#f43f5e");
+      drawArc(D, 32, Math.PI / 2, Math.PI / 2 - theta, "#a855f7", "θ");
+      drawLabel("F", F.x - 14, F.y);
+      drawLabel("DF = sinθ cosθ", F.x - 10, (D.y + F.y) / 2, "#10b981", "right");
+      drawLabel("FE = sinθ cosθ", F.x - 10, (F.y + E.y) / 2, "#10b981", "right");
+      ctx.restore();
+    }
+
+    // Step 5: Highlight EB = FC = sin^2(theta) and AB = cos^2(theta)
+    if (currentStep >= 5) {
+      const alpha = currentStep === 5 ? animProgress : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawLine(E, B, "#f43f5e", 3.5);
+      drawLabel("FC = sin²θ", (F.x + C.x) / 2, F.y - 12, "#f43f5e");
+      drawLabel("EB = sin²θ", (E.x + B.x) / 2, E.y + 24, "#f43f5e");
+      drawLabel("AB = cos²θ", (A.x + B.x) / 2, A.y + 44, "#38bdf8");
+      ctx.restore();
+    }
+  }
+
+  function loop(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const dt = (timestamp - lastTimestamp) / 1000;
+    lastTimestamp = timestamp;
+
+    if (animProgress < 1) {
+      animProgress = Math.min(1, animProgress + dt * 1.8);
+      render();
+    } else if (isPlaying) {
+      animProgress += dt * 0.45;
+      if (animProgress >= 2) {
+        if (currentStep < steps.length) {
+          currentStep++;
+          animProgress = 0;
+          updateUI();
+        } else {
+          isPlaying = false;
+          animProgress = 1;
+          updateUI();
+        }
+      }
+      render();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  thetaSlider.addEventListener('input', () => {
+    updateUI();
+    render();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep > 1) {
+      currentStep--;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep < steps.length) {
+      currentStep++;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      isPlaying = false;
+    } else {
+      if (currentStep === steps.length) {
+        currentStep = 1;
+      }
+      animProgress = 0;
+      isPlaying = true;
+    }
+    updateUI();
+  });
+
+  showAllBtn.addEventListener('click', () => {
+    isPlaying = false;
+    currentStep = steps.length;
+    animProgress = 1;
+    updateUI();
+    render();
+  });
+
+  updateUI();
+  render();
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

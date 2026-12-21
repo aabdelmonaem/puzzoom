@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Angle Identities — Step-by-Step Animated Construction</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    max-width: 1120px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+
+  .header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .header p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--surface-2);
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mode-switch input {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .mode-switch span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .controls {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 140px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .stepper-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stepper-bar.hidden {
+    display: none;
+  }
+
+  .stage-pills {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+
+  .stage-pill {
+    padding: 0.35rem 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .stage-pill.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .stage-pill.done {
+    color: var(--text);
+    border-color: #475569;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button.ctrl {
+    flex: 1;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button.ctrl:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  button.ctrl.primary {
+    background: var(--blue);
+    color: #0f172a;
+    border-color: var(--blue);
+  }
+
+  button.ctrl.primary:hover {
+    background: #7dd3fc;
+    color: #0f172a;
+  }
+
+  button.ctrl:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .narration {
+    background: var(--surface-2);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .narration-tag {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .narration-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .narration-text {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .formula {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 0.95rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .formula.dimmed {
+    opacity: 0.42;
+  }
+
+  .formula-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .eq {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.05rem;
+  }
+
+  .readout {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div>
+      <h1>Double Angle Identities: Animated Construction</h1>
+      <p>Toggle step-by-step construction to watch the triangles fold and trace how each identity emerges.</p>
+    </div>
+    <label class="mode-switch" for="stepModeToggle">
+      <input type="checkbox" id="stepModeToggle" checked>
+      <span>Step-by-Step Animated Construction</span>
+    </label>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="scene" width="680" height="510"></canvas>
+
+      <div class="controls">
+        <div class="row">
+          <label for="angleSlider">Angle θ:</label>
+          <input type="range" id="angleSlider" min="10" max="42" step="0.5" value="26">
+          <span class="badge" id="angleReadout">26.0°</span>
+        </div>
+
+        <div class="stepper-bar" id="stepperBar">
+          <div class="stage-pills" id="stagePills">
+            <button class="stage-pill" data-stage="1">1. Base △</button>
+            <button class="stage-pill" data-stage="2">2. Fold △</button>
+            <button class="stage-pill" data-stage="3">3. 2θ Frame</button>
+            <button class="stage-pill" data-stage="4">4. sin(2θ)</button>
+            <button class="stage-pill" data-stage="5">5. cos(2θ)</button>
+          </div>
+
+          <div class="btn-row">
+            <button class="ctrl" id="prevStageBtn">← Previous</button>
+            <button class="ctrl primary" id="playPauseBtn">▶ Play Animation</button>
+            <button class="ctrl" id="nextStageBtn">Next →</button>
+            <button class="ctrl" id="replayStageBtn">↻ Replay Stage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="narration">
+        <div class="narration-tag" id="stageBadge">Stage 1 of 5</div>
+        <div class="narration-title" id="stageHeading">Base Right Triangle △ABC</div>
+        <div class="narration-text" id="stageBody">
+          Start with right triangle △ABC with angle ∠CAB = θ and hypotenuse AC = cos(θ).
+        </div>
+      </div>
+
+      <div class="formula" id="cardSin" style="border-left: 3px solid var(--emerald);">
+        <div class="formula-head">
+          <span>Sine Double Angle</span>
+          <span style="color: var(--emerald);">DE = DF + FE</span>
+        </div>
+        <div class="eq">sin(2θ) = sin(θ)cos(θ) + sin(θ)cos(θ) = <strong>2sin(θ)cos(θ)</strong></div>
+        <div class="readout" id="evalSin"></div>
+      </div>
+
+      <div class="formula" id="cardCos" style="border-left: 3px solid var(--amber);">
+        <div class="formula-head">
+          <span>Cosine Double Angle</span>
+          <span style="color: var(--amber);">AE = AB − EB</span>
+        </div>
+        <div class="eq">cos(2θ) = <strong>cos²(θ) − sin²(θ)</strong></div>
+        <div class="readout" id="evalCos"></div>
+      </div>
+
+      <div class="formula" id="cardTan" style="border-left: 3px solid var(--rose);">
+        <div class="formula-head">
+          <span>Tangent Double Angle</span>
+          <span style="color: var(--rose);">sin(2θ) / cos(2θ)</span>
+        </div>
+        <div class="eq">tan(2θ) = <strong>2tan(θ) / (1 − tan²(θ))</strong></div>
+        <div class="readout" id="evalTan"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  const stepModeToggle = document.getElementById('stepModeToggle');
+  const stepperBar = document.getElementById('stepperBar');
+  const angleSlider = document.getElementById('angleSlider');
+  const angleReadout = document.getElementById('angleReadout');
+
+  const stagePills = Array.from(document.querySelectorAll('.stage-pill'));
+  const prevStageBtn = document.getElementById('prevStageBtn');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const nextStageBtn = document.getElementById('nextStageBtn');
+  const replayStageBtn = document.getElementById('replayStageBtn');
+
+  const stageBadge = document.getElementById('stageBadge');
+  const stageHeading = document.getElementById('stageHeading');
+  const stageBody = document.getElementById('stageBody');
+
+  const cardSin = document.getElementById('cardSin');
+  const cardCos = document.getElementById('cardCos');
+  const cardTan = document.getElementById('cardTan');
+  const evalSin = document.getElementById('evalSin');
+  const evalCos = document.getElementById('evalCos');
+  const evalTan = document.getElementById('evalTan');
+
+  const stages = [
+    {
+      title: "1. Construct Base Right Triangle △ABC",
+      body: "Draw right triangle △ABC with ∠CAB = θ and hypotenuse AC = cos(θ). Its base is AB = cos²(θ) and vertical leg is BC = sin(θ)cos(θ)."
+    },
+    {
+      title: "2. Fold Second Right Triangle △ADC onto AC",
+      body: "Animate △ADC rotating from △ABC along shared side AC so ∠DAC = θ and hypotenuse AD = 1. Its legs are AC = cos(θ) and DC = sin(θ)."
+    },
+    {
+      title: "3. Drop Altitude DE for Double-Angle Triangle △AED",
+      body: "Since ∠EAD = 2θ and hypotenuse AD = 1, dropping a perpendicular DE onto AB creates △AED with vertical leg DE = sin(2θ) and base AE = cos(2θ)."
+    },
+    {
+      title: "4. Split DE with CF to Prove sin(2θ) = 2sin(θ)cos(θ)",
+      body: "Draw horizontal segment CF ⊥ DE. Rectangle FBCE gives FE = BC = sin(θ)cos(θ), while top triangle △DFC gives DF = DC·cos(θ) = sin(θ)cos(θ). Summing them yields sin(2θ) = 2sin(θ)cos(θ)."
+    },
+    {
+      title: "5. Subtract EB from AB to Prove cos(2θ) = cos²(θ) − sin²(θ)",
+      body: "In top triangle △DFC, horizontal leg FC = DC·sin(θ) = sin²(θ), so EB = sin²(θ). Subtracting EB from AB = cos²(θ) leaves AE = cos(2θ) = cos²(θ) − sin²(θ)."
+    }
+  ];
+
+  let stepMode = true;
+  let stage = 1;
+  let tProgress = 0; // 0 -> 1 animation progress for active stage
+  let playing = true;
+  let holdTimer = 0;
+  let prevTime = 0;
+
+  function easeOutCubic(x) {
+    return 1 - Math.pow(1 - x, 3);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpPt(p1, p2, t) {
+    return { x: lerp(p1.x, p2.x, t), y: lerp(p1.y, p2.y, t) };
+  }
+
+  function syncUI() {
+    const deg = parseFloat(angleSlider.value);
+    const rad = deg * Math.PI / 180;
+    angleReadout.textContent = `${deg.toFixed(1)}°`;
+
+    const s2 = Math.sin(2 * rad);
+    const sId = 2 * Math.sin(rad) * Math.cos(rad);
+    evalSin.textContent = `sin(${(2*deg).toFixed(1)}°) = ${s2.toFixed(4)}  |  2sin(θ)cos(θ) = ${sId.toFixed(4)}`;
+
+    const c2 = Math.cos(2 * rad);
+    const cId = Math.cos(rad)**2 - Math.sin(rad)**2;
+    evalCos.textContent = `cos(${(2*deg).toFixed(1)}°) = ${c2.toFixed(4)}  |  cos²(θ) − sin²(θ) = ${cId.toFixed(4)}`;
+
+    const t2 = Math.tan(2 * rad);
+    const tId = (2 * Math.tan(rad)) / (1 - Math.tan(rad)**2);
+    evalTan.textContent = `tan(${(2*deg).toFixed(1)}°) = ${t2.toFixed(4)}  |  2tan(θ)/(1−tan²(θ)) = ${tId.toFixed(4)}`;
+
+    stepperBar.classList.toggle('hidden', !stepMode);
+
+    if (!stepMode) {
+      stageBadge.textContent = "Complete Construction (All Stages)";
+      stageHeading.textContent = "Full Geometric Proof Overview";
+      stageBody.textContent = "Adjust the angle slider to verify that DE = sin(2θ) = 2sin(θ)cos(θ) and AE = cos(2θ) = cos²(θ) − sin²(θ) hold continuously for any acute angle.";
+      cardSin.classList.remove('dimmed');
+      cardCos.classList.remove('dimmed');
+      cardTan.classList.remove('dimmed');
+      return;
+    }
+
+    stageBadge.textContent = `Stage ${stage} of ${stages.length}`;
+    stageHeading.textContent = stages[stage - 1].title;
+    stageBody.textContent = stages[stage - 1].body;
+
+    stagePills.forEach(pill => {
+      const s = Number(pill.dataset.stage);
+      pill.classList.toggle('active', s === stage);
+      pill.classList.toggle('done', s < stage);
+    });
+
+    prevStageBtn.disabled = stage === 1;
+    nextStageBtn.disabled = stage === stages.length;
+    playPauseBtn.textContent = playing ? "⏸ Pause" : "▶ Play Animation";
+
+    cardSin.classList.toggle('dimmed', stage < 4);
+    cardCos.classList.toggle('dimmed', stage < 5);
+    cardTan.classList.toggle('dimmed', stage < 5);
+  }
+
+  function strokeSeg(p1, p2, color, width = 2.5, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRightAngle(v, p1, p2, size = 12, color = "#94a3b8") {
+    const a1 = Math.atan2(p1.y - v.y, p1.x - v.x);
+    const a2 = Math.atan2(p2.y - v.y, p2.x - v.x);
+    const q1 = { x: v.x + Math.cos(a1) * size, y: v.y + Math.sin(a1) * size };
+    const q2 = { x: v.x + Math.cos(a2) * size, y: v.y + Math.sin(a2) * size };
+    const q3 = { x: q1.x + Math.cos(a2) * size, y: q1.y + Math.sin(a2) * size };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(q1.x, q1.y);
+    ctx.lineTo(q3.x, q3.y);
+    ctx.lineTo(q2.x, q2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawText(str, x, y, color = "#f8fafc", align = "center") {
+    ctx.save();
+    ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(str, x, y);
+    ctx.restore();
+  }
+
+  function drawAngleArc(center, r, startRad, endRad, color, label) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(center.x, center.y, r, startRad, endRad, true);
+    ctx.stroke();
+    if (label) {
+      const mid = (startRad + endRad) / 2;
+      drawText(label, center.x + Math.cos(mid) * (r + 16), center.y + Math.sin(mid) * (r + 16), color);
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const deg = parseFloat(angleSlider.value);
+    const theta = deg * Math.PI / 180;
+    const scale = 400;
+    const origin = { x: 115, y: 425 };
+
+    const toPt = (x, y) => ({
+      x: origin.x + x * scale,
+      y: origin.y - y * scale
+    });
+
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+    const cos2T = Math.cos(2 * theta);
+    const sin2T = Math.sin(2 * theta);
+
+    const A = toPt(0, 0);
+    const B = toPt(cosT * cosT, 0);
+    const C = toPt(cosT * cosT, sinT * cosT);
+    const D = toPt(cos2T, sin2T);
+    const E = toPt(cos2T, 0);
+    const F = toPt(cos2T, sinT * cosT);
+
+    const activeStage = stepMode ? stage : 5;
+    const p = stepMode ? easeOutCubic(tProgress) : 1;
+
+    // Stage 1: Base triangle ABC
+    if (activeStage >= 1) {
+      const s1 = activeStage === 1 ? p : 1;
+      const bCur = lerpPt(A, B, Math.min(1, s1 * 1.5));
+      const cCur = lerpPt(B, C, Math.max(0, Math.min(1, (s1 - 0.3) * 1.5)));
+
+      if (s1 > 0.7) {
+        ctx.save();
+        ctx.globalAlpha = (s1 - 0.7) / 0.3;
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y);
+        ctx.lineTo(B.x, B.y);
+        ctx.lineTo(C.x, C.y);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      strokeSeg(A, bCur, "#38bdf8", 2.5);
+      if (s1 > 0.3) strokeSeg(B, cCur, "#38bdf8", 2.5);
+      if (s1 > 0.6) {
+        const hypCur = lerpPt(C, A, Math.min(1, (s1 - 0.6) * 2.5));
+        strokeSeg(C, hypCur, "#38bdf8", 2.5);
+      }
+
+      if (s1 > 0.85) {
+        drawRightAngle(B, A, C, 12, "#38bdf8");
+        drawAngleArc(A, 50, 0, -theta, "#38bdf8", "θ");
+        drawText("A", A.x - 14, A.y + 12);
+        drawText("B", B.x + 14, B.y + 12);
+        drawText("C", C.x + 14, C.y);
+        drawText("BC = sinθ cosθ", C.x + 12, (B.y + C.y) / 2, "#38bdf8", "left");
+      }
+    }
+
+    // Stage 2: Animated fold/rotation of △ADC from △ABC
+    if (activeStage >= 2) {
+      const s2 = activeStage === 2 ? p : 1;
+      // Rotate vertex D from initial position along ray AC (length 1) up to angle 2*theta
+      const curAngle = lerp(theta, 2 * theta, s2);
+      const DAnim = toPt(Math.cos(curAngle), Math.sin(curAngle));
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, s2 * 1.4);
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.lineTo(DAnim.x, DAnim.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(168, 85, 247, 0.18)";
+      ctx.fill();
+
+      strokeSeg(A, DAnim, "#a855f7", 2.5);
+      strokeSeg(C, DAnim, "#a855f7", 2.5);
+
+      if (s2 > 0.85) {
+        drawRightAngle(C, A, DAnim, 12, "#a855f7");
+        drawAngleArc(A, 72, -theta, -2 * theta, "#a855f7", "θ");
+        drawText("D", DAnim.x - 10, DAnim.y - 14);
+        drawText("AD = 1", (A.x + DAnim.x) / 2 - 14, (A.y + DAnim.y) / 2 - 10, "#a855f7", "right");
+        drawText("DC = sinθ", (C.x + DAnim.x) / 2 + 10, (C.y + DAnim.y) / 2 - 10, "#a855f7", "left");
+      }
+      ctx.restore();
+    }
+
+    // Stage 3: Drop perpendicular DE for sin(2θ) and highlight AE for cos(2θ)
+    if (activeStage >= 3) {
+      const s3 = activeStage === 3 ? p : 1;
+      const eCur = lerpPt(D, E, s3);
+
+      strokeSeg(D, eCur, "#10b981", 3);
+      if (s3 > 0.6) {
+        const aeCur = lerpPt(A, E, (s3 - 0.6) / 0.4);
+        strokeSeg(A, aeCur, "#f59e0b", 4);
+      }
+
+      if (s3 > 0.85) {
+        drawRightAngle(E, D, B, 12, "#10b981");
+        drawText("E", E.x, E.y + 16);
+        drawText("AE = cos(2θ)", (A.x + E.x) / 2, E.y + 25, "#f59e0b");
+        if (activeStage === 3) {
+          drawText("DE = sin(2θ)", D.x - 12, (D.y + E.y) / 2, "#10b981", "right");
+        }
+      }
+    }
+
+    // Stage 4: Horizontal CF splitting DE into DF + FE
+    if (activeStage >= 4) {
+      const s4 = activeStage === 4 ? p : 1;
+      const fCur = lerpPt(C, F, s4);
+
+      strokeSeg(C, fCur, "#f43f5e", 2.2, [6, 4]);
+
+      if (s4 > 0.85) {
+        drawRightAngle(F, D, C, 10, "#f43f5e");
+        drawAngleArc(D, 34, Math.PI / 2, Math.PI / 2 - theta, "#a855f7", "θ");
+        drawText("F", F.x - 14, F.y);
+        drawText("DF = sinθ cosθ", F.x - 10, (D.y + F.y) / 2, "#10b981", "right");
+        drawText("FE = sinθ cosθ", F.x - 10, (F.y + E.y) / 2, "#10b981", "right");
+      }
+    }
+
+    // Stage 5: Highlight EB = FC = sin^2(θ) and AB = cos^2(θ)
+    if (activeStage >= 5) {
+      const s5 = activeStage === 5 ? p : 1;
+      const ebCur = lerpPt(E, B, s5);
+
+      strokeSeg(E, ebCur, "#f43f5e", 3.8);
+
+      if (s5 > 0.7) {
+        ctx.save();
+        ctx.globalAlpha = (s5 - 0.7) / 0.3;
+        drawText("FC = sin²θ", (F.x + C.x) / 2, F.y - 12, "#f43f5e");
+        drawText("EB = sin²θ", (E.x + B.x) / 2, E.y + 25, "#f43f5e");
+        drawText("AB = cos²θ", (A.x + B.x) / 2, A.y + 45, "#38bdf8");
+        ctx.restore();
+      }
+    }
+  }
+
+  function tick(now) {
+    if (!prevTime) prevTime = now;
+    const dt = (now - prevTime) / 1000;
+    prevTime = now;
+
+    if (stepMode) {
+      if (tProgress < 1) {
+        tProgress = Math.min(1, tProgress + dt * 1.15);
+        render();
+      } else if (playing) {
+        holdTimer += dt;
+        if (holdTimer >= 1.6) {
+          holdTimer = 0;
+          if (stage < stages.length) {
+            stage++;
+            tProgress = 0;
+            syncUI();
+          } else {
+            playing = false;
+            syncUI();
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  stepModeToggle.addEventListener('change', () => {
+    stepMode = stepModeToggle.checked;
+    if (stepMode) {
+      stage = 1;
+      tProgress = 0;
+      holdTimer = 0;
+      playing = true;
+    } else {
+      playing = false;
+    }
+    syncUI();
+    render();
+  });
+
+  angleSlider.addEventListener('input', () => {
+    syncUI();
+    render();
+  });
+
+  stagePills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      playing = false;
+      stage = Number(pill.dataset.stage);
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    });
+  });
+
+  prevStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage > 1) {
+      stage--;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  nextStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage < stages.length) {
+      stage++;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if (playing) {
+      playing = false;
+    } else {
+      if (stage === stages.length && tProgress >= 1) {
+        stage = 1;
+        tProgress = 0;
+      }
+      holdTimer = 0;
+      playing = true;
+    }
+    syncUI();
+  });
+
+  replayStageBtn.addEventListener('click', () => {
+    tProgress = 0;
+    holdTimer = 0;
+    syncUI();
+    render();
+  });
+
+  syncUI();
+  render();
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

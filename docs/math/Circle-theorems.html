@@ -1,0 +1,1070 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Circle theorems</title>
+<meta name="claude:search" content="Interactive proofs of the circle theorems: angle at the centre is twice the angle at the circumference, angle in a semicircle, angles in the same segment, opposite angles of a cyclic quadrilateral, tangent perpendicular to radius, equal tangents from a point, and the alternate segment theorem. Pick a theorem tab, step through the construction, drag the sliders and compare each angle with its computed value. Dark canvas diagrams with colored angles.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: two cards, theorem tabs and canvas on the left, step text and live checks on the right. Same dark slate look as the trig proof pages. */
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --soft: #cbd5e1;
+    --formula: #e2e8f0;
+    --ink: #0f172a;
+    --canvas: #0b1120;
+    --blue: #38bdf8;
+    --blue-hover: #7dd3fc;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, p { margin: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-block: 1.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-self: start;
+  }
+
+  h1 { font-size: 1.35rem; font-weight: 700; color: var(--text); text-wrap: balance; }
+  .subtitle { font-size: 0.9rem; color: var(--muted); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tab { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+  .tab[aria-pressed="true"] { background: var(--blue); color: var(--ink); border-color: var(--blue); }
+  .tab[aria-pressed="true"]:hover:not(:disabled) { background: var(--blue-hover); color: var(--ink); }
+
+  canvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: var(--canvas);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: var(--ink);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  label { font-size: 0.9rem; font-weight: 600; }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .value-pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    min-width: 72px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+  button.primary { background: var(--blue); color: var(--ink); border-color: var(--blue); }
+  button.primary:hover { background: var(--blue-hover); color: var(--ink); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  button:focus-visible, input[type="range"]:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .step-box {
+    background: var(--ink);
+    border-left: 4px solid var(--blue);
+    padding: 0.9rem 1rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .step-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .step-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; }
+  .step-desc { font-size: 0.9rem; color: var(--soft); }
+
+  .formula-card {
+    background: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .formula-card.emerald { border-left: 3px solid var(--emerald); }
+  .formula-card.amber { border-left: 3px solid var(--amber); }
+
+  .formula-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .emerald .formula-title span:last-child { color: var(--emerald); }
+  .amber .formula-title span:last-child { color: var(--amber); }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.15rem;
+    color: var(--formula);
+    overflow-wrap: anywhere;
+  }
+
+  .note { color: var(--soft); margin-top: 0.25rem; }
+
+  .live-eval {
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .sw-blue { background: var(--blue); }
+  .sw-purple { background: var(--purple); }
+  .sw-emerald { background: var(--emerald); }
+  .sw-amber { background: var(--amber); }
+  .sw-rose { background: var(--rose); }
+  .sw-soft { background: var(--soft); }
+</style>
+
+<div class="container">
+  <!-- Left column: theorem tabs, canvas and controls -->
+  <div class="card">
+    <div>
+      <h1>Circle Theorems: Interactive Proofs</h1>
+      <p class="subtitle">Pick a theorem, step through its proof, and drag the sliders to check it for different shapes. Every angle on the diagram is measured from the drawn points.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" id="tab0" aria-pressed="true">Angle at the centre</button>
+      <button class="tab" id="tab1" aria-pressed="false">Semicircle</button>
+      <button class="tab" id="tab2" aria-pressed="false">Same segment</button>
+      <button class="tab" id="tab3" aria-pressed="false">Cyclic quadrilateral</button>
+      <button class="tab" id="tab4" aria-pressed="false">Tangent and radius</button>
+      <button class="tab" id="tab5" aria-pressed="false">Two tangents</button>
+      <button class="tab" id="tab6" aria-pressed="false">Alternate segment</button>
+    </div>
+
+    <canvas id="canvas" role="img" aria-label="Circle diagram for the selected circle theorem"></canvas>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="controls">
+      <div class="control-row" id="row0">
+        <label for="sl0" id="lbl0">Angle:</label>
+        <input type="range" id="sl0" min="0" max="100" step="1" value="50">
+        <span class="value-pill" id="pill0"></span>
+      </div>
+      <div class="control-row" id="row1">
+        <label for="sl1" id="lbl1">Angle:</label>
+        <input type="range" id="sl1" min="0" max="100" step="1" value="50">
+        <span class="value-pill" id="pill1"></span>
+      </div>
+      <div class="control-row" id="row2" hidden>
+        <label for="sl2" id="lbl2">Angle:</label>
+        <input type="range" id="sl2" min="0" max="100" step="1" value="50">
+        <span class="value-pill" id="pill2"></span>
+      </div>
+
+      <div class="control-row">
+        <label>Construction:</label>
+        <div class="btn-group">
+          <button id="prevBtn">← Prev</button>
+          <button id="playBtn" class="primary">▶ Auto-Play</button>
+          <button id="nextBtn">Next →</button>
+          <button id="showAllBtn">Show All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: step explanation and live checks -->
+  <div class="card">
+    <div class="step-box">
+      <div class="step-header" id="stepCounter">Step 1 of 5</div>
+      <div class="step-title" id="stepTitle"></div>
+      <div class="step-desc" id="stepDesc"></div>
+    </div>
+
+    <div class="formula-card emerald">
+      <div class="formula-title">
+        <span id="statementName">Theorem</span>
+        <span>to prove</span>
+      </div>
+      <div class="math" id="statementMath"></div>
+      <div class="note" id="statementNote"></div>
+    </div>
+
+    <div class="formula-card amber">
+      <div class="formula-title">
+        <span>Check with your numbers</span>
+        <span>measured on the diagram</span>
+      </div>
+      <div class="live-eval" id="evalBox"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 640, CH = 480, DPR = 2;
+  canvas.width = W * DPR;
+  canvas.height = CH * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  const tabs = [0, 1, 2, 3, 4, 5, 6].map(i => document.getElementById('tab' + i));
+  const rows = [0, 1, 2].map(i => document.getElementById('row' + i));
+  const lbls = [0, 1, 2].map(i => document.getElementById('lbl' + i));
+  const sl = [0, 1, 2].map(i => document.getElementById('sl' + i));
+  const pills = [0, 1, 2].map(i => document.getElementById('pill' + i));
+  const legendEl = document.getElementById('legend');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+  const showAllBtn = document.getElementById('showAllBtn');
+  const stepCounter = document.getElementById('stepCounter');
+  const stepTitle = document.getElementById('stepTitle');
+  const stepDesc = document.getElementById('stepDesc');
+  const statementName = document.getElementById('statementName');
+  const statementMath = document.getElementById('statementMath');
+  const statementNote = document.getElementById('statementNote');
+  const evalBox = document.getElementById('evalBox');
+
+  const css = getComputedStyle(document.documentElement);
+  const tok = n => css.getPropertyValue(n).trim();
+  const COL = {
+    blue: tok('--blue'), purple: tok('--purple'), emerald: tok('--emerald'),
+    amber: tok('--amber'), rose: tok('--rose'), text: tok('--text'),
+    muted: tok('--muted'), soft: tok('--soft'), halo: tok('--canvas')
+  };
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Geometry helpers ----------
+  const CX = 320, CY = 250;
+  const O = { x: CX, y: CY };
+  let curR = 150;
+  const rad = d => d * Math.PI / 180;
+  // Point on the circle at math angle `deg` (counter-clockwise from the +x axis).
+  const pa = (deg, r) => {
+    const rr = r === undefined ? curR : r;
+    return { x: CX + rr * Math.cos(rad(deg)), y: CY - rr * Math.sin(rad(deg)) };
+  };
+  // Angle at P between the rays to U and V, in degrees.
+  function angAt(P, U, V) {
+    const a1 = Math.atan2(U.y - P.y, U.x - P.x), a2 = Math.atan2(V.y - P.y, V.x - P.x);
+    let d = Math.abs(a1 - a2);
+    if (d > Math.PI) d = 2 * Math.PI - d;
+    return d * 180 / Math.PI;
+  }
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+
+  // ---------- Drawing helpers ----------
+  function alpha(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+
+  function drawLine(p1, p2, color, width = 2, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fillTri(p, q, r, color, a) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(q.x, q.y);
+    ctx.lineTo(r.x, r.y);
+    ctx.closePath();
+    ctx.fillStyle = alpha(color, a);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function dot(p, color, r = 4) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(p.x, p.y, r, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLabel(text, x, y, color = COL.text, align = "center", size = 13) {
+    ctx.save();
+    ctx.font = `600 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = COL.halo;
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  // A point with a letter placed just outside the circle, away from the centre.
+  function ptLabel(p, name, color = COL.text, d = 16) {
+    const dx = p.x - CX, dy = p.y - CY, len = Math.hypot(dx, dy) || 1;
+    dot(p, color);
+    drawLabel(name, p.x + dx / len * d, p.y + dy / len * d, color);
+  }
+
+  function drawRightAngle(vertex, p1, p2, size = 12, color = COL.muted) {
+    const a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+    const a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+    const c1 = { x: vertex.x + Math.cos(a1) * size, y: vertex.y + Math.sin(a1) * size };
+    const c2 = { x: vertex.x + Math.cos(a2) * size, y: vertex.y + Math.sin(a2) * size };
+    const corner = { x: c1.x + Math.cos(a2) * size, y: c1.y + Math.sin(a2) * size };
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(c1.x, c1.y);
+    ctx.lineTo(corner.x, corner.y);
+    ctx.lineTo(c2.x, c2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Arc around `c` between the directions to p1 and p2, always the shorter way.
+  function arcBetween(c, p1, p2, r, color, label, labelR) {
+    const a1 = Math.atan2(p1.y - c.y, p1.x - c.x);
+    const a2 = Math.atan2(p2.y - c.y, p2.x - c.x);
+    let d = a2 - a1;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d <= -Math.PI) d += 2 * Math.PI;
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(c.x, c.y, r, a1, a1 + d, d < 0);
+    ctx.stroke();
+    ctx.restore();
+    if (label) {
+      const m = a1 + d / 2;
+      const lr = labelR || r + 14;
+      drawLabel(label, c.x + Math.cos(m) * lr, c.y + Math.sin(m) * lr, color);
+    }
+  }
+
+  // Arc with the measured angle as its label.
+  function arcVal(P, U, V, r, color) {
+    arcBetween(P, U, V, r, color, angAt(P, U, V).toFixed(1) + '°', r + 17);
+  }
+
+  // Arc around c running counter-clockwise (math sense) from fromDeg to toDeg.
+  function arcMath(c, r, fromDeg, toDeg, color, label, labelR) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.arc(c.x, c.y, r, -rad(fromDeg), -rad(toDeg), true);
+    ctx.stroke();
+    ctx.restore();
+    if (label) {
+      const m = (fromDeg + toDeg) / 2;
+      drawLabel(label, c.x + labelR * Math.cos(rad(m)), c.y - labelR * Math.sin(rad(m)), color);
+    }
+  }
+
+  // Small tick across the middle of a segment, marking equal lengths.
+  function drawTick(p1, p2, color) {
+    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    const dx = p2.x - p1.x, dy = p2.y - p1.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len * 6, ny = dx / len * 6;
+    drawLine({ x: mx - nx, y: my - ny }, { x: mx + nx, y: my + ny }, color, 2);
+  }
+
+  function caption(lines) {
+    lines.forEach(([t, c], i) => drawLabel(t, 20, 24 + i * 22, COL[c], "left", 14));
+  }
+
+  // Draws fn only once the proof has reached step n; the newest step fades in.
+  function layer(n, fn) {
+    if (currentStep < n) return;
+    ctx.save();
+    ctx.globalAlpha = currentStep === n ? Math.min(1, animProgress) : 1;
+    fn();
+    ctx.restore();
+  }
+
+  // ---------- The theorems ----------
+  const THEOREMS = [
+    {
+      tab: 'Angle at the centre',
+      sliders: [
+        { label: 'Central angle ∠AOB', min: 50, max: 170, step: 1, value: 110, unit: '°' },
+        { label: 'Position of P', min: -20, max: 20, step: 1, value: 12, unit: '°' }
+      ],
+      legend: [['blue', 'Angle at the circumference ∠APB'], ['amber', 'Angle at the centre ∠AOB'], ['purple', 'Second base angle y'], ['soft', 'Diameter PD']],
+      statement: ['∠AOB = 2 × ∠APB', 'The angle at the centre is twice the angle at the circumference when both stand on the same arc AB.'],
+      steps: [
+        { title: 'The Two Angles', desc: 'A and B are points on a circle with centre O, and P is another point on the circle. ∠AOB is the angle at the centre and ∠APB is the angle at the circumference, both standing on arc AB. We want ∠AOB = 2∠APB.' },
+        { title: 'Draw the Diameter PD', desc: 'Join P to O and extend it to meet the circle again at D. PD is a diameter.' },
+        { title: 'Two Isosceles Triangles', desc: 'OA, OB and OP are all radii, so △OAP and △OBP are isosceles. Their base angles are equal: ∠OAP = ∠OPA = x and ∠OBP = ∠OPB = y.' },
+        { title: 'Exterior Angles at O', desc: '∠AOD is an exterior angle of △OAP, so it equals the sum of the two opposite interior angles: ∠AOD = x + x = 2x. In the same way ∠BOD = 2y.' },
+        { title: 'Add Them Up', desc: '∠AOB = ∠AOD + ∠BOD = 2x + 2y = 2(x + y). But ∠APB = x + y, so ∠AOB = 2∠APB.' }
+      ],
+      captions: [
+        [['centre angle ∠AOB, circumference angle ∠APB', 'muted']],
+        [['PD is a diameter', 'soft']],
+        [['OA = OB = OP, so both triangles are isosceles', 'muted'], ['base angles: x (blue) and y (purple)', 'muted']],
+        [['∠AOD = 2x,  ∠BOD = 2y', 'amber']],
+        [['∠AOB = 2x + 2y = 2(x + y)', 'amber'], ['∠APB = x + y', 'blue']]
+      ],
+      draw(v) {
+        const [c, t] = v;
+        const A = pa(270 - c / 2), B = pa(270 + c / 2), P = pa(90 + t), D = pa(270 + t);
+        layer(1, () => {
+          drawLine(P, A, COL.blue, 2.5); drawLine(P, B, COL.blue, 2.5);
+          drawLine(O, A, COL.amber, 2.5); drawLine(O, B, COL.amber, 2.5);
+          if (currentStep <= 2) { arcVal(P, A, B, 34, COL.blue); arcVal(O, A, B, 30, COL.amber); }
+          ptLabel(A, 'A'); ptLabel(B, 'B'); ptLabel(P, 'P');
+        });
+        layer(2, () => { drawLine(P, D, COL.soft, 1.5, [5, 4]); ptLabel(D, 'D', COL.soft); });
+        layer(3, () => {
+          fillTri(O, A, P, COL.blue, 0.08); fillTri(O, B, P, COL.purple, 0.08);
+          drawTick(O, A, COL.amber); drawTick(O, B, COL.amber); drawTick(O, P, COL.amber);
+          arcBetween(P, O, A, 50, COL.blue, 'x', 66);
+          arcBetween(P, O, B, 50, COL.purple, 'y', 66);
+          arcBetween(A, O, P, 30, COL.blue, 'x', 46);
+          arcBetween(B, O, P, 30, COL.purple, 'y', 46);
+        });
+        layer(4, () => {
+          arcBetween(O, A, D, 38, COL.blue, '2x', 56);
+          arcBetween(O, D, B, 38, COL.purple, '2y', 56);
+        });
+        layer(5, () => {
+          arcBetween(O, A, B, 78, COL.amber, '2(x + y)', 100);
+          arcBetween(P, A, B, 26, COL.amber);
+        });
+      },
+      check(v) {
+        const [c, t] = v;
+        const A = pa(270 - c / 2), B = pa(270 + c / 2), P = pa(90 + t), D = pa(270 + t);
+        return [
+          { l: '∠AOB', a: angAt(O, A, B), bl: '2 × ∠APB', b: 2 * angAt(P, A, B), u: '°' },
+          { l: '∠AOD', a: angAt(O, A, D), bl: '2 × ∠OPA', b: 2 * angAt(P, O, A), u: '°' },
+          { l: '∠BOD', a: angAt(O, B, D), bl: '2 × ∠OPB', b: 2 * angAt(P, O, B), u: '°' }
+        ];
+      }
+    },
+    {
+      tab: 'Semicircle',
+      sliders: [{ label: 'Position of P', min: 20, max: 160, step: 1, value: 65, unit: '°' }],
+      legend: [['blue', 'Triangle APB'], ['amber', 'Radius OP and ∠APB'], ['purple', 'Base angle y']],
+      statement: ['∠APB = 90°', 'The angle in a semicircle is a right angle: AB is a diameter and P is any other point on the circle.'],
+      steps: [
+        { title: 'The Diameter AB', desc: 'AB is a diameter of a circle with centre O, and P is any other point on the circle. We want to show ∠APB = 90°.' },
+        { title: 'Join P to the Centre', desc: 'Draw the radius OP. Now OA = OB = OP, because all three are radii.' },
+        { title: 'Two Isosceles Triangles', desc: '△OAP is isosceles, so ∠OPA = ∠OAP = x. △OBP is isosceles, so ∠OPB = ∠OBP = y.' },
+        { title: 'Angle Sum of △ABP', desc: '∠APB = x + y. The angles of △ABP add to 180°: x + y + (x + y) = 180°. So 2(x + y) = 180°, which gives x + y = 90°. Hence ∠APB = 90°.' }
+      ],
+      captions: [
+        [['∠APB looks like a right angle. Why?', 'muted']],
+        [['OA = OB = OP (radii)', 'amber']],
+        [['base angles: x at A and P, y at B and P', 'muted']],
+        [['x + y + (x + y) = 180°  ⇒  ∠APB = 90°', 'amber']]
+      ],
+      draw(v) {
+        const p = v[0];
+        const A = pa(180), B = pa(0), P = pa(p);
+        layer(1, () => {
+          drawLine(A, B, COL.blue, 2.5); drawLine(A, P, COL.blue, 2.5); drawLine(P, B, COL.blue, 2.5);
+          fillTri(A, B, P, COL.blue, 0.08);
+          if (currentStep < 4) arcVal(P, A, B, 30, COL.amber);
+          ptLabel(A, 'A'); ptLabel(B, 'B'); ptLabel(P, 'P');
+        });
+        layer(2, () => {
+          drawLine(O, P, COL.amber, 2);
+          drawTick(O, A, COL.amber); drawTick(O, B, COL.amber); drawTick(O, P, COL.amber);
+        });
+        layer(3, () => {
+          arcBetween(A, O, P, 36, COL.blue, 'x', 52);
+          arcBetween(P, A, O, 30, COL.blue, 'x', 46);
+          arcBetween(B, O, P, 36, COL.purple, 'y', 52);
+          arcBetween(P, O, B, 30, COL.purple, 'y', 46);
+        });
+        layer(4, () => {
+          drawRightAngle(P, A, B, 14, COL.amber);
+          drawLabel('x + y = 90°', P.x, P.y - 26, COL.amber);
+        });
+      },
+      check(v) {
+        const p = v[0];
+        const A = pa(180), B = pa(0), P = pa(p);
+        return [
+          { l: '∠APB', a: angAt(P, A, B), bl: 'right angle', b: 90, u: '°' },
+          { l: '∠OAP', a: angAt(A, O, P), bl: 'x = p / 2', b: p / 2, u: '°' },
+          { l: '∠OBP', a: angAt(B, O, P), bl: 'y = (180° − p) / 2', b: (180 - p) / 2, u: '°' }
+        ];
+      }
+    },
+    {
+      tab: 'Same segment',
+      sliders: [
+        { label: 'Chord angle ∠AOB', min: 50, max: 150, step: 1, value: 110, unit: '°' },
+        { label: 'Position of P', min: 8, max: 92, step: 1, value: 25, unit: '%' },
+        { label: 'Position of Q', min: 8, max: 92, step: 1, value: 68, unit: '%' }
+      ],
+      legend: [['blue', 'Angle at P'], ['purple', 'Angle at Q'], ['amber', 'Angle at the centre ∠AOB']],
+      statement: ['∠APB = ∠AQB', 'Angles in the same segment are equal: P and Q are on the same side of chord AB.'],
+      steps: [
+        { title: 'Two Points in the Same Segment', desc: 'AB is a chord. P and Q are two points on the same arc, so ∠APB and ∠AQB are in the same segment. We want ∠APB = ∠AQB.' },
+        { title: 'Join the Chord Ends to the Centre', desc: 'Draw OA and OB. The angle at the centre ∠AOB is the same wherever P and Q are.' },
+        { title: 'The Angle at P', desc: 'By the angle-at-the-centre theorem, ∠AOB = 2∠APB, so ∠APB = ½∠AOB.' },
+        { title: 'The Angle at Q', desc: 'In the same way ∠AOB = 2∠AQB, so ∠AQB = ½∠AOB. Both angles are half of ∠AOB, so ∠APB = ∠AQB.' }
+      ],
+      captions: [
+        [['∠APB (blue) and ∠AQB (purple) stand on chord AB', 'muted']],
+        [['∠AOB does not depend on P or Q', 'amber']],
+        [['∠APB = ½ ∠AOB', 'blue']],
+        [['∠AQB = ½ ∠AOB  ⇒  ∠APB = ∠AQB', 'purple']]
+      ],
+      draw(v) {
+        const [c, uP, uQ] = v;
+        const span = 360 - c;
+        const A = pa(270 - c / 2), B = pa(270 + c / 2);
+        const P = pa(270 + c / 2 + uP / 100 * span), Q = pa(270 + c / 2 + uQ / 100 * span);
+        layer(1, () => {
+          drawLine(A, B, COL.soft, 1.5);
+          drawLine(P, A, COL.blue, 2.5); drawLine(P, B, COL.blue, 2.5);
+          drawLine(Q, A, COL.purple, 2.5); drawLine(Q, B, COL.purple, 2.5);
+          arcVal(P, A, B, 34, COL.blue); arcVal(Q, A, B, 34, COL.purple);
+          ptLabel(A, 'A'); ptLabel(B, 'B'); ptLabel(P, 'P', COL.blue); ptLabel(Q, 'Q', COL.purple);
+        });
+        layer(2, () => {
+          drawLine(O, A, COL.amber, 2.5); drawLine(O, B, COL.amber, 2.5);
+          arcVal(O, A, B, 30, COL.amber);
+        });
+        layer(3, () => { fillTri(P, A, B, COL.blue, 0.1); });
+        layer(4, () => { fillTri(Q, A, B, COL.purple, 0.1); });
+      },
+      check(v) {
+        const [c, uP, uQ] = v;
+        const span = 360 - c;
+        const A = pa(270 - c / 2), B = pa(270 + c / 2);
+        const P = pa(270 + c / 2 + uP / 100 * span), Q = pa(270 + c / 2 + uQ / 100 * span);
+        return [
+          { l: '∠APB', a: angAt(P, A, B), bl: '½ ∠AOB', b: angAt(O, A, B) / 2, u: '°' },
+          { l: '∠AQB', a: angAt(Q, A, B), bl: '½ ∠AOB', b: angAt(O, A, B) / 2, u: '°' },
+          { l: '∠APB', a: angAt(P, A, B), bl: '∠AQB', b: angAt(Q, A, B), u: '°' }
+        ];
+      }
+    },
+    {
+      tab: 'Cyclic quadrilateral',
+      sliders: [
+        { label: 'Move B', min: -40, max: 40, step: 1, value: 10, unit: '°' },
+        { label: 'Move D', min: -30, max: 30, step: 1, value: -8, unit: '°' }
+      ],
+      legend: [['blue', '∠A'], ['purple', '∠C'], ['amber', 'Centre angle 2∠A'], ['rose', 'Centre angle 2∠C']],
+      statement: ['∠A + ∠C = 180°', 'Opposite angles of a cyclic quadrilateral add up to 180°. The same holds for ∠B + ∠D.'],
+      steps: [
+        { title: 'A Cyclic Quadrilateral', desc: 'ABCD is a cyclic quadrilateral: all four corners lie on a circle with centre O. We want ∠A + ∠C = 180°.' },
+        { title: 'Radii to B and D', desc: 'Draw OB and OD. They cut the circle into two arcs: arc BCD on C’s side and arc BAD on A’s side.' },
+        { title: 'Twice the Angle at the Centre', desc: '∠BAD stands on arc BCD, so the angle at the centre on that arc is 2∠A. ∠BCD stands on arc BAD, so its centre angle is 2∠C. (The angle at the centre is twice the angle at the circumference.)' },
+        { title: 'A Full Turn', desc: 'The two centre angles make a full turn: 2∠A + 2∠C = 360°, so ∠A + ∠C = 180°. The same argument with diagonal AC gives ∠B + ∠D = 180°.' }
+      ],
+      captions: [
+        [['∠A + ∠C = ?', 'muted']],
+        [['OB and OD split the circle into two arcs', 'amber']],
+        [['2∠A (amber) and 2∠C (rose)', 'muted']],
+        [['2∠A + 2∠C = 360°  ⇒  ∠A + ∠C = 180°', 'amber'], ['the same argument gives ∠B + ∠D = 180°', 'soft']]
+      ],
+      draw(v) {
+        const [s1, s2] = v;
+        const bd = 150 + s1, dd = 340 + s2;
+        const A = pa(60), B = pa(bd), C = pa(260), D = pa(dd);
+        layer(1, () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.lineTo(D.x, D.y); ctx.closePath();
+          ctx.fillStyle = alpha(COL.blue, 0.08);
+          ctx.fill();
+          ctx.strokeStyle = COL.blue;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+          arcVal(A, B, D, 34, COL.blue);
+          arcVal(C, B, D, 34, COL.purple);
+          ptLabel(A, 'A', COL.blue); ptLabel(B, 'B'); ptLabel(C, 'C', COL.purple); ptLabel(D, 'D');
+        });
+        layer(2, () => {
+          drawLine(O, B, COL.amber, 2, [5, 4]); drawLine(O, D, COL.amber, 2, [5, 4]);
+        });
+        layer(3, () => {
+          arcMath(O, 44, bd, dd, COL.amber, '2∠A', 66);
+          arcMath(O, 44, dd, bd + 360, COL.rose, '2∠C', 66);
+        });
+        layer(4, () => {
+          arcVal(B, A, C, 26, COL.soft);
+          arcVal(D, A, C, 26, COL.soft);
+        });
+      },
+      check(v) {
+        const [s1, s2] = v;
+        const A = pa(60), B = pa(150 + s1), C = pa(260), D = pa(340 + s2);
+        const a = angAt(A, B, D), c = angAt(C, B, D), b = angAt(B, A, C), d = angAt(D, A, C);
+        return [
+          { l: '∠A + ∠C', a: a + c, bl: 'straight angle', b: 180, u: '°' },
+          { l: '∠B + ∠D', a: b + d, bl: 'straight angle', b: 180, u: '°' },
+          { l: '2∠A + 2∠C', a: 2 * a + 2 * c, bl: 'full turn', b: 360, u: '°' }
+        ];
+      }
+    },
+    {
+      tab: 'Tangent and radius',
+      sliders: [
+        { label: 'Position of T', min: 0, max: 360, step: 1, value: 30, unit: '°' },
+        { label: 'Position of S', min: -1.2, max: 1.2, step: 0.05, value: 0.9, unit: ' r' }
+      ],
+      legend: [['blue', 'Tangent'], ['amber', 'Radius OT'], ['purple', 'Point S and distance OS']],
+      statement: ['OT ⟂ tangent', 'A tangent is perpendicular to the radius at the point of contact.'],
+      steps: [
+        { title: 'The Tangent at T', desc: 'A tangent touches the circle at exactly one point T. We want to show that the radius OT is perpendicular to the tangent.' },
+        { title: 'Pick Another Point S', desc: 'Take any other point S on the tangent line. Because the tangent meets the circle only at T, S lies outside the circle.' },
+        { title: 'OS Is Longer Than the Radius', desc: 'S is outside the circle, so OS > OT (the radius). This holds for every point S ≠ T on the tangent. Drag S along the line: it never gets closer than r.' },
+        { title: 'OT Is the Shortest Distance', desc: 'So T is the point of the line closest to O. The shortest distance from a point to a line is the perpendicular, so OT ⟂ tangent.' }
+      ],
+      captions: [
+        [['the tangent touches the circle at T only', 'muted']],
+        [['S ≠ T lies outside the circle', 'purple']],
+        [['OS > OT = r for every S ≠ T', 'purple']],
+        [['OT is the shortest distance  ⇒  OT ⟂ tangent', 'amber']]
+      ],
+      draw(v) {
+        const [ta, s] = v;
+        const T = pa(ta);
+        const dir = { x: -Math.sin(rad(ta)), y: -Math.cos(rad(ta)) };
+        const S = { x: T.x + dir.x * s * curR, y: T.y + dir.y * s * curR };
+        layer(1, () => {
+          drawLine({ x: T.x - dir.x * 340, y: T.y - dir.y * 340 }, { x: T.x + dir.x * 340, y: T.y + dir.y * 340 }, COL.blue, 2.5);
+          drawLine(O, T, COL.amber, 2.5);
+          ptLabel(T, 'T', COL.amber);
+        });
+        layer(2, () => {
+          drawLine(O, S, COL.purple, 2, [5, 4]);
+          ptLabel(S, 'S', COL.purple);
+        });
+        layer(3, () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([3, 5]);
+          ctx.strokeStyle = alpha(COL.purple, 0.7);
+          ctx.lineWidth = 1.5;
+          ctx.arc(O.x, O.y, dist(O, S), 0, 2 * Math.PI);
+          ctx.stroke();
+          ctx.restore();
+          drawLabel('OT = r', (O.x + T.x) / 2 - dir.y * 16, (O.y + T.y) / 2 + dir.x * 16, COL.amber);
+          drawLabel('OS = ' + (dist(O, S) / curR).toFixed(2) + ' r', (O.x + S.x) / 2 + dir.y * 22, (O.y + S.y) / 2 - dir.x * 22, COL.purple);
+        });
+        layer(4, () => {
+          drawRightAngle(T, O, { x: T.x + dir.x * 20, y: T.y + dir.y * 20 }, 12, COL.amber);
+        });
+      },
+      check(v) {
+        const [ta, s] = v;
+        const T = pa(ta);
+        const dir = { x: -Math.sin(rad(ta)), y: -Math.cos(rad(ta)) };
+        const S = { x: T.x + dir.x * s * curR, y: T.y + dir.y * s * curR };
+        return [
+          { l: 'angle between OT and tangent', a: angAt(T, O, { x: T.x + dir.x * 50, y: T.y + dir.y * 50 }), bl: 'right angle', b: 90, u: '°' },
+          { l: 'OS', a: dist(O, S) / curR, bl: '√(1 + s²) × r', b: Math.sqrt(1 + s * s), u: ' r' }
+        ];
+      }
+    },
+    {
+      tab: 'Two tangents',
+      R: 110,
+      sliders: [
+        { label: 'Distance OP', min: 1.4, max: 1.9, step: 0.05, value: 1.7, unit: ' r' },
+        { label: 'Rotate P', min: 0, max: 360, step: 1, value: 20, unit: '°' }
+      ],
+      legend: [['blue', 'Tangents PA and PB'], ['amber', 'Radii OA and OB'], ['purple', 'Triangle OAP'], ['rose', 'Triangle OBP']],
+      statement: ['PA = PB', 'Tangents drawn to a circle from the same external point are equal in length.'],
+      steps: [
+        { title: 'Two Tangents from P', desc: 'P is a point outside a circle. The two tangents from P touch the circle at A and B. We want PA = PB.' },
+        { title: 'Radii to the Touching Points', desc: 'Draw OA and OB. A radius meets a tangent at 90°, so ∠OAP = ∠OBP = 90°.' },
+        { title: 'Two Right Triangles', desc: '△OAP and △OBP each have a right angle, share the hypotenuse OP, and have OA = OB (radii).' },
+        { title: 'Congruent Triangles', desc: 'So △OAP ≅ △OBP (right angle, hypotenuse, side: RHS). Corresponding sides are equal, so PA = PB.' }
+      ],
+      captions: [
+        [['PA and PB are tangents from P', 'muted']],
+        [['radius ⟂ tangent: ∠OAP = ∠OBP = 90°', 'amber']],
+        [['OA = OB (radii),  OP shared,  right angles', 'muted']],
+        [['△OAP ≅ △OBP (RHS)  ⇒  PA = PB', 'amber']]
+      ],
+      draw(v) {
+        const [d, a] = v;
+        const P = { x: CX + d * curR * Math.cos(rad(a)), y: CY - d * curR * Math.sin(rad(a)) };
+        const al = Math.acos(1 / d) * 180 / Math.PI;
+        const A = pa(a + al), B = pa(a - al);
+        layer(1, () => {
+          drawLine(P, A, COL.blue, 2.5); drawLine(P, B, COL.blue, 2.5);
+          dot(P, COL.text);
+          drawLabel('P', P.x + Math.cos(rad(a)) * 16, P.y - Math.sin(rad(a)) * 16);
+          ptLabel(A, 'A'); ptLabel(B, 'B');
+        });
+        layer(2, () => {
+          drawLine(O, A, COL.amber, 2.5); drawLine(O, B, COL.amber, 2.5);
+          drawRightAngle(A, O, P, 12, COL.amber);
+          drawRightAngle(B, O, P, 12, COL.amber);
+        });
+        layer(3, () => {
+          fillTri(O, A, P, COL.purple, 0.12); fillTri(O, B, P, COL.rose, 0.12);
+          drawLine(O, P, COL.soft, 1.5, [5, 4]);
+          drawTick(O, A, COL.amber); drawTick(O, B, COL.amber);
+        });
+        layer(4, () => {
+          drawTick(P, A, COL.blue); drawTick(P, B, COL.blue);
+          drawLabel('PA = ' + (dist(P, A) / curR).toFixed(2) + ' r', (P.x + A.x) / 2 + Math.cos(rad(a + 90)) * 26, (P.y + A.y) / 2 - Math.sin(rad(a + 90)) * 26, COL.purple);
+          drawLabel('PB = ' + (dist(P, B) / curR).toFixed(2) + ' r', (P.x + B.x) / 2 + Math.cos(rad(a - 90)) * 26, (P.y + B.y) / 2 - Math.sin(rad(a - 90)) * 26, COL.rose);
+        });
+      },
+      check(v) {
+        const [d, a] = v;
+        const P = { x: CX + d * curR * Math.cos(rad(a)), y: CY - d * curR * Math.sin(rad(a)) };
+        const al = Math.acos(1 / d) * 180 / Math.PI;
+        const A = pa(a + al), B = pa(a - al);
+        return [
+          { l: '∠OAP', a: angAt(A, O, P), bl: 'right angle', b: 90, u: '°' },
+          { l: '∠OBP', a: angAt(B, O, P), bl: 'right angle', b: 90, u: '°' },
+          { l: 'PA', a: dist(P, A) / curR, bl: 'PB', b: dist(P, B) / curR, u: ' r' }
+        ];
+      }
+    },
+    {
+      tab: 'Alternate segment',
+      sliders: [
+        { label: 'Angle ∠TAB', min: 20, max: 80, step: 1, value: 50, unit: '°' },
+        { label: 'Position of P', min: 10, max: 90, step: 1, value: 40, unit: '%' }
+      ],
+      legend: [['amber', 'Equal angles ∠TAB, ∠ADB, ∠APB'], ['blue', 'Angle ∠BAD = 90° − ∠TAB'], ['soft', 'Tangent and diameter AD']],
+      statement: ['∠TAB = ∠APB', 'The angle between a tangent and a chord equals the angle in the alternate segment.'],
+      steps: [
+        { title: 'Tangent, Chord and the Alternate Segment', desc: 'TA is a tangent at A and AB is a chord. P is any point on the arc on the other side of AB (the alternate segment). We want ∠TAB = ∠APB.' },
+        { title: 'Draw the Diameter AD', desc: 'Draw the diameter AD and join BD. D lies in the alternate segment too.' },
+        { title: 'Two Right Angles', desc: '∠DAT = 90° because a tangent is perpendicular to the radius. ∠ABD = 90° because it is an angle in a semicircle.' },
+        { title: 'Compare in △ABD', desc: 'In △ABD, ∠ADB = 90° − ∠BAD. Also ∠TAB = ∠TAD − ∠BAD = 90° − ∠BAD. So ∠TAB = ∠ADB.' },
+        { title: 'Same Segment', desc: 'D and P are in the same segment, so ∠ADB = ∠APB. Therefore ∠TAB = ∠APB.' }
+      ],
+      captions: [
+        [['∠TAB (tangent–chord) and ∠APB are claimed equal', 'muted']],
+        [['AD is a diameter', 'soft']],
+        [['∠DAT = 90° (tangent ⟂ radius)', 'soft'], ['∠ABD = 90° (angle in a semicircle)', 'soft']],
+        [['∠ADB = 90° − ∠BAD = ∠TAB', 'amber']],
+        [['∠TAB = ∠ADB = ∠APB (same segment)', 'amber']]
+      ],
+      draw(v) {
+        const [phi, u] = v;
+        const A = pa(270), D = pa(90), B = pa(270 + 2 * phi);
+        const P = pa(270 + 2 * phi + u / 100 * (360 - 2 * phi));
+        const Tt = { x: A.x + curR * 1.15, y: A.y };
+        layer(1, () => {
+          drawLine({ x: A.x - 230, y: A.y }, { x: A.x + 230, y: A.y }, COL.soft, 2);
+          drawLine(A, B, COL.blue, 2.5);
+          drawLine(P, A, COL.purple, 2); drawLine(P, B, COL.purple, 2);
+          arcVal(A, Tt, B, 40, COL.amber);
+          arcVal(P, A, B, 30, COL.amber);
+          dot(Tt, COL.soft); drawLabel('T', Tt.x + 4, Tt.y + 16, COL.soft);
+          drawLabel('A', A.x - 14, A.y + 16);
+          ptLabel(B, 'B'); ptLabel(P, 'P', COL.purple);
+        });
+        layer(2, () => {
+          drawLine(A, D, COL.soft, 1.5, [5, 4]); drawLine(B, D, COL.soft, 1.5, [5, 4]);
+          ptLabel(D, 'D', COL.soft);
+        });
+        layer(3, () => {
+          drawRightAngle(A, D, Tt, 12, COL.soft);
+          drawRightAngle(B, A, D, 12, COL.soft);
+        });
+        layer(4, () => {
+          arcVal(D, A, B, 30, COL.amber);
+          arcBetween(A, D, B, 66, COL.blue, (90 - phi).toFixed(1) + '°', 84);
+        });
+      },
+      check(v) {
+        const [phi, u] = v;
+        const A = pa(270), D = pa(90), B = pa(270 + 2 * phi);
+        const P = pa(270 + 2 * phi + u / 100 * (360 - 2 * phi));
+        const Tt = { x: A.x + curR * 1.15, y: A.y };
+        return [
+          { l: '∠TAB', a: angAt(A, Tt, B), bl: 'angle you set', b: phi, u: '°' },
+          { l: '∠ADB', a: angAt(D, A, B), bl: '∠TAB', b: angAt(A, Tt, B), u: '°' },
+          { l: '∠APB', a: angAt(P, A, B), bl: '∠TAB', b: angAt(A, Tt, B), u: '°' }
+        ];
+      }
+    }
+  ];
+
+  // ---------- State and UI ----------
+  let tIdx = 0;
+  let currentStep = 1;
+  let animProgress = 1;
+  let isPlaying = false;
+  let lastTimestamp = 0;
+
+  const COLOR_CLASS = { blue: 'sw-blue', purple: 'sw-purple', emerald: 'sw-emerald', amber: 'sw-amber', rose: 'sw-rose', soft: 'sw-soft', muted: 'sw-soft' };
+
+  function values() {
+    return THEOREMS[tIdx].sliders.map((_, k) => parseFloat(sl[k].value));
+  }
+
+  function fmtSlider(val, cfg) {
+    const digits = Number.isInteger(cfg.step) ? 0 : 2;
+    return val.toFixed(digits) + cfg.unit;
+  }
+
+  function fmtVal(x, u) {
+    return x.toFixed(u.trim() === 'r' ? 3 : 2) + u;
+  }
+
+  function switchTheorem(i) {
+    tIdx = i;
+    const th = THEOREMS[i];
+    curR = th.R || 150;
+    tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+    for (let k = 0; k < 3; k++) {
+      const cfg = th.sliders[k];
+      rows[k].hidden = !cfg;
+      if (cfg) {
+        lbls[k].textContent = cfg.label + ':';
+        sl[k].min = cfg.min;
+        sl[k].max = cfg.max;
+        sl[k].step = cfg.step;
+        sl[k].value = cfg.value;
+      }
+    }
+    legendEl.innerHTML = th.legend.map(([c, t]) => `<div class="legend-item"><span class="swatch ${COLOR_CLASS[c]}"></span>${t}</div>`).join('');
+    statementName.textContent = th.tab;
+    statementMath.textContent = th.statement[0];
+    statementNote.textContent = th.statement[1];
+    currentStep = th.steps.length;
+    animProgress = 1;
+    isPlaying = false;
+    updateUI();
+    render();
+  }
+
+  function updateUI() {
+    const th = THEOREMS[tIdx];
+    curR = th.R || 150;
+    th.sliders.forEach((cfg, k) => { pills[k].textContent = fmtSlider(parseFloat(sl[k].value), cfg); });
+    evalBox.textContent = th.check(values())
+      .map(c => `${c.l} = ${fmtVal(c.a, c.u)}  |  ${c.bl} = ${fmtVal(c.b, c.u)}`)
+      .join('\n');
+
+    stepCounter.textContent = `Step ${currentStep} of ${th.steps.length}`;
+    stepTitle.textContent = th.steps[currentStep - 1].title;
+    stepDesc.textContent = th.steps[currentStep - 1].desc;
+
+    prevBtn.disabled = currentStep === 1 && !isPlaying;
+    nextBtn.disabled = currentStep === th.steps.length && !isPlaying;
+    playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Auto-Play";
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, CH);
+    const th = THEOREMS[tIdx];
+    curR = th.R || 150;
+
+    // The circle and its centre
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = alpha(COL.blue, 0.45);
+    ctx.lineWidth = 2;
+    ctx.arc(O.x, O.y, curR, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.restore();
+    dot(O, COL.text, 3);
+    drawLabel('O', O.x + 11, O.y + 13);
+
+    th.draw(values());
+    caption(th.captions[currentStep - 1]);
+  }
+
+  function loop(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const dt = (timestamp - lastTimestamp) / 1000;
+    lastTimestamp = timestamp;
+    const nSteps = THEOREMS[tIdx].steps.length;
+
+    if (animProgress < 1) {
+      animProgress = reduceMotion ? 1 : Math.min(1, animProgress + dt * 1.8);
+      render();
+    } else if (isPlaying) {
+      animProgress += dt * 0.45;
+      if (animProgress >= 2) {
+        if (currentStep < nSteps) {
+          currentStep++;
+          animProgress = 0;
+          updateUI();
+        } else {
+          isPlaying = false;
+          animProgress = 1;
+          updateUI();
+        }
+      }
+      render();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => switchTheorem(i)));
+  sl.forEach(s => s.addEventListener('input', () => { updateUI(); render(); }));
+
+  prevBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep > 1) {
+      currentStep--;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    isPlaying = false;
+    if (currentStep < THEOREMS[tIdx].steps.length) {
+      currentStep++;
+      animProgress = 0;
+      updateUI();
+      render();
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      isPlaying = false;
+    } else {
+      if (currentStep === THEOREMS[tIdx].steps.length) currentStep = 1;
+      animProgress = 0;
+      isPlaying = true;
+    }
+    updateUI();
+  });
+
+  showAllBtn.addEventListener('click', () => {
+    isPlaying = false;
+    currentStep = THEOREMS[tIdx].steps.length;
+    animProgress = 1;
+    updateUI();
+    render();
+  });
+
+  switchTheorem(0);
+  requestAnimationFrame(loop);
+</script>
+
+</body></html>

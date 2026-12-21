@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angle Addition & Double Angle Identities — Interactive Geometric Proofs</title>
+<style>
+  :root {
+    --bg: #111317;
+    --surface: #1a1d24;
+    --surface-2: #22262f;
+    --border: #2e3440;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #7dd3fc;
+    --purple: #c084fc;
+    --orange: #f97316;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    max-width: 1140px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .header p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--surface-2);
+    padding: 0.3rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    gap: 0.25rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--blue);
+    color: #0f172a;
+  }
+
+  .mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--surface-2);
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mode-switch input {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .mode-switch span {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #181a1f;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    cursor: grab;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  .canvas-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.84rem;
+  }
+
+  .pill-eq {
+    background: #282c37;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .caption-note {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+
+  .controls {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .row.hidden {
+    display: none;
+  }
+
+  label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 125px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 130px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    min-width: 72px;
+    text-align: center;
+  }
+
+  .stepper-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stepper-bar.hidden {
+    display: none;
+  }
+
+  .stage-pills {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+
+  .stage-pill {
+    padding: 0.35rem 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .stage-pill.active {
+    background: rgba(125, 211, 252, 0.16);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .stage-pill.done {
+    color: var(--text);
+    border-color: #475569;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button.ctrl {
+    flex: 1;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button.ctrl:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  button.ctrl.primary {
+    background: var(--blue);
+    color: #0f172a;
+    border-color: var(--blue);
+  }
+
+  button.ctrl.primary:hover {
+    background: #bae6fd;
+    color: #0f172a;
+  }
+
+  button.ctrl:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .narration {
+    background: var(--surface-2);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .narration-tag {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .narration-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .narration-text {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .formula {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 0.95rem;
+    transition: opacity 0.25s ease;
+  }
+
+  .formula.dimmed {
+    opacity: 0.4;
+  }
+
+  .formula-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .eq {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.04rem;
+  }
+
+  .readout {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="header-left">
+      <h1>Trigonometric Identities: Interactive Geometric Proofs</h1>
+      <p>Switch between Angle Addition (α + β) and Double Angle (2θ) proofs with animated construction.</p>
+    </div>
+    <div class="header-controls">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabAddition">Angle Addition (α + β)</button>
+        <button class="tab-btn" id="tabDouble">Double Angle (2θ)</button>
+      </div>
+      <label class="mode-switch" for="stepModeToggle">
+        <input type="checkbox" id="stepModeToggle" checked>
+        <span>Step-by-Step Animated Construction</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="scene" width="760" height="475"></canvas>
+
+      <div class="canvas-caption">
+        <span class="pill-eq" id="bottomPill">sin(α + β) = sin α cos β + cos α sin β</span>
+        <span class="caption-note" id="bottomNote">Altitude DE = DF + FE</span>
+      </div>
+
+      <div class="controls">
+        <!-- Double Angle Slider -->
+        <div class="row hidden" id="rowTheta">
+          <label for="thetaSlider">Inscribed Angle θ:</label>
+          <input type="range" id="thetaSlider" min="12" max="43" step="0.5" value="28">
+          <span class="badge" id="thetaReadout">28.0°</span>
+        </div>
+
+        <!-- Angle Addition Sliders -->
+        <div class="row" id="rowAlpha">
+          <label for="alphaSlider">Angle α:</label>
+          <input type="range" id="alphaSlider" min="10" max="45" step="0.5" value="24">
+          <span class="badge" id="alphaReadout">24.0°</span>
+        </div>
+        <div class="row" id="rowBeta">
+          <label for="betaSlider">Angle β:</label>
+          <input type="range" id="betaSlider" min="10" max="40" step="0.5" value="22">
+          <span class="badge" id="betaReadout">22.0°</span>
+        </div>
+
+        <div class="stepper-bar" id="stepperBar">
+          <div class="stage-pills" id="stagePills">
+            <button class="stage-pill" data-stage="1">1</button>
+            <button class="stage-pill" data-stage="2">2</button>
+            <button class="stage-pill" data-stage="3">3</button>
+            <button class="stage-pill" data-stage="4">4</button>
+            <button class="stage-pill" data-stage="5">5</button>
+          </div>
+
+          <div class="btn-row">
+            <button class="ctrl" id="prevStageBtn">← Previous</button>
+            <button class="ctrl primary" id="playPauseBtn">▶ Play Animation</button>
+            <button class="ctrl" id="nextStageBtn">Next →</button>
+            <button class="ctrl" id="replayStageBtn">↻ Replay Stage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="narration">
+        <div class="narration-tag" id="stageBadge">Stage 1 of 5</div>
+        <div class="narration-title" id="stageHeading"></div>
+        <div class="narration-text" id="stageBody"></div>
+      </div>
+
+      <div class="formula" id="cardSin" style="border-left: 3px solid var(--orange);">
+        <div class="formula-head">
+          <span id="sinTitle">Sine Angle Addition</span>
+          <span id="sinTag" style="color: var(--orange);">DE = DF + FE</span>
+        </div>
+        <div class="eq" id="sinEq"></div>
+        <div class="readout" id="evalSin"></div>
+      </div>
+
+      <div class="formula" id="cardCos" style="border-left: 3px solid var(--purple);">
+        <div class="formula-head">
+          <span id="cosTitle">Cosine Angle Addition</span>
+          <span id="cosTag" style="color: var(--purple);">AE = AB − EB</span>
+        </div>
+        <div class="eq" id="cosEq"></div>
+        <div class="readout" id="evalCos"></div>
+      </div>
+
+      <div class="formula" id="cardTan" style="border-left: 3px solid var(--blue);">
+        <div class="formula-head">
+          <span id="tanTitle">Tangent Angle Addition</span>
+          <span id="tanTag" style="color: var(--blue);">sin(α + β) / cos(α + β)</span>
+        </div>
+        <div class="eq" id="tanEq"></div>
+        <div class="readout" id="evalTan"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  const tabAddition = document.getElementById('tabAddition');
+  const tabDouble = document.getElementById('tabDouble');
+  const stepModeToggle = document.getElementById('stepModeToggle');
+  const stepperBar = document.getElementById('stepperBar');
+
+  const rowTheta = document.getElementById('rowTheta');
+  const rowAlpha = document.getElementById('rowAlpha');
+  const rowBeta = document.getElementById('rowBeta');
+
+  const thetaSlider = document.getElementById('thetaSlider');
+  const alphaSlider = document.getElementById('alphaSlider');
+  const betaSlider = document.getElementById('betaSlider');
+
+  const thetaReadout = document.getElementById('thetaReadout');
+  const alphaReadout = document.getElementById('alphaReadout');
+  const betaReadout = document.getElementById('betaReadout');
+
+  const stagePills = Array.from(document.querySelectorAll('.stage-pill'));
+  const prevStageBtn = document.getElementById('prevStageBtn');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const nextStageBtn = document.getElementById('nextStageBtn');
+  const replayStageBtn = document.getElementById('replayStageBtn');
+
+  const stageBadge = document.getElementById('stageBadge');
+  const stageHeading = document.getElementById('stageHeading');
+  const stageBody = document.getElementById('stageBody');
+  const bottomPill = document.getElementById('bottomPill');
+  const bottomNote = document.getElementById('bottomNote');
+
+  const cardSin = document.getElementById('cardSin');
+  const cardCos = document.getElementById('cardCos');
+  const cardTan = document.getElementById('cardTan');
+  const sinTitle = document.getElementById('sinTitle');
+  const sinTag = document.getElementById('sinTag');
+  const sinEq = document.getElementById('sinEq');
+  const evalSin = document.getElementById('evalSin');
+
+  const cosTitle = document.getElementById('cosTitle');
+  const cosTag = document.getElementById('cosTag');
+  const cosEq = document.getElementById('cosEq');
+  const evalCos = document.getElementById('evalCos');
+
+  const tanTitle = document.getElementById('tanTitle');
+  const tanTag = document.getElementById('tanTag');
+  const tanEq = document.getElementById('tanEq');
+  const evalTan = document.getElementById('evalTan');
+
+  const additionStages = [
+    {
+      pillLabel: "1. Top △ACD",
+      title: "1. Construct Top Right Triangle △ACD (Angle β)",
+      body: "Start with right triangle △ACD having hypotenuse AD = 1 and angle ∠DAC = β. Its adjacent side is AC = cos β and its opposite side is DC = sin β.",
+      pill: "Hypotenuse AD = 1, ∠DAC = β",
+      note: "AC = cos β  and  DC = sin β"
+    },
+    {
+      pillLabel: "2. Base △ABC",
+      title: "2. Place △ACD onto Base Right Triangle △ABC (Angle α)",
+      body: "Tilt AC up by angle α to form right triangle △ABC with hypotenuse AC = cos β. Its base is AB = cos α cos β and its vertical leg is BC = sin α cos β.",
+      pill: "∠CAB = α, Hypotenuse AC = cos β",
+      note: "AB = cos α cos β  and  BC = sin α cos β"
+    },
+    {
+      pillLabel: "3. Frame △AED",
+      title: "3. Drop Altitude DE for Combined Angle (α + β)",
+      body: "Because ∠EAD = α + β and hypotenuse AD = 1, dropping perpendicular DE to AB forms right triangle △AED where height DE = sin(α + β) and base AE = cos(α + β).",
+      pill: "∠EAD = α + β, Hypotenuse AD = 1",
+      note: "DE = sin(α + β)  and  AE = cos(α + β)"
+    },
+    {
+      pillLabel: "4. sin(α + β)",
+      title: "4. Split Altitude DE to Prove sin(α + β)",
+      body: "Draw horizontal segment CF ⊥ DE. Rectangle FBCE gives FE = BC = sin α cos β. In top right triangle △DFC (where ∠FDC = α and hypotenuse DC = sin β), DF = cos α sin β. Thus sin(α + β) = sin α cos β + cos α sin β.",
+      pill: "sin(α + β) = sin α cos β + cos α sin β",
+      note: "DE = DF + FE = cos α sin β + sin α cos β"
+    },
+    {
+      pillLabel: "5. cos(α + β)",
+      title: "5. Subtract EB from AB to Prove cos(α + β)",
+      body: "In top right triangle △DFC, horizontal leg FC = DC · sin α = sin α sin β. Since FBCE is a rectangle, EB = FC = sin α sin β. Subtracting from AB = cos α cos β gives cos(α + β) = cos α cos β − sin α sin β.",
+      pill: "cos(α + β) = cos α cos β − sin α sin β",
+      note: "AE = AB − EB = cos α cos β − sin α sin β"
+    }
+  ];
+
+  const doubleStages = [
+    {
+      pillLabel: "1. Circle",
+      title: "1. Unit Semicircle & Inscribed Angle θ",
+      body: "Draw a semicircle centered at O with radius 1 (diameter AB = 2). Choose point P on the semicircle and draw chord AP forming inscribed angle ∠PAB = θ.",
+      pill: "Diameter AB = 2, Radius = 1",
+      note: "Inscribed angle ∠PAB = θ"
+    },
+    {
+      pillLabel: "2. Central 2θ",
+      title: "2. Central Angle Theorem: ∠POB = 2θ",
+      body: "Connect center O to P with radius OP = 1. By the Inscribed Angle Theorem, the central angle subtending arc PB is twice the inscribed angle: ∠POB = 2θ.",
+      pill: "∠POB = 2 · ∠PAB = 2θ",
+      note: "Radius OP = 1 at central angle 2θ"
+    },
+    {
+      pillLabel: "3. Thales △",
+      title: "3. Thales' Theorem: Chord AP = 2 cos θ",
+      body: "Connect P to B. Because AB is a diameter, Thales' theorem guarantees ∠APB = 90°. In right triangle △APB with hypotenuse AB = 2, adjacent leg AP = 2 cos θ.",
+      pill: "∠APB = 90°  ⇒  AP = 2 cos θ",
+      note: "Right triangle △APB with hypotenuse AB = 2"
+    },
+    {
+      pillLabel: "4. sin(2θ)",
+      title: "4. Drop Altitude PH to Prove sin(2θ) = 2 sin θ cos θ",
+      body: "Drop perpendicular PH onto AB. In right △OPH (hypotenuse OP = 1, angle 2θ), PH = sin(2θ). In right △APH (hypotenuse AP = 2 cos θ, angle θ), PH = AP · sin θ = 2 sin θ cos θ.",
+      pill: "sin(2θ) = 2 sin θ cos θ",
+      note: "Altitude PH = AP · sin θ = (2 cos θ) sin θ"
+    },
+    {
+      pillLabel: "5. cos(2θ)",
+      title: "5. Base Segment OH to Prove cos(2θ) = 2 cos²θ − 1",
+      body: "In right △OPH, base OH = cos(2θ). Meanwhile, in right △APH, full base AH = AP · cos θ = 2 cos²θ. Subtracting radius AO = 1 gives OH = cos(2θ) = 2 cos²θ − 1.",
+      pill: "cos(2θ) = 2 cos²θ − 1",
+      note: "Base OH = AH − AO = (2 cos θ) cos θ − 1"
+    }
+  ];
+
+  let activeTab = 'addition'; // 'addition' | 'double'
+  let stepMode = true;
+  let stage = 1;
+  let tProgress = 0;
+  let playing = true;
+  let holdTimer = 0;
+  let prevTime = 0;
+  let isDragging = false;
+
+  // Thales semicircle layout constants
+  const R = 280;
+  const O_semi = { x: 375, y: 385 };
+  const A_semi = { x: O_semi.x - R, y: O_semi.y };
+  const B_semi = { x: O_semi.x + R, y: O_semi.y };
+
+  function easeOutCubic(x) {
+    return 1 - Math.pow(1 - x, 3);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpPt(p1, p2, t) {
+    return { x: lerp(p1.x, p2.x, t), y: lerp(p1.y, p2.y, t) };
+  }
+
+  function syncUI() {
+    const stages = activeTab === 'addition' ? additionStages : doubleStages;
+
+    tabAddition.classList.toggle('active', activeTab === 'addition');
+    tabDouble.classList.toggle('active', activeTab === 'double');
+
+    rowTheta.classList.toggle('hidden', activeTab !== 'double');
+    rowAlpha.classList.toggle('hidden', activeTab !== 'addition');
+    rowBeta.classList.toggle('hidden', activeTab !== 'addition');
+
+    stagePills.forEach((pill, idx) => {
+      pill.textContent = stages[idx].pillLabel;
+    });
+
+    if (activeTab === 'addition') {
+      const aDeg = parseFloat(alphaSlider.value);
+      const bDeg = parseFloat(betaSlider.value);
+      const a = aDeg * Math.PI / 180;
+      const b = bDeg * Math.PI / 180;
+
+      alphaReadout.textContent = `${aDeg.toFixed(1)}°`;
+      betaReadout.textContent = `${bDeg.toFixed(1)}°`;
+
+      sinTitle.textContent = "Sine Angle Addition";
+      sinTag.textContent = "DE = DF + FE";
+      sinEq.innerHTML = "sin(α + β) = <strong>sin α cos β + cos α sin β</strong>";
+      const sSum = Math.sin(a + b);
+      const sId = Math.sin(a)*Math.cos(b) + Math.cos(a)*Math.sin(b);
+      evalSin.textContent = `sin(${(aDeg+bDeg).toFixed(1)}°) = ${sSum.toFixed(4)}  |  formula = ${sId.toFixed(4)}`;
+
+      cosTitle.textContent = "Cosine Angle Addition";
+      cosTag.textContent = "AE = AB − EB";
+      cosEq.innerHTML = "cos(α + β) = <strong>cos α cos β − sin α sin β</strong>";
+      const cSum = Math.cos(a + b);
+      const cId = Math.cos(a)*Math.cos(b) - Math.sin(a)*Math.sin(b);
+      evalCos.textContent = `cos(${(aDeg+bDeg).toFixed(1)}°) = ${cSum.toFixed(4)}  |  formula = ${cId.toFixed(4)}`;
+
+      tanTitle.textContent = "Tangent Angle Addition";
+      tanTag.textContent = "sin(α + β) / cos(α + β)";
+      tanEq.innerHTML = "tan(α + β) = <strong>(tan α + tan β) / (1 − tan α tan β)</strong>";
+      const tSum = Math.tan(a + b);
+      const tId = (Math.tan(a) + Math.tan(b)) / (1 - Math.tan(a)*Math.tan(b));
+      evalTan.textContent = `tan(${(aDeg+bDeg).toFixed(1)}°) = ${tSum.toFixed(4)}  |  formula = ${tId.toFixed(4)}`;
+    } else {
+      const deg = parseFloat(thetaSlider.value);
+      const rad = deg * Math.PI / 180;
+      thetaReadout.textContent = `${deg.toFixed(1)}°`;
+
+      sinTitle.textContent = "Sine Double Angle";
+      sinTag.textContent = "Altitude PH";
+      sinEq.innerHTML = "sin(2θ) = AP · sin(θ) = (2cos θ) sin(θ) = <strong>2sin θ cos θ</strong>";
+      const s2 = Math.sin(2 * rad);
+      const sId = 2 * Math.sin(rad) * Math.cos(rad);
+      evalSin.textContent = `sin(${(2*deg).toFixed(1)}°) = ${s2.toFixed(4)}  |  2 sin θ cos θ = ${sId.toFixed(4)}`;
+
+      cosTitle.textContent = "Cosine Double Angle";
+      cosTag.textContent = "Segment OH = AH − AO";
+      cosEq.innerHTML = "cos(2θ) = AP · cos(θ) − 1 = <strong>2cos²θ − 1</strong>";
+      const c2 = Math.cos(2 * rad);
+      const cId = 2 * Math.cos(rad)**2 - 1;
+      evalCos.textContent = `cos(${(2*deg).toFixed(1)}°) = ${c2.toFixed(4)}  |  2 cos²θ − 1 = ${cId.toFixed(4)}`;
+
+      tanTitle.textContent = "Tangent Double Angle";
+      tanTag.textContent = "PH / OH";
+      tanEq.innerHTML = "tan(2θ) = sin(2θ) / cos(2θ) = <strong>2tan θ / (1 − tan²θ)</strong>";
+      const t2 = Math.tan(2 * rad);
+      const tId = (2 * Math.tan(rad)) / (1 - Math.tan(rad)**2);
+      evalTan.textContent = `tan(${(2*deg).toFixed(1)}°) = ${t2.toFixed(4)}  |  2 tan θ / (1 − tan²θ) = ${tId.toFixed(4)}`;
+    }
+
+    stepperBar.classList.toggle('hidden', !stepMode);
+
+    if (!stepMode) {
+      if (activeTab === 'addition') {
+        stageBadge.textContent = "Complete Construction (Interactive Mode)";
+        stageHeading.textContent = "Angle Addition Geometric Proof (α + β)";
+        stageBody.textContent = "Adjust angles α and β to observe how the stacked right triangles split height DE into sin α cos β + cos α sin β and base AE into cos α cos β − sin α sin β.";
+        bottomPill.textContent = "sin(α + β) = sin α cos β + cos α sin β";
+        bottomNote.textContent = "DE = DF + FE   |   AE = AB − EB";
+      } else {
+        stageBadge.textContent = "Complete Construction (Interactive Mode)";
+        stageHeading.textContent = "Thales Semicircle Double-Angle Proof";
+        stageBody.textContent = "Drag point P along the semicircle or adjust θ. Notice how altitude PH equals both sin(2θ) in △OPH and (2 cos θ) sin θ in △APH.";
+        bottomPill.textContent = "sin(2θ) = 2 sin θ cos θ";
+        bottomNote.textContent = "Altitude PH = AP · sin θ = (2 cos θ) sin θ";
+      }
+      cardSin.classList.remove('dimmed');
+      cardCos.classList.remove('dimmed');
+      cardTan.classList.remove('dimmed');
+      return;
+    }
+
+    const st = stages[stage - 1];
+    stageBadge.textContent = `Stage ${stage} of ${stages.length}`;
+    stageHeading.textContent = st.title;
+    stageBody.textContent = st.body;
+    bottomPill.textContent = st.pill;
+    bottomNote.textContent = st.note;
+
+    stagePills.forEach(pill => {
+      const s = Number(pill.dataset.stage);
+      pill.classList.toggle('active', s === stage);
+      pill.classList.toggle('done', s < stage);
+    });
+
+    prevStageBtn.disabled = stage === 1;
+    nextStageBtn.disabled = stage === stages.length;
+    playPauseBtn.textContent = playing ? "⏸ Pause" : "▶ Play Animation";
+
+    cardSin.classList.toggle('dimmed', stage < 4);
+    cardCos.classList.toggle('dimmed', stage < 5);
+    cardTan.classList.toggle('dimmed', stage < 5);
+  }
+
+  function strokeSeg(p1, p2, color, width = 2.5, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(pt, label, dx = 0, dy = 18, highlight = false) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, highlight ? 5.5 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#181a1f";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#f8fafc";
+    ctx.stroke();
+
+    if (label) {
+      ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, pt.x + dx, pt.y + dy);
+    }
+    ctx.restore();
+  }
+
+  function drawRightAngle(v, p1, p2, size = 11, color = "#cbd5e1") {
+    const a1 = Math.atan2(p1.y - v.y, p1.x - v.x);
+    const a2 = Math.atan2(p2.y - v.y, p2.x - v.x);
+    const q1 = { x: v.x + Math.cos(a1) * size, y: v.y + Math.sin(a1) * size };
+    const q2 = { x: v.x + Math.cos(a2) * size, y: v.y + Math.sin(a2) * size };
+    const q3 = { x: q1.x + Math.cos(a2) * size, y: q1.y + Math.sin(a2) * size };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(q1.x, q1.y);
+    ctx.lineTo(q3.x, q3.y);
+    ctx.lineTo(q2.x, q2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAngleArc(center, r, startRad, endRad, color, label, labelOffset = 18) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(center.x, center.y, r, startRad, endRad, true);
+    ctx.stroke();
+
+    if (label) {
+      const mid = (startRad + endRad) / 2;
+      ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, center.x + Math.cos(mid) * (r + labelOffset), center.y + Math.sin(mid) * (r + labelOffset));
+    }
+    ctx.restore();
+  }
+
+  function drawLabel(text, x, y, color = "#f8fafc", align = "center") {
+    ctx.save();
+    ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function renderAddition(activeStage, p) {
+    const a = parseFloat(alphaSlider.value) * Math.PI / 180;
+    const b = parseFloat(betaSlider.value) * Math.PI / 180;
+    const scale = 370;
+    const origin = { x: 165, y: 405 };
+
+    const toPt = (x, y) => ({
+      x: origin.x + x * scale,
+      y: origin.y - y * scale
+    });
+
+    const cosA = Math.cos(a), sinA = Math.sin(a);
+    const cosB = Math.cos(b), sinB = Math.sin(b);
+    const cosAB = Math.cos(a + b), sinAB = Math.sin(a + b);
+
+    const A = toPt(0, 0);
+    const B = toPt(cosA * cosB, 0);
+    const C = toPt(cosA * cosB, sinA * cosB);
+    const D = toPt(cosAB, sinAB);
+    const E = toPt(cosAB, 0);
+    const F = toPt(cosAB, sinA * cosB);
+
+    // Stage 1: Top right triangle △ACD (shown tilted at angle α or rotating into place)
+    if (activeStage >= 1) {
+      const s1 = activeStage === 1 ? p : 1;
+      const tilt = activeStage === 1 ? lerp(0, a, s1) : a;
+      const C1 = toPt(cosB * Math.cos(tilt), cosB * Math.sin(tilt));
+      const D1 = toPt(Math.cos(tilt + b), Math.sin(tilt + b));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(C1.x, C1.y);
+      ctx.lineTo(D1.x, D1.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(192, 132, 252, 0.16)";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(A, C1, "#7dd3fc", 2.8);
+      strokeSeg(C1, D1, "#c084fc", 2.8);
+      strokeSeg(A, D1, "#c084fc", 2.8);
+      drawRightAngle(C1, A, D1, 11, "#c084fc");
+      drawAngleArc(A, 58, -tilt, -(tilt + b), "#c084fc", "β", 16);
+
+      drawPoint(A, "A", -14, 10);
+      drawPoint(C1, "C", 14, 0);
+      drawPoint(D1, "D", -10, -14);
+
+      drawLabel("AD = 1", (A.x + D1.x) / 2 - 14, (A.y + D1.y) / 2 - 12, "#c084fc", "right");
+      drawLabel("DC = sin β", (C1.x + D1.x) / 2 + 12, (C1.y + D1.y) / 2 - 8, "#c084fc", "left");
+      if (activeStage === 1) {
+        drawLabel("AC = cos β", (A.x + C1.x) / 2 + 10, (A.y + C1.y) / 2 + 14, "#7dd3fc", "left");
+      }
+    }
+
+    // Stage 2: Base right triangle △ABC (angle α)
+    if (activeStage >= 2) {
+      const s2 = activeStage === 2 ? p : 1;
+      const bCur = lerpPt(A, B, s2);
+      const cCur = lerpPt(B, C, s2);
+
+      ctx.save();
+      ctx.globalAlpha = s2 * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(A, bCur, "#7dd3fc", 2.8);
+      strokeSeg(B, cCur, "#7dd3fc", 2.8);
+
+      if (s2 > 0.8) {
+        drawRightAngle(B, A, C, 11, "#7dd3fc");
+        drawAngleArc(A, 42, 0, -a, "#7dd3fc", "α", 16);
+        drawPoint(B, "B", 14, 10);
+        drawLabel("BC = sin α cos β", C.x + 12, (B.y + C.y) / 2, "#7dd3fc", "left");
+        if (activeStage < 5) {
+          drawLabel("AB = cos α cos β", (A.x + B.x) / 2, B.y + 22, "#7dd3fc");
+        }
+      }
+    }
+
+    // Stage 3: Drop altitude DE for combined angle (α + β)
+    if (activeStage >= 3) {
+      const s3 = activeStage === 3 ? p : 1;
+      const eCur = lerpPt(D, E, s3);
+
+      strokeSeg(D, eCur, "#f97316", 3.5);
+      if (s3 > 0.5) {
+        const aeCur = lerpPt(A, E, (s3 - 0.5) / 0.5);
+        strokeSeg(A, aeCur, "#fbbf24", 4);
+      }
+
+      if (s3 > 0.85) {
+        drawRightAngle(E, D, B, 11, "#f97316");
+        drawPoint(E, "E", 0, 18);
+        drawLabel("AE = cos(α + β)", (A.x + E.x) / 2, E.y + 24, "#fbbf24");
+        if (activeStage === 3) {
+          drawLabel("DE = sin(α + β)", D.x - 12, (D.y + E.y) / 2, "#f97316", "right");
+        }
+      }
+    }
+
+    // Stage 4: Horizontal CF splitting DE into DF + FE
+    if (activeStage >= 4) {
+      const s4 = activeStage === 4 ? p : 1;
+      const fCur = lerpPt(C, F, s4);
+
+      strokeSeg(C, fCur, "#34d399", 2.2, [5, 4]);
+
+      if (s4 > 0.85) {
+        drawRightAngle(F, D, C, 10, "#34d399");
+        drawAngleArc(D, 32, Math.PI / 2, Math.PI / 2 - a, "#c084fc", "α", 15);
+        drawPoint(F, "F", -14, 0);
+        drawLabel("DF = cos α sin β", F.x - 10, (D.y + F.y) / 2, "#f97316", "right");
+        drawLabel("FE = sin α cos β", F.x - 10, (F.y + E.y) / 2, "#f97316", "right");
+      }
+    }
+
+    // Stage 5: Highlight EB = FC = sin α sin β and AB = cos α cos β
+    if (activeStage >= 5) {
+      const s5 = activeStage === 5 ? p : 1;
+      const ebCur = lerpPt(E, B, s5);
+
+      strokeSeg(E, ebCur, "#34d399", 3.8);
+
+      if (s5 > 0.65) {
+        ctx.save();
+        ctx.globalAlpha = (s5 - 0.65) / 0.35;
+        drawLabel("FC = sin α sin β", (F.x + C.x) / 2, F.y - 12, "#34d399");
+        drawLabel("EB = sin α sin β", (E.x + B.x) / 2, E.y + 24, "#34d399");
+        drawLabel("AB = cos α cos β", (A.x + B.x) / 2, A.y + 44, "#7dd3fc");
+        ctx.restore();
+      }
+    }
+  }
+
+  function renderDouble(activeStage, p) {
+    const deg = parseFloat(thetaSlider.value);
+    const theta = deg * Math.PI / 180;
+    const twoTheta = 2 * theta;
+
+    const P = {
+      x: O_semi.x + R * Math.cos(twoTheta),
+      y: O_semi.y - R * Math.sin(twoTheta)
+    };
+    const H = { x: P.x, y: O_semi.y };
+
+    // Stage 1: Semicircle, centerline, diameter AB, chord AP
+    if (activeStage >= 1) {
+      const s1 = activeStage === 1 ? p : 1;
+      const arcEnd = lerp(0, -Math.PI, Math.min(1, s1 * 1.4));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = "#3f4451";
+      ctx.lineWidth = 2;
+      ctx.arc(O_semi.x, O_semi.y, R, 0, arcEnd, true);
+      ctx.stroke();
+      ctx.restore();
+
+      strokeSeg(O_semi, { x: O_semi.x, y: O_semi.y - R }, "#2e3440", 1.5, [4, 4]);
+      strokeSeg(A_semi, B_semi, "#94a3b8", 2);
+
+      if (s1 > 0.45) {
+        const apProg = Math.min(1, (s1 - 0.45) / 0.55);
+        const pCur = lerpPt(A_semi, P, apProg);
+        strokeSeg(A_semi, pCur, "#7dd3fc", 3.5);
+      }
+
+      if (s1 > 0.85) {
+        drawAngleArc(A_semi, 38, 0, -theta, "#7dd3fc", "θ", 18);
+      }
+    }
+
+    // Stage 2: Radius OP = 1 & Central angle 2θ
+    if (activeStage >= 2) {
+      const s2 = activeStage === 2 ? p : 1;
+      const pCur = lerpPt(O_semi, P, s2);
+
+      strokeSeg(O_semi, pCur, "#c084fc", 3);
+
+      if (s2 > 0.8) {
+        drawAngleArc(O_semi, 34, 0, -twoTheta, "#c084fc", "2θ", 18);
+        const midOP = lerpPt(O_semi, P, 0.52);
+        drawLabel("1", midOP.x - 14, midOP.y - 6, "#c084fc");
+      }
+    }
+
+    // Stage 3: Thales triangle △APB
+    if (activeStage >= 3) {
+      const s3 = activeStage === 3 ? p : 1;
+      const bCur = lerpPt(P, B_semi, s3);
+
+      ctx.save();
+      ctx.globalAlpha = s3 * 0.12;
+      ctx.beginPath();
+      ctx.moveTo(A_semi.x, A_semi.y);
+      ctx.lineTo(O_semi.x, O_semi.y);
+      ctx.lineTo(P.x, P.y);
+      ctx.closePath();
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(P, bCur, "#cbd5e1", 1.8, [5, 5]);
+
+      if (s3 > 0.75) {
+        drawRightAngle(P, A_semi, B_semi, 11, "#cbd5e1");
+        const midAP = lerpPt(A_semi, P, 0.5);
+        drawLabel("2 cos θ", midAP.x - 16, midAP.y - 16, "#7dd3fc");
+      }
+    }
+
+    // Stage 4: Altitude PH = sin(2θ)
+    if (activeStage >= 4) {
+      const s4 = activeStage === 4 ? p : 1;
+      const hCur = lerpPt(P, H, s4);
+
+      ctx.save();
+      ctx.globalAlpha = s4 * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(O_semi.x, O_semi.y);
+      ctx.lineTo(H.x, H.y);
+      ctx.lineTo(P.x, P.y);
+      ctx.closePath();
+      ctx.fillStyle = "#f97316";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(P, hCur, "#f97316", 4);
+
+      if (s4 > 0.8) {
+        drawRightAngle(H, P, O_semi, 10, "#cbd5e1");
+        drawLabel("sin(2θ)", H.x + 14, (P.y + H.y) / 2, "#f97316", "left");
+      }
+    }
+
+    // Stage 5: Base OH = cos(2θ)
+    if (activeStage >= 5) {
+      const s5 = activeStage === 5 ? p : 1;
+      const ohCur = lerpPt(O_semi, H, s5);
+
+      strokeSeg(O_semi, ohCur, "#c084fc", 3.5);
+
+      if (s5 > 0.6) {
+        ctx.save();
+        ctx.globalAlpha = (s5 - 0.6) / 0.4;
+        drawLabel("cos(2θ)", (O_semi.x + H.x) / 2, O_semi.y + 22, "#cbd5e1");
+        ctx.restore();
+      }
+    }
+
+    drawPoint(A_semi, "A", -14, 0);
+    drawPoint(O_semi, "O", 0, 18);
+    drawPoint(B_semi, "B", 14, 0);
+    if (!stepMode || stage >= 2 || tProgress > 0.45) {
+      drawPoint(P, "P", 0, -16, true);
+    }
+    if (!stepMode || stage >= 4) {
+      drawPoint(H, "H", 0, 18);
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const activeStage = stepMode ? stage : 5;
+    const p = stepMode ? easeOutCubic(tProgress) : 1;
+
+    if (activeTab === 'addition') {
+      renderAddition(activeStage, p);
+    } else {
+      renderDouble(activeStage, p);
+    }
+  }
+
+  function tick(now) {
+    if (!prevTime) prevTime = now;
+    const dt = (now - prevTime) / 1000;
+    prevTime = now;
+
+    if (stepMode && !isDragging) {
+      if (tProgress < 1) {
+        tProgress = Math.min(1, tProgress + dt * 1.15);
+        render();
+      } else if (playing) {
+        holdTimer += dt;
+        if (holdTimer >= 1.7) {
+          holdTimer = 0;
+          if (stage < 5) {
+            stage++;
+            tProgress = 0;
+            syncUI();
+          } else {
+            playing = false;
+            syncUI();
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Interactive dragging on canvas
+  function updateAngleFromPointer(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+
+    if (activeTab === 'double') {
+      const dx = x - O_semi.x;
+      const dy = O_semi.y - y;
+      let twoThetaRad = Math.atan2(dy, dx);
+      twoThetaRad = Math.max(24 * Math.PI / 180, Math.min(86 * Math.PI / 180, twoThetaRad));
+      const newThetaDeg = (twoThetaRad * 180 / Math.PI) / 2;
+      thetaSlider.value = (Math.round(newThetaDeg * 2) / 2).toFixed(1);
+    } else {
+      const origin = { x: 165, y: 405 };
+      const dx = x - origin.x;
+      const dy = origin.y - y;
+      let totalRad = Math.atan2(dy, dx);
+      totalRad = Math.max(20 * Math.PI / 180, Math.min(85 * Math.PI / 180, totalRad));
+      const totalDeg = totalRad * 180 / Math.PI;
+      const aDeg = parseFloat(alphaSlider.value);
+      const newBeta = Math.max(10, Math.min(40, totalDeg - aDeg));
+      betaSlider.value = (Math.round(newBeta * 2) / 2).toFixed(1);
+    }
+    syncUI();
+    render();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    playing = false;
+    canvas.setPointerCapture(e.pointerId);
+    updateAngleFromPointer(e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      updateAngleFromPointer(e.clientX, e.clientY);
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (isDragging) {
+      isDragging = false;
+      canvas.releasePointerCapture(e.pointerId);
+    }
+  });
+
+  function switchTab(tab) {
+    if (activeTab === tab) return;
+    activeTab = tab;
+    stage = 1;
+    tProgress = 0;
+    holdTimer = 0;
+    playing = stepMode;
+    syncUI();
+    render();
+  }
+
+  tabAddition.addEventListener('click', () => switchTab('addition'));
+  tabDouble.addEventListener('click', () => switchTab('double'));
+
+  stepModeToggle.addEventListener('change', () => {
+    stepMode = stepModeToggle.checked;
+    if (stepMode) {
+      stage = 1;
+      tProgress = 0;
+      holdTimer = 0;
+      playing = true;
+    } else {
+      playing = false;
+    }
+    syncUI();
+    render();
+  });
+
+  thetaSlider.addEventListener('input', () => { syncUI(); render(); });
+  alphaSlider.addEventListener('input', () => { syncUI(); render(); });
+  betaSlider.addEventListener('input', () => { syncUI(); render(); });
+
+  stagePills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      playing = false;
+      stage = Number(pill.dataset.stage);
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    });
+  });
+
+  prevStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage > 1) {
+      stage--;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  nextStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage < 5) {
+      stage++;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if (playing) {
+      playing = false;
+    } else {
+      if (stage === 5 && tProgress >= 1) {
+        stage = 1;
+        tProgress = 0;
+      }
+      holdTimer = 0;
+      playing = true;
+    }
+    syncUI();
+  });
+
+  replayStageBtn.addEventListener('click', () => {
+    tProgress = 0;
+    holdTimer = 0;
+    syncUI();
+    render();
+  });
+
+  syncUI();
+  render();
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

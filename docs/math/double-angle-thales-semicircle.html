@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Angle Identities — Thales Semicircle Proof</title>
+<style>
+  :root {
+    --bg: #111317;
+    --surface: #1a1d24;
+    --surface-2: #22262f;
+    --border: #2e3440;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #7dd3fc;
+    --purple: #c084fc;
+    --orange: #f97316;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    max-width: 1120px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+
+  .header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .header p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--surface-2);
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mode-switch input {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .mode-switch span {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #181a1f;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    cursor: grab;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  .canvas-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.84rem;
+  }
+
+  .pill-eq {
+    background: #282c37;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .caption-note {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+
+  .controls {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 140px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    min-width: 72px;
+    text-align: center;
+  }
+
+  .stepper-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stepper-bar.hidden {
+    display: none;
+  }
+
+  .stage-pills {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+
+  .stage-pill {
+    padding: 0.35rem 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .stage-pill.active {
+    background: rgba(125, 211, 252, 0.16);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .stage-pill.done {
+    color: var(--text);
+    border-color: #475569;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button.ctrl {
+    flex: 1;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button.ctrl:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  button.ctrl.primary {
+    background: var(--blue);
+    color: #0f172a;
+    border-color: var(--blue);
+  }
+
+  button.ctrl.primary:hover {
+    background: #bae6fd;
+    color: #0f172a;
+  }
+
+  button.ctrl:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .narration {
+    background: var(--surface-2);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .narration-tag {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .narration-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .narration-text {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .formula {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 0.95rem;
+    transition: opacity 0.25s ease;
+  }
+
+  .formula.dimmed {
+    opacity: 0.4;
+  }
+
+  .formula-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .eq {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.04rem;
+  }
+
+  .readout {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div>
+      <h1>Double Angle Identities: Thales Semicircle Proof</h1>
+      <p>Drag point P on the semicircle or use the angle slider and step-by-step animated construction.</p>
+    </div>
+    <label class="mode-switch" for="stepModeToggle">
+      <input type="checkbox" id="stepModeToggle" checked>
+      <span>Step-by-Step Animated Construction</span>
+    </label>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="scene" width="760" height="475"></canvas>
+
+      <div class="canvas-caption">
+        <span class="pill-eq" id="bottomPill">sin(2θ) = 2 sin θ cos θ</span>
+        <span class="caption-note" id="bottomNote">Altitude PH = AP · sin θ = (2 cos θ) sin θ</span>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <label for="angleSlider">Inscribed Angle θ:</label>
+          <input type="range" id="angleSlider" min="12" max="43" step="0.5" value="28">
+          <span class="badge" id="angleReadout">28.0°</span>
+        </div>
+
+        <div class="stepper-bar" id="stepperBar">
+          <div class="stage-pills" id="stagePills">
+            <button class="stage-pill" data-stage="1">1. Circle</button>
+            <button class="stage-pill" data-stage="2">2. Central 2θ</button>
+            <button class="stage-pill" data-stage="3">3. Thales △</button>
+            <button class="stage-pill" data-stage="4">4. sin(2θ)</button>
+            <button class="stage-pill" data-stage="5">5. cos(2θ)</button>
+          </div>
+
+          <div class="btn-row">
+            <button class="ctrl" id="prevStageBtn">← Previous</button>
+            <button class="ctrl primary" id="playPauseBtn">▶ Play Animation</button>
+            <button class="ctrl" id="nextStageBtn">Next →</button>
+            <button class="ctrl" id="replayStageBtn">↻ Replay Stage</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="narration">
+        <div class="narration-tag" id="stageBadge">Stage 1 of 5</div>
+        <div class="narration-title" id="stageHeading">Unit Semicircle & Inscribed Angle θ</div>
+        <div class="narration-text" id="stageBody">
+          Draw a unit semicircle centered at O with radius 1 (diameter AB = 2). Pick point P on the arc so inscribed angle ∠PAB = θ.
+        </div>
+      </div>
+
+      <div class="formula" id="cardSin" style="border-left: 3px solid var(--orange);">
+        <div class="formula-head">
+          <span>Sine Double Angle</span>
+          <span style="color: var(--orange);">Altitude PH</span>
+        </div>
+        <div class="eq">sin(2θ) = AP · sin(θ) = (2cos θ) sin(θ) = <strong>2sin θ cos θ</strong></div>
+        <div class="readout" id="evalSin"></div>
+      </div>
+
+      <div class="formula" id="cardCos" style="border-left: 3px solid var(--purple);">
+        <div class="formula-head">
+          <span>Cosine Double Angle</span>
+          <span style="color: var(--purple);">Segment OH = AH − AO</span>
+        </div>
+        <div class="eq">cos(2θ) = AP · cos(θ) − 1 = <strong>2cos²θ − 1</strong></div>
+        <div class="readout" id="evalCos"></div>
+      </div>
+
+      <div class="formula" id="cardTan" style="border-left: 3px solid var(--blue);">
+        <div class="formula-head">
+          <span>Tangent Double Angle</span>
+          <span style="color: var(--blue);">PH / OH</span>
+        </div>
+        <div class="eq">tan(2θ) = sin(2θ) / cos(2θ) = <strong>2tan θ / (1 − tan²θ)</strong></div>
+        <div class="readout" id="evalTan"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  const stepModeToggle = document.getElementById('stepModeToggle');
+  const stepperBar = document.getElementById('stepperBar');
+  const angleSlider = document.getElementById('angleSlider');
+  const angleReadout = document.getElementById('angleReadout');
+
+  const stagePills = Array.from(document.querySelectorAll('.stage-pill'));
+  const prevStageBtn = document.getElementById('prevStageBtn');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const nextStageBtn = document.getElementById('nextStageBtn');
+  const replayStageBtn = document.getElementById('replayStageBtn');
+
+  const stageBadge = document.getElementById('stageBadge');
+  const stageHeading = document.getElementById('stageHeading');
+  const stageBody = document.getElementById('stageBody');
+  const bottomPill = document.getElementById('bottomPill');
+  const bottomNote = document.getElementById('bottomNote');
+
+  const cardSin = document.getElementById('cardSin');
+  const cardCos = document.getElementById('cardCos');
+  const cardTan = document.getElementById('cardTan');
+  const evalSin = document.getElementById('evalSin');
+  const evalCos = document.getElementById('evalCos');
+  const evalTan = document.getElementById('evalTan');
+
+  const stages = [
+    {
+      title: "1. Unit Semicircle & Inscribed Angle θ",
+      body: "Draw a semicircle centered at O with radius 1 (so diameter AB = 2). Choose point P on the semicircle and draw chord AP forming inscribed angle ∠PAB = θ.",
+      pill: "Diameter AB = 2, Radius = 1",
+      note: "Inscribed angle ∠PAB = θ"
+    },
+    {
+      title: "2. Central Angle Theorem: ∠POB = 2θ",
+      body: "Connect center O to P with radius OP = 1. By the Inscribed Angle Theorem, the central angle subtending arc PB is twice the inscribed angle: ∠POB = 2θ.",
+      pill: "∠POB = 2 · ∠PAB = 2θ",
+      note: "Radius OP = 1 at central angle 2θ"
+    },
+    {
+      title: "3. Thales' Theorem: Chord AP = 2 cos θ",
+      body: "Connect P to B. Because AB is a diameter, Thales' theorem guarantees ∠APB = 90°. In right triangle △APB with hypotenuse AB = 2, adjacent leg AP = 2 cos θ.",
+      pill: "∠APB = 90°  ⇒  AP = 2 cos θ",
+      note: "Right triangle △APB with hypotenuse AB = 2"
+    },
+    {
+      title: "4. Drop Altitude PH to Prove sin(2θ) = 2 sin θ cos θ",
+      body: "Drop perpendicular PH onto AB. In right △OPH (hypotenuse OP = 1, angle 2θ), PH = sin(2θ). In right △APH (hypotenuse AP = 2 cos θ, angle θ), PH = AP · sin θ = 2 sin θ cos θ.",
+      pill: "sin(2θ) = 2 sin θ cos θ",
+      note: "Altitude PH = AP · sin θ = (2 cos θ) sin θ"
+    },
+    {
+      title: "5. Base Segment OH to Prove cos(2θ) = 2 cos²θ − 1",
+      body: "In right △OPH, base OH = cos(2θ). Meanwhile, in right △APH, full base AH = AP · cos θ = 2 cos²θ. Subtracting radius AO = 1 gives OH = cos(2θ) = 2 cos²θ − 1.",
+      pill: "cos(2θ) = 2 cos²θ − 1",
+      note: "Base OH = AH − AO = (2 cos θ) cos θ − 1"
+    }
+  ];
+
+  let stepMode = true;
+  let stage = 1;
+  let tProgress = 0;
+  let playing = true;
+  let holdTimer = 0;
+  let prevTime = 0;
+  let isDragging = false;
+
+  // Geometry layout constants
+  const R = 280;
+  const O = { x: 375, y: 385 };
+  const A = { x: O.x - R, y: O.y };
+  const B = { x: O.x + R, y: O.y };
+
+  function easeOutCubic(x) {
+    return 1 - Math.pow(1 - x, 3);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpPt(p1, p2, t) {
+    return { x: lerp(p1.x, p2.x, t), y: lerp(p1.y, p2.y, t) };
+  }
+
+  function syncUI() {
+    const deg = parseFloat(angleSlider.value);
+    const rad = deg * Math.PI / 180;
+    angleReadout.textContent = `${deg.toFixed(1)}°`;
+
+    const s2 = Math.sin(2 * rad);
+    const sId = 2 * Math.sin(rad) * Math.cos(rad);
+    evalSin.textContent = `sin(${(2*deg).toFixed(1)}°) = ${s2.toFixed(4)}  |  2 sin θ cos θ = ${sId.toFixed(4)}`;
+
+    const c2 = Math.cos(2 * rad);
+    const cId = 2 * Math.cos(rad)**2 - 1;
+    evalCos.textContent = `cos(${(2*deg).toFixed(1)}°) = ${c2.toFixed(4)}  |  2 cos²θ − 1 = ${cId.toFixed(4)}`;
+
+    const t2 = Math.tan(2 * rad);
+    const tId = (2 * Math.tan(rad)) / (1 - Math.tan(rad)**2);
+    evalTan.textContent = `tan(${(2*deg).toFixed(1)}°) = ${t2.toFixed(4)}  |  2 tan θ / (1 − tan²θ) = ${tId.toFixed(4)}`;
+
+    stepperBar.classList.toggle('hidden', !stepMode);
+
+    if (!stepMode) {
+      stageBadge.textContent = "Complete Construction (Interactive Mode)";
+      stageHeading.textContent = "Thales Semicircle Double-Angle Proof";
+      stageBody.textContent = "Drag point P along the semicircle or adjust θ. Notice how altitude PH equals both sin(2θ) in △OPH and (2 cos θ) sin θ in △APH.";
+      bottomPill.textContent = "sin(2θ) = 2 sin θ cos θ";
+      bottomNote.textContent = "Altitude PH = AP · sin θ = (2 cos θ) sin θ";
+      cardSin.classList.remove('dimmed');
+      cardCos.classList.remove('dimmed');
+      cardTan.classList.remove('dimmed');
+      return;
+    }
+
+    const st = stages[stage - 1];
+    stageBadge.textContent = `Stage ${stage} of ${stages.length}`;
+    stageHeading.textContent = st.title;
+    stageBody.textContent = st.body;
+    bottomPill.textContent = st.pill;
+    bottomNote.textContent = st.note;
+
+    stagePills.forEach(pill => {
+      const s = Number(pill.dataset.stage);
+      pill.classList.toggle('active', s === stage);
+      pill.classList.toggle('done', s < stage);
+    });
+
+    prevStageBtn.disabled = stage === 1;
+    nextStageBtn.disabled = stage === stages.length;
+    playPauseBtn.textContent = playing ? "⏸ Pause" : "▶ Play Animation";
+
+    cardSin.classList.toggle('dimmed', stage < 4);
+    cardCos.classList.toggle('dimmed', stage < 5);
+    cardTan.classList.toggle('dimmed', stage < 5);
+  }
+
+  function strokeSeg(p1, p2, color, width = 2.5, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(pt, label, dx = 0, dy = 18, highlight = false) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, highlight ? 5.5 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#181a1f";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#f8fafc";
+    ctx.stroke();
+
+    if (label) {
+      ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, pt.x + dx, pt.y + dy);
+    }
+    ctx.restore();
+  }
+
+  function drawRightAngle(v, p1, p2, size = 11, color = "#cbd5e1") {
+    const a1 = Math.atan2(p1.y - v.y, p1.x - v.x);
+    const a2 = Math.atan2(p2.y - v.y, p2.x - v.x);
+    const q1 = { x: v.x + Math.cos(a1) * size, y: v.y + Math.sin(a1) * size };
+    const q2 = { x: v.x + Math.cos(a2) * size, y: v.y + Math.sin(a2) * size };
+    const q3 = { x: q1.x + Math.cos(a2) * size, y: q1.y + Math.sin(a2) * size };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(q1.x, q1.y);
+    ctx.lineTo(q3.x, q3.y);
+    ctx.lineTo(q2.x, q2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAngleArc(center, r, startRad, endRad, color, label, labelOffset = 18) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.arc(center.x, center.y, r, startRad, endRad, true);
+    ctx.stroke();
+
+    if (label) {
+      const mid = (startRad + endRad) / 2;
+      ctx.font = "600 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, center.x + Math.cos(mid) * (r + labelOffset), center.y + Math.sin(mid) * (r + labelOffset));
+    }
+    ctx.restore();
+  }
+
+  function drawLabel(text, x, y, color = "#f8fafc", align = "center") {
+    ctx.save();
+    ctx.font = "600 13.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const deg = parseFloat(angleSlider.value);
+    const theta = deg * Math.PI / 180;
+    const twoTheta = 2 * theta;
+
+    // P on unit circle at central angle 2*theta from +x axis (OB)
+    const P = {
+      x: O.x + R * Math.cos(twoTheta),
+      y: O.y - R * Math.sin(twoTheta)
+    };
+    const H = { x: P.x, y: O.y };
+
+    const activeStage = stepMode ? stage : 5;
+    const p = stepMode ? easeOutCubic(tProgress) : 1;
+
+    // Stage 1: Semicircle, vertical dashed centerline, diameter AB, chord AP
+    if (activeStage >= 1) {
+      const s1 = activeStage === 1 ? p : 1;
+      const arcEnd = lerp(0, -Math.PI, Math.min(1, s1 * 1.4));
+
+      // Semicircle arc
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = "#3f4451";
+      ctx.lineWidth = 2;
+      ctx.arc(O.x, O.y, R, 0, arcEnd, true);
+      ctx.stroke();
+      ctx.restore();
+
+      // Faint vertical centerline through O
+      strokeSeg(O, { x: O.x, y: O.y - R }, "#2e3440", 1.5, [4, 4]);
+
+      // Diameter AB
+      strokeSeg(A, B, "#94a3b8", 2);
+
+      // Chord AP
+      if (s1 > 0.45) {
+        const apProg = Math.min(1, (s1 - 0.45) / 0.55);
+        const pCur = lerpPt(A, P, apProg);
+        strokeSeg(A, pCur, "#7dd3fc", 3.5);
+      }
+
+      if (s1 > 0.85) {
+        drawAngleArc(A, 38, 0, -theta, "#7dd3fc", "θ", 18);
+      }
+    }
+
+    // Stage 2: Radius OP = 1 & Central angle 2θ
+    if (activeStage >= 2) {
+      const s2 = activeStage === 2 ? p : 1;
+      const pCur = lerpPt(O, P, s2);
+
+      strokeSeg(O, pCur, "#c084fc", 3);
+
+      if (s2 > 0.8) {
+        drawAngleArc(O, 34, 0, -twoTheta, "#c084fc", "2θ", 18);
+        const midOP = lerpPt(O, P, 0.52);
+        drawLabel("1", midOP.x - 14, midOP.y - 6, "#c084fc");
+      }
+    }
+
+    // Stage 3: Thales triangle △APB (dashed PB, right angle at P, AP = 2 cos θ)
+    if (activeStage >= 3) {
+      const s3 = activeStage === 3 ? p : 1;
+      const bCur = lerpPt(P, B, s3);
+
+      // Shaded triangle △AOP
+      ctx.save();
+      ctx.globalAlpha = s3 * 0.12;
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(O.x, O.y);
+      ctx.lineTo(P.x, P.y);
+      ctx.closePath();
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(P, bCur, "#cbd5e1", 1.8, [5, 5]);
+
+      if (s3 > 0.75) {
+        drawRightAngle(P, A, B, 11, "#cbd5e1");
+        const midAP = lerpPt(A, P, 0.5);
+        drawLabel("2 cos θ", midAP.x - 16, midAP.y - 16, "#7dd3fc");
+      }
+    }
+
+    // Stage 4: Altitude PH = sin(2θ)
+    if (activeStage >= 4) {
+      const s4 = activeStage === 4 ? p : 1;
+      const hCur = lerpPt(P, H, s4);
+
+      // Shaded right triangle △OPH
+      ctx.save();
+      ctx.globalAlpha = s4 * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(O.x, O.y);
+      ctx.lineTo(H.x, H.y);
+      ctx.lineTo(P.x, P.y);
+      ctx.closePath();
+      ctx.fillStyle = "#f97316";
+      ctx.fill();
+      ctx.restore();
+
+      strokeSeg(P, hCur, "#f97316", 4);
+
+      if (s4 > 0.8) {
+        drawRightAngle(H, P, O, 10, "#cbd5e1");
+        drawLabel("sin(2θ)", H.x + 14, (P.y + H.y) / 2, "#f97316", "left");
+      }
+    }
+
+    // Stage 5: Base OH = cos(2θ) highlight
+    if (activeStage >= 5) {
+      const s5 = activeStage === 5 ? p : 1;
+      const ohCur = lerpPt(O, H, s5);
+
+      strokeSeg(O, ohCur, "#c084fc", 3.5);
+
+      if (s5 > 0.6) {
+        ctx.save();
+        ctx.globalAlpha = (s5 - 0.6) / 0.4;
+        drawLabel("cos(2θ)", (O.x + H.x) / 2, O.y + 22, "#cbd5e1");
+        ctx.restore();
+      }
+    }
+
+    // Draw vertices on top
+    drawPoint(A, "A", -14, 0);
+    drawPoint(O, "O", 0, 18);
+    drawPoint(B, "B", 14, 0);
+    if (!stepMode || stage >= 2 || tProgress > 0.45) {
+      drawPoint(P, "P", 0, -16, true);
+    }
+    if (!stepMode || stage >= 4) {
+      drawPoint(H, "H", 0, 18);
+    }
+  }
+
+  function tick(now) {
+    if (!prevTime) prevTime = now;
+    const dt = (now - prevTime) / 1000;
+    prevTime = now;
+
+    if (stepMode && !isDragging) {
+      if (tProgress < 1) {
+        tProgress = Math.min(1, tProgress + dt * 1.15);
+        render();
+      } else if (playing) {
+        holdTimer += dt;
+        if (holdTimer >= 1.7) {
+          holdTimer = 0;
+          if (stage < stages.length) {
+            stage++;
+            tProgress = 0;
+            syncUI();
+          } else {
+            playing = false;
+            syncUI();
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Interactive dragging of point P on semicircle
+  function updateAngleFromPointer(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+
+    const dx = x - O.x;
+    const dy = O.y - y;
+    let twoThetaRad = Math.atan2(dy, dx);
+    // Clamp central angle 2θ to [24°, 86°] -> θ in [12°, 43°]
+    twoThetaRad = Math.max(24 * Math.PI / 180, Math.min(86 * Math.PI / 180, twoThetaRad));
+    const newThetaDeg = (twoThetaRad * 180 / Math.PI) / 2;
+    angleSlider.value = (Math.round(newThetaDeg * 2) / 2).toFixed(1);
+    syncUI();
+    render();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    playing = false;
+    canvas.setPointerCapture(e.pointerId);
+    updateAngleFromPointer(e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      updateAngleFromPointer(e.clientX, e.clientY);
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (isDragging) {
+      isDragging = false;
+      canvas.releasePointerCapture(e.pointerId);
+    }
+  });
+
+  stepModeToggle.addEventListener('change', () => {
+    stepMode = stepModeToggle.checked;
+    if (stepMode) {
+      stage = 1;
+      tProgress = 0;
+      holdTimer = 0;
+      playing = true;
+    } else {
+      playing = false;
+    }
+    syncUI();
+    render();
+  });
+
+  angleSlider.addEventListener('input', () => {
+    syncUI();
+    render();
+  });
+
+  stagePills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      playing = false;
+      stage = Number(pill.dataset.stage);
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    });
+  });
+
+  prevStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage > 1) {
+      stage--;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  nextStageBtn.addEventListener('click', () => {
+    playing = false;
+    if (stage < stages.length) {
+      stage++;
+      tProgress = 0;
+      holdTimer = 0;
+      syncUI();
+      render();
+    }
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if (playing) {
+      playing = false;
+    } else {
+      if (stage === stages.length && tProgress >= 1) {
+        stage = 1;
+        tProgress = 0;
+      }
+      holdTimer = 0;
+      playing = true;
+    }
+    syncUI();
+  });
+
+  replayStageBtn.addEventListener('click', () => {
+    tProgress = 0;
+    holdTimer = 0;
+    syncUI();
+    render();
+  });
+
+  syncUI();
+  render();
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>
