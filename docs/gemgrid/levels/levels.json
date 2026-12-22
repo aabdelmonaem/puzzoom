@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "level": 1,
+      "id": "amber-fox",
+      "asset": "assets/amber_fox.png",
+      "gridSize": 24
+    },
+    {
+      "level": 2,
+      "id": "picture-2",
+      "image": "images/2.png",
+      "thumbnail": "thumbnails/2.png",
+      "gridSize": 32
+    },
+    {
+      "level": 3,
+      "id": "picture-3",
+      "image": "images/3.png",
+      "thumbnail": "thumbnails/3.png",
+      "gridSize": 32
+    },
+    {
+      "level": 4,
+      "id": "picture-4",
+      "image": "images/4.png",
+      "thumbnail": "thumbnails/4.png",
+      "gridSize": 32
+    },
+    {
+      "level": 5,
+      "id": "picture-5",
+      "image": "images/5.png",
+      "thumbnail": "thumbnails/5.png",
+      "gridSize": 32
+    },
+    {
+      "level": 6,
+      "id": "picture-6",
+      "image": "images/6.png",
+      "thumbnail": "thumbnails/6.png",
+      "gridSize": 32
+    },
+    {
+      "level": 7,
+      "id": "picture-7",
+      "image": "images/7.png",
+      "thumbnail": "thumbnails/7.png",
+      "gridSize": 32
+    },
+    {
+      "level": 8,
+      "id": "picture-8",
+      "image": "images/8.png",
+      "thumbnail": "thumbnails/8.png",
+      "gridSize": 32
+    },
+    {
+      "level": 9,
+      "id": "picture-9",
+      "image": "images/9.png",
+      "thumbnail": "thumbnails/9.png",
+      "gridSize": 32
+    },
+     {
+      "level": 10,
+      "id": "picture-10",
+      "image": "images/10.png",
+      "thumbnail": "thumbnails/10.png",
+      "gridSize": 32
+    }
+  ]
+}
