@@ -1,3 +1,6 @@
+{
+  "version": 1,
+  "levels":
 [
   {
     "level": 1,
@@ -39999,4 +40002,4 @@
     "gridSize": 32,
     "difficulty": "medium"
   }
-]
+]}
