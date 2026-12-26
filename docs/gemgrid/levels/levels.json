@@ -15,7 +15,7 @@
     "id": "picture-2",
     "image": "images/2.png",
     "thumbnail": "thumbnails/2.png",
-    "gridSize": 32,
+    "gridSize": 48,
     "difficulty": "easy"
   },
   {
