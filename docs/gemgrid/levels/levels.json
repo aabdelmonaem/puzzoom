@@ -80,7 +80,7 @@
     "id": "picture-10",
     "image": "images/10.png",
     "thumbnail": "thumbnails/10.png",
-    "gridSize": 24,
+    "gridSize": 32,
     "difficulty": "easy"
   },
   {
@@ -89,7 +89,7 @@
     "image": "images/11.png",
     "thumbnail": "thumbnails/11.png",
     "gridSize": 48,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "level": 12,
