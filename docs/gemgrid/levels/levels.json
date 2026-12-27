@@ -5,17 +5,18 @@
   {
     "level": 1,
     "id": "picture-1",
+    "asset": "assets/images/1.png",
     "image": "images/1.png",
     "thumbnail": "thumbnails/1.png",
     "gridSize": 16,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "level": 2,
     "id": "picture-2",
     "image": "images/2.png",
     "thumbnail": "thumbnails/2.png",
-    "gridSize": 48,
+    "gridSize": 16,
     "difficulty": "easy"
   },
   {
@@ -23,7 +24,7 @@
     "id": "picture-3",
     "image": "images/3.png",
     "thumbnail": "thumbnails/3.png",
-    "gridSize": 32,
+    "gridSize": 16,
     "difficulty": "easy"
   },
   {
@@ -31,7 +32,7 @@
     "id": "picture-4",
     "image": "images/4.png",
     "thumbnail": "thumbnails/4.png",
-    "gridSize": 48,
+    "gridSize": 16,
     "difficulty": "medium"
   },
   {
@@ -39,7 +40,7 @@
     "id": "picture-5",
     "image": "images/5.png",
     "thumbnail": "thumbnails/5.png",
-    "gridSize": 24,
+    "gridSize": 16,
     "difficulty": "hard"
   },
   {
