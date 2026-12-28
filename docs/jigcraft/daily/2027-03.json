@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "month": "2027-03",
+  "puzzles": [
+    {
+      "date": "2027-03-01",
+      "title": "1",
+      "image": "2027-03/images/2027-03-01.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-01.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "79f22975eb3dbb172d418497cbf6d1c25c435a22991675494ee968f9ad9db02d"
+    },
+    {
+      "date": "2027-03-02",
+      "title": "2",
+      "image": "2027-03/images/2027-03-02.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-02.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "e4fb658f59f22184548a08a6481d267db7acce983540ad78791c455b3465235e"
+    },
+    {
+      "date": "2027-03-03",
+      "title": "3",
+      "image": "2027-03/images/2027-03-03.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-03.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "e7d091e23f4e6221f04c225b2ba129fc8654d597bd6607382dfc5ddc6984f500"
+    },
+    {
+      "date": "2027-03-04",
+      "title": "4",
+      "image": "2027-03/images/2027-03-04.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-04.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "1480f5dc19a63088dfadcd9ad07e073cb75ee54c49ac615318cfbe497d535253"
+    },
+    {
+      "date": "2027-03-05",
+      "title": "5",
+      "image": "2027-03/images/2027-03-05.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-05.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "52e9ab13d40e1bd8a184f60d6e6a58657314e946604e14ff8f968e42dbe5fc8d"
+    },
+    {
+      "date": "2027-03-06",
+      "title": "6",
+      "image": "2027-03/images/2027-03-06.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-06.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "652fbb21e49613c526b7bd791dacf4855aebd61ec7569f2d0515e1c0316860d5"
+    },
+    {
+      "date": "2027-03-07",
+      "title": "7",
+      "image": "2027-03/images/2027-03-07.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-07.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "04de17c7d4a220c0c244a3a8718c4526133edbd682f4f79c9286cba3455bffb3"
+    },
+    {
+      "date": "2027-03-08",
+      "title": "8",
+      "image": "2027-03/images/2027-03-08.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-08.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "cc8723310b7205c95cdfa26ff76f21d26b0204768bf9f8775fc1f9b918a283d2"
+    },
+    {
+      "date": "2027-03-09",
+      "title": "9",
+      "image": "2027-03/images/2027-03-09.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-09.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "61f7a7fd31339cfe066752f4ebefcfdf9ee75927e840f224f8cc490cc8746378"
+    },
+    {
+      "date": "2027-03-10",
+      "title": "10",
+      "image": "2027-03/images/2027-03-10.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-10.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "a78a2a43bed6bb38f75966c4e4f8c8c7b231fe5c26387def33f43c402510fa0c"
+    },
+    {
+      "date": "2027-03-11",
+      "title": "11",
+      "image": "2027-03/images/2027-03-11.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-11.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "45921b2e5986f020e3ee9df3d1a93a0af42c6f84e021a95f73ccc9b70a6fc3e1"
+    },
+    {
+      "date": "2027-03-12",
+      "title": "12",
+      "image": "2027-03/images/2027-03-12.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-12.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "314858980d8a493eefb4bcc0864454eecaf7a63f85b92ec1905121f52fac63d1"
+    },
+    {
+      "date": "2027-03-13",
+      "title": "13",
+      "image": "2027-03/images/2027-03-13.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-13.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "eab8fdedfb5269ec8e4d03758fec23175e66a8ded1b937b68e0eda0bf8066638"
+    },
+    {
+      "date": "2027-03-14",
+      "title": "14",
+      "image": "2027-03/images/2027-03-14.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-14.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "85cd0d3e5588eb64faf91bd35bab369bc51a52358db8584213a67e9ffdd91041"
+    },
+    {
+      "date": "2027-03-15",
+      "title": "15",
+      "image": "2027-03/images/2027-03-15.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-15.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "8c26142ca71a2232d1c8456ab654a77d661db8687dcd3662c25e4a92bcd219bb"
+    },
+    {
+      "date": "2027-03-16",
+      "title": "16",
+      "image": "2027-03/images/2027-03-16.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-16.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "9fe4af168b1f63a4d37b3674ee64a8a68693ad828148b2e1eefa0efbb07145f1"
+    },
+    {
+      "date": "2027-03-17",
+      "title": "17",
+      "image": "2027-03/images/2027-03-17.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-17.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "5c2559fe43fb8f8ded70226d67b3deb4c71aeef8b60c931b54629c008ad01930"
+    },
+    {
+      "date": "2027-03-18",
+      "title": "18",
+      "image": "2027-03/images/2027-03-18.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-18.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "2b0135379d495642232dc18dfbf0249d596b540287d16d7b7b55811467274169"
+    },
+    {
+      "date": "2027-03-19",
+      "title": "19",
+      "image": "2027-03/images/2027-03-19.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-19.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "4f837ed06eddeefd2008e518cbc85b165b6be141dd4ad2707ca7caca2894567d"
+    },
+    {
+      "date": "2027-03-20",
+      "title": "20",
+      "image": "2027-03/images/2027-03-20.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-20.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "6d97d39ad21557fe89045e5dfddc1cbb2cfdcc8da18b5db85b9b8ae895c2ab4b"
+    },
+    {
+      "date": "2027-03-21",
+      "title": "21",
+      "image": "2027-03/images/2027-03-21.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-21.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "002a0f9f2ec031af1e1dc98fe862023fccf7548433b6b635c81b2b5d70e99799"
+    },
+    {
+      "date": "2027-03-22",
+      "title": "22",
+      "image": "2027-03/images/2027-03-22.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-22.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "34d9d33210cf094bd7042dffbe46f8a742477d5fd1cffce09e5f293c8c56496c"
+    },
+    {
+      "date": "2027-03-23",
+      "title": "23",
+      "image": "2027-03/images/2027-03-23.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-23.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "440eceb147d6168769c0a68d0e6db4a7b7307a58ae6b8f04e513fbd131ffee97"
+    },
+    {
+      "date": "2027-03-24",
+      "title": "24",
+      "image": "2027-03/images/2027-03-24.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-24.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "6b73460ce34c185d8272cd3746ae19afe8f03b277c19b81200c85fd6b77f5ea9"
+    },
+    {
+      "date": "2027-03-25",
+      "title": "25",
+      "image": "2027-03/images/2027-03-25.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-25.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "98aa4ff1687d4b003626704b093e2a89926b98a645c493b643643e7b8f122e9f"
+    },
+    {
+      "date": "2027-03-26",
+      "title": "26",
+      "image": "2027-03/images/2027-03-26.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-26.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "7da0563b8f755331431cf3127dc2c2e9ee023cd633859c72f25880b3ea3f8fcb"
+    },
+    {
+      "date": "2027-03-27",
+      "title": "27",
+      "image": "2027-03/images/2027-03-27.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-27.jpg",
+      "pieces": 64,
+      "stars": 10,
+      "sha256": "034319d77df560ef882a4ae6d52a069a67b9ae5bf1c30afa1ac5dded16352fee"
+    },
+    {
+      "date": "2027-03-28",
+      "title": "28",
+      "image": "2027-03/images/2027-03-28.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-28.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "df7a6adc35f849c2799c339f3e9a0d8f1a5b272d40ed87ba644ded1815adadcb"
+    },
+    {
+      "date": "2027-03-29",
+      "title": "29",
+      "image": "2027-03/images/2027-03-29.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-29.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "97aa6b598e6984b2206b7cd43404df0fa4bbdfa4fe5df963b9cb1e3d9abef59f"
+    },
+    {
+      "date": "2027-03-30",
+      "title": "30",
+      "image": "2027-03/images/2027-03-30.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-30.jpg",
+      "pieces": 100,
+      "stars": 25,
+      "sha256": "5110f051ef5b07d64843187ebb980164df5b00f4a22209aecccf5c6575809ec3"
+    },
+    {
+      "date": "2027-03-31",
+      "title": "31",
+      "image": "2027-03/images/2027-03-31.jpg",
+      "thumbnail": "2027-03/thumbnails/2027-03-31.jpg",
+      "pieces": 36,
+      "stars": 5,
+      "sha256": "442fdc50f5e48370d81243069d8c14dd60df3f504fc394f21d0a1f4e11cd2aa4"
+    }
+  ]
+}
