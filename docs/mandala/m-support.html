@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get help with Mandala Studio PuzZoom: drawing patterns, challenges, sharing artwork, and contacting support.">
+  <meta name="color-scheme" content="light dark">
+  <title>Mandala Studio Support · Puzzoom</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; background: #faf8fc; color: #26212e; --muted: #62596e; --panel: #fff; --border: #e5deed; --link: #6740a4; --accent: #603898; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #099a96; outline-offset: 5px; border-radius: 4px; }
+    .skip { position: absolute; top: -100px; left: 16px; background: var(--panel); padding: 12px; z-index: 2; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(100% - 40px, 960px); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-block: 22px; }
+    .brand { text-decoration: none; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em; color: inherit; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 36px; align-items: center; padding-block: 64px 44px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 750; margin: 0 0 12px; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 20px; }
+    .intro { color: var(--muted); font-size: 1.1rem; max-width: 53ch; margin: 0; }
+    .app-icon { width: 150px; height: 150px; border-radius: 32px; }
+    h2 { font-size: 1.4rem; letter-spacing: -.025em; line-height: 1.3; margin: 0 0 16px; }
+    h3 { font-size: 1rem; margin: 0 0 8px; }
+    p { margin: 0 0 16px; }
+    p:last-child { margin-bottom: 0; }
+    p, li, a { overflow-wrap: anywhere; }
+    .contact { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+    .contact p { color: var(--muted); }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: #6942a6; color: #fff; font-weight: 650; text-decoration: none; }
+    .contact-address { font-size: .95rem; margin-top: 12px; }
+    section { margin-bottom: 44px; }
+    .faq-heading { margin-top: 44px; }
+    details { border-bottom: 1px solid var(--border); }
+    summary { font-weight: 650; cursor: pointer; padding: 22px 4px; }
+    details > div { padding: 0 4px 24px; color: var(--muted); max-width: 78ch; }
+    .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .note { padding: 26px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; }
+    .note p, .note li { color: var(--muted); }
+    ul { padding-left: 22px; margin-block: 12px 0; }
+    li { margin-block: 8px; }
+    footer { border-top: 1px solid var(--border); padding-block: 24px 40px; color: var(--muted); font-size: .9rem; }
+    .footer-row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 40px 32px; }
+      .app-icon { grid-row: 1; width: 88px; height: 88px; border-radius: 20px; }
+      .contact, .help-grid { grid-template-columns: 1fr; }
+      .contact, .note { padding: 24px; }
+      .button { width: 100%; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #17141e; color: #f3eef9; --muted: #c5bacf; --panel: #211b2b; --border: #3c314b; --link: #c6a4ff; --accent: #b6eedf; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <div class="nav-links"><a href="#questions">Common questions</a><a href="#contact">Contact support</a></div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Mandala Studio PuzZoom · Support</p>
+        <h1>A little help.<br>More room to create.</h1>
+        <p class="intro">Find answers about your patterns, challenges, and sharing. If something isn't working, get in touch and tell us what happened.</p>
+      </div>
+      <img class="app-icon" src="mandala-icon.png" width="150" height="150" alt="Mandala Studio's colorful interlaced flower icon">
+    </div>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contact Mandala Studio support</h2>
+        <p>Questions, bug reports, and suggestions are welcome. Please include “Mandala Studio” in your email subject.</p>
+        <p class="contact-address"><a href="mailto:a.abdelmonaem@gmail.com?subject=Mandala%20Studio%20Support">a.abdelmonaem@gmail.com</a></p>
+      </div>
+      <a class="button" href="mailto:a.abdelmonaem@gmail.com?subject=Mandala%20Studio%20Support">Email support</a>
+    </section>
+
+    <section id="questions" aria-labelledby="questions-title">
+      <p class="eyebrow faq-heading">Back to your pattern</p>
+      <h2 id="questions-title">Common questions</h2>
+      <details>
+        <summary>How do I create a pattern?</summary>
+        <div><p>From the home screen, open Mandala Builder or Spirograph Builder. Open drawing settings to adjust the pattern, then press Play. Pause to inspect it, or use Reset to clear the trace and try again.</p><p>Mandala Builder uses rotating arms. Spirograph Builder uses rolling wheels. The in-app “How to play” guide explains both builders and Challenge Mode.</p></div>
+      </details>
+      <details>
+        <summary>Why is the Share button unavailable?</summary>
+        <div><p>Sharing becomes available after the drawing finishes. Let the pattern complete, then tap Share to open its preview. From there, use the sharing options available on your device.</p><p>If no sharing destination appears, check that a suitable receiving app is installed. If sharing fails, return to the drawing and try again.</p></div>
+      </details>
+      <details>
+        <summary>How do the matching challenges work?</summary>
+        <div><p>Open Challenge Mode, choose Mandala or Spirograph, and select Easy, Medium, or Hard. Generate a challenge, then adjust the drawing settings to match its target. The match goals are 85% for Easy, 90% for Medium, and 95% for Hard.</p></div>
+      </details>
+      <details>
+        <summary>Is my work saved?</summary>
+        <div><p>Challenge progress is stored locally on your device, separately for the pattern type and difficulty. Return to the same selection to continue your challenge.</p><p>Free-creation drawings are temporary. Share a completed creation to keep a copy outside the app. Do not rely on a free-creation drawing remaining after closing the app.</p><p>There is no Puzzoom account or app-managed cloud sync. Deleting the app or clearing its data can remove locally stored progress, so avoid reinstalling as a first troubleshooting step.</p></div>
+      </details>
+      <details>
+        <summary>Do I need an internet connection or an account?</summary>
+        <div><p>No account is required to create patterns or play challenges. These features work offline. Opening website links, sending support email, downloading updates, and sharing through online services may require a connection.</p></div>
+      </details>
+      <details>
+        <summary>The app freezes, closes, or doesn't look right. What should I do?</summary>
+        <div><p>Close and reopen the app, check your app store for an update, and restart your device if needed. If the problem continues, email support with the steps that trigger it. Please mention if you are using a TestFlight build.</p><p>A screenshot or screen recording can help us understand a layout or drawing problem. Check it for personal information before sending it.</p></div>
+      </details>
+    </section>
+
+    <section class="help-grid" aria-label="Reporting problems and privacy">
+      <div class="note">
+        <h2>Help us reproduce the issue</h2>
+        <ul><li>Your device model and operating-system version.</li><li>The Mandala Studio app version or TestFlight build number.</li><li>What you were doing, what you expected, and what happened.</li><li>The pattern type and difficulty, if the issue involves a challenge.</li></ul>
+      </div>
+      <div class="note">
+        <h2>Privacy questions</h2>
+        <p>Use the same support email for privacy questions or requests about correspondence you have sent us. Never send passwords, verification codes, or payment details.</p>
+        <p>Read our <a href="m-privacy-policy.html">Privacy Policy</a> and <a href="m-terms-of-use.html">Terms of Use</a> for details about the app.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 Puzzoom. All rights reserved.</span></div></footer>
+</body>
+</html>
